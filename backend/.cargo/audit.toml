@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[advisories]
+ignore = [
+    # RUSTSEC-2026-0258: h2 unbounded empty DATA frames
+    # h2 0.3.x (used by actix-http 3.x) has no patched release; the fix is in h2 >=0.4.16
+    # which is semver-incompatible with actix-http 3.x.  Track actix upgrade to resolve.
+    "RUSTSEC-2026-0258",
+
+    # RUSTSEC-2026-0235: rkyv 0.7 insufficient archive validation (out-of-bounds reads)
+    # rkyv 0.7.x is pulled by rust_decimal (via sea-orm / sqlx).
+    # The fix is rkyv >=0.8.17, a breaking semver bump; rust_decimal 1.x pins rkyv 0.7.
+    # Track rust_decimal / sea-orm upgrade to resolve.
+    "RUSTSEC-2026-0235",
+]

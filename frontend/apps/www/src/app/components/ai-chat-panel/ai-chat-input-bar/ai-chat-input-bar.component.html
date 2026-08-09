@@ -1,0 +1,252 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<section class="ai-chat-panel__input-wrap" aria-label="Chat input">
+  @if (selectedConversation(); as conv) {
+    @if (messageAttachments().length > 0) {
+      <div class="ai-chat-panel__message-attachments">
+        @for (att of messageAttachments(); track att.label) {
+          <div class="ai-chat-panel__message-attachment">
+            <img
+              [src]="getAttachmentUrl(att)"
+              [alt]="att.label"
+              class="ai-chat-panel__message-attachment-img"
+            />
+            <span class="ai-chat-panel__message-attachment-label">{{
+              att.label
+            }}</span>
+            <button
+              type="button"
+              class="ai-chat-panel__message-attachment-remove"
+              aria-label="Remove attachment"
+              (click)="removeAttachment.emit(att.label)"
+            >
+              ×
+            </button>
+          </div>
+        }
+      </div>
+    }
+    @if (patternRecoCapturing()) {
+      <p class="ai-chat-panel__empty-hint" aria-live="polite">
+        Capturing Plan + Pattern reco chart…
+      </p>
+    }
+    <div class="ai-chat-panel__input-row">
+      <div
+        class="ai-chat-panel__attach-wrap"
+        [class.ai-chat-panel__attach-wrap--menu-open]="showAttachMenu()"
+        #attachWrap
+      >
+        <button
+          type="button"
+          class="ai-chat-panel__attach-btn"
+          aria-label="Attach"
+          aria-haspopup="true"
+          [attr.aria-expanded]="showAttachMenu()"
+          (click)="toggleAttachMenu(); $event.stopPropagation()"
+        >
+          <span class="ai-chat-panel__attach-icon" aria-hidden="true">+</span>
+        </button>
+        @if (showAttachMenu()) {
+          <div class="ai-chat-panel__attach-menu" role="menu">
+            <button
+              type="button"
+              class="ai-chat-panel__attach-menu-item"
+              [class.ai-chat-panel__attach-menu-item--toggle]="
+                hasCurrentScreenshotsInMessage()
+              "
+              role="menuitemcheckbox"
+              [attr.aria-checked]="hasCurrentScreenshotsInMessage()"
+              [disabled]="storedImagesCount() === 0"
+              (click)="onAddCurrentScreenshots()"
+            >
+              {{
+                hasCurrentScreenshotsInMessage()
+                  ? 'Remove current screenshots'
+                  : 'Add current screenshots'
+              }}
+              @if (hasCurrentScreenshotsInMessage()) {
+                <span
+                  class="ai-chat-panel__attach-menu-check"
+                  aria-hidden="true"
+                  >✓</span
+                >
+              }
+              @if (storedImagesCount() > 0) {
+                <span class="ai-chat-panel__attach-menu-badge">{{
+                  storedImagesCount()
+                }}</span>
+              }
+            </button>
+            <button
+              type="button"
+              class="ai-chat-panel__attach-menu-item ai-chat-panel__attach-menu-item--toggle"
+              role="menuitemcheckbox"
+              [attr.aria-checked]="requestPlanForNextSend()"
+              (click)="toggleRequestPlan.emit(); $event.stopPropagation()"
+            >
+              Include trading plan in reply
+              @if (requestPlanForNextSend()) {
+                <span
+                  class="ai-chat-panel__attach-menu-check"
+                  aria-hidden="true"
+                  >✓</span
+                >
+              }
+            </button>
+            <button
+              type="button"
+              class="ai-chat-panel__attach-menu-item ai-chat-panel__attach-menu-item--toggle"
+              role="menuitemcheckbox"
+              [attr.aria-checked]="requestPatternRecoForNextSend()"
+              [attr.aria-disabled]="!patternRecoSectionAvailable()"
+              [disabled]="!patternRecoSectionAvailable()"
+              [title]="
+                patternRecoSectionAvailable()
+                  ? 'Capture Plan + Pattern reco chart on send'
+                  : 'Add a Plan + Pattern reco section to the chart view'
+              "
+              (click)="
+                toggleRequestPatternReco.emit(); $event.stopPropagation()
+              "
+            >
+              Include pattern recognition
+              @if (requestPatternRecoForNextSend()) {
+                <span
+                  class="ai-chat-panel__attach-menu-check"
+                  aria-hidden="true"
+                  >✓</span
+                >
+              }
+            </button>
+            <button
+              type="button"
+              class="ai-chat-panel__attach-menu-item ai-chat-panel__attach-menu-item--toggle"
+              role="menuitemcheckbox"
+              [attr.aria-checked]="requestRichPatternExportForNextSend()"
+              [attr.aria-disabled]="!patternRecoSectionAvailable()"
+              [disabled]="!patternRecoSectionAvailable()"
+              [title]="
+                patternRecoSectionAvailable()
+                  ? 'Add goal3-style annotated chart card in chat (SVG)'
+                  : 'Add a Plan + Pattern reco section to the chart view'
+              "
+              (click)="
+                toggleRequestRichPatternExport.emit(); $event.stopPropagation()
+              "
+            >
+              Rich annotated chart
+              @if (requestRichPatternExportForNextSend()) {
+                <span
+                  class="ai-chat-panel__attach-menu-check"
+                  aria-hidden="true"
+                  >✓</span
+                >
+              }
+            </button>
+            @if (illustrationAvailable()) {
+              <button
+                type="button"
+                class="ai-chat-panel__attach-menu-item ai-chat-panel__attach-menu-item--toggle"
+                role="menuitemcheckbox"
+                [attr.aria-checked]="requestPatternIllustrationForNextSend()"
+                [attr.aria-disabled]="!patternRecoSectionAvailable()"
+                [disabled]="!patternRecoSectionAvailable()"
+                [title]="
+                  patternRecoSectionAvailable()
+                    ? illustrationServiceLabel()
+                      ? 'AI illustrated chart (' +
+                        illustrationServiceLabel() +
+                        '; paid image API)'
+                      : 'AI illustrated chart (PNG; server image-edit API)'
+                    : 'Add a Plan + Pattern reco section to the chart view'
+                "
+                (click)="
+                  toggleRequestPatternIllustration.emit();
+                  $event.stopPropagation()
+                "
+              >
+                AI illustrated chart
+                @if (requestPatternIllustrationForNextSend()) {
+                  <span
+                    class="ai-chat-panel__attach-menu-check"
+                    aria-hidden="true"
+                    >✓</span
+                  >
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <textarea
+        class="ai-chat-panel__textarea"
+        [ngModel]="inputText()"
+        (ngModelChange)="onInputTextChange($event)"
+        (keydown.enter)="onInputEnter($event)"
+        placeholder="Message…"
+        rows="1"
+      ></textarea>
+      @if (!sending()) {
+        <button
+          type="button"
+          class="ai-chat-panel__send"
+          aria-label="Send message"
+          [disabled]="
+            !inputText().trim() ||
+            !conversationMatchesChart() ||
+            sendPreparing()
+          "
+          (click)="onSendClick()"
+        >
+          <span class="ai-chat-panel__send-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 19V5" />
+              <path d="M5 12l7-7 7 7" />
+            </svg>
+          </span>
+        </button>
+      }
+      @if (sending()) {
+        <button
+          type="button"
+          class="ai-chat-panel__stop"
+          aria-label="Stop generating"
+          title="Stop generating and free CPU"
+          (click)="stopStream.emit()"
+        >
+          <span class="ai-chat-panel__stop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="1" />
+            </svg>
+          </span>
+          <span class="ai-chat-panel__stop-text">Stop</span>
+        </button>
+      }
+    </div>
+  } @else {
+    <p class="ai-chat-panel__placeholder">
+      <span class="ai-chat-panel__placeholder-row">
+        <app-asset-icon
+          class="ai-chat-panel__placeholder-asset"
+          [cacheBase]="hintCacheBase()"
+          [symbol]="currentSymbolForHint()"
+          size="sm"
+        />
+        <span>
+          Select a conversation or create one for
+          {{ currentSymbolForHint() }}
+          to send a message.
+        </span>
+      </span>
+    </p>
+  }
+</section>

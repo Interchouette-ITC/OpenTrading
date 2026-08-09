@@ -1,0 +1,49 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (open()) {
+  <div
+    #wrapperRef
+    class="chart-scale-context-menu"
+    role="menu"
+    tabindex="-1"
+    [appCssVars]="menuCssVars()"
+    (keydown)="onKeydown($event)"
+  >
+    <button
+      type="button"
+      class="chart-scale-context-menu__item"
+      role="menuitem"
+      (click)="auto.emit()"
+    >
+      Auto (fit data to screen)
+    </button>
+    <button
+      type="button"
+      class="chart-scale-context-menu__item"
+      role="menuitem"
+      (click)="snapshot.emit()"
+    >
+      Download snapshot
+    </button>
+    <button
+      type="button"
+      class="chart-scale-context-menu__item"
+      role="menuitem"
+      (click)="resetScale.emit()"
+    >
+      Reset price scale
+    </button>
+    @if (showLock()) {
+      <button
+        type="button"
+        class="chart-scale-context-menu__item"
+        role="menuitem"
+        [attr.aria-checked]="locked()"
+        (click)="lock.emit()"
+      >
+        {{ locked() ? '✓ Unlock price / bar ratio' : 'Lock price / bar ratio' }}
+      </button>
+    }
+  </div>
+}

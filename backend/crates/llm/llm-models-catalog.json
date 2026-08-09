@@ -1,0 +1,6844 @@
+{
+  "fetched_at": "2026-08-18T21:38:15.769849656+00:00",
+  "providers": {
+    "cerebras": {
+      "source": "api",
+      "models": [
+        {
+          "id": "gemma-4-31b",
+          "label": "Gemma 4 31b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "gpt-oss-120b",
+          "label": "Gpt Oss 120b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        }
+      ]
+    },
+    "cohere": {
+      "source": "error",
+      "error": "Provider cohere is not configured. Add an API key in backend/.env or enable LLM_DEMO_KEYS_ENABLED.",
+      "models": []
+    },
+    "gemini": {
+      "source": "api",
+      "models": [
+        {
+          "id": "antigravity-preview-05-2026",
+          "label": "antigravity preview 05 2026",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deep-research-max-preview-04-2026",
+          "label": "deep research max preview 04 2026",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deep-research-preview-04-2026",
+          "label": "deep research preview 04 2026",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deep-research-pro-preview-12-2025",
+          "label": "deep research pro preview 12 2025",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-2.5-computer-use-preview-10-2025",
+          "label": "gemini 2.5 computer use preview 10 2025",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "label": "gemini 2.5 flash",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-2.5-flash-image",
+          "label": "gemini 2.5 flash image",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-2.5-flash-lite",
+          "label": "gemini 2.5 flash lite",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-2.5-flash-preview-tts",
+          "label": "gemini 2.5 flash preview tts",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "label": "gemini 2.5 pro",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-2.5-pro-preview-tts",
+          "label": "gemini 2.5 pro preview tts",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "label": "gemini 3 flash preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3-pro-image",
+          "label": "gemini 3 pro image",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3-pro-image-preview",
+          "label": "gemini 3 pro image preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-flash-image",
+          "label": "gemini 3.1 flash image",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-flash-image-preview",
+          "label": "gemini 3.1 flash image preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-flash-lite",
+          "label": "gemini 3.1 flash lite",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-flash-lite-image",
+          "label": "gemini 3.1 flash lite image",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "label": "gemini 3.1 flash lite preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-flash-tts-preview",
+          "label": "gemini 3.1 flash tts preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "label": "gemini 3.1 pro preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.1-pro-preview-customtools",
+          "label": "gemini 3.1 pro preview customtools",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.5-flash",
+          "label": "gemini 3.5 flash",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "label": "gemini 3.5 flash lite",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "label": "gemini 3.6 flash",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-3.7-flash",
+          "label": "gemini 3.7 flash",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-flash-latest",
+          "label": "gemini flash latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-flash-lite-latest",
+          "label": "gemini flash lite latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-omni-flash-preview",
+          "label": "gemini omni flash preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-pro-latest",
+          "label": "gemini pro latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-robotics-er-1.6-preview",
+          "label": "gemini robotics er 1.6 preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemini-robotics-er-2-preview",
+          "label": "gemini robotics er 2 preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemma-4-26b-a4b-it",
+          "label": "gemma 4 26b a4b it",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "gemma-4-31b-it",
+          "label": "gemma 4 31b it",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "lyria-3-clip-preview",
+          "label": "lyria 3 clip preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "lyria-3-pro-preview",
+          "label": "lyria 3 pro preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "nano-banana-pro-preview",
+          "label": "nano banana pro preview",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        }
+      ]
+    },
+    "github": {
+      "source": "api",
+      "models": [
+        {
+          "id": "cohere/cohere-command-a",
+          "label": "Cohere Command A",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 131072,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "deepseek/deepseek-r1",
+          "label": "DeepSeek-R1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "deepseek/deepseek-r1-0528",
+          "label": "DeepSeek-R1-0528",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "deepseek/deepseek-v3-0324",
+          "label": "DeepSeek-V3-0324",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "meta/llama-3.2-11b-vision-instruct",
+          "label": "Llama-3.2-11B-Vision-Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "meta/llama-3.2-90b-vision-instruct",
+          "label": "Llama-3.2-90B-Vision-Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "meta/llama-3.3-70b-instruct",
+          "label": "Llama-3.3-70B-Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "meta/llama-4-maverick-17b-128e-instruct-fp8",
+          "label": "Llama 4 Maverick 17B 128E Instruct FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 1000000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "meta/llama-4-scout-17b-16e-instruct",
+          "label": "Llama 4 Scout 17B 16E Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 10000000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "meta/meta-llama-3.1-405b-instruct",
+          "label": "Meta-Llama-3.1-405B-Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "max_input_tokens": 131072,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "meta/meta-llama-3.1-8b-instruct",
+          "label": "Meta-Llama-3.1-8B-Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 131072,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "microsoft/phi-4",
+          "label": "Phi-4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 16384,
+          "max_output_tokens": 16384
+        },
+        {
+          "id": "microsoft/phi-4-mini-instruct",
+          "label": "Phi-4-mini-instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "microsoft/phi-4-mini-reasoning",
+          "label": "Phi-4-mini-reasoning",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "microsoft/phi-4-multimodal-instruct",
+          "label": "Phi-4-multimodal-instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "microsoft/phi-4-reasoning",
+          "label": "Phi-4-reasoning",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 32768,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "mistral-ai/codestral-2501",
+          "label": "Codestral 25.01",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 256000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "mistral-ai/ministral-3b",
+          "label": "Ministral 3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "max_input_tokens": 131072,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "mistral-ai/mistral-medium-2505",
+          "label": "Mistral Medium 3 (25.05)",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "mistral-ai/mistral-small-2503",
+          "label": "Mistral Small 3.1",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "openai/gpt-4.1",
+          "label": "OpenAI GPT-4.1",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 1048576,
+          "max_output_tokens": 32768
+        },
+        {
+          "id": "openai/gpt-4.1-mini",
+          "label": "OpenAI GPT-4.1-mini",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 1048576,
+          "max_output_tokens": 32768
+        },
+        {
+          "id": "openai/gpt-4.1-nano",
+          "label": "OpenAI GPT-4.1-nano",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 1048576,
+          "max_output_tokens": 32768
+        },
+        {
+          "id": "openai/gpt-4o",
+          "label": "OpenAI GPT-4o",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 131072,
+          "max_output_tokens": 16384
+        },
+        {
+          "id": "openai/gpt-4o-mini",
+          "label": "OpenAI GPT-4o mini",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 131072,
+          "max_output_tokens": 4096
+        },
+        {
+          "id": "openai/gpt-5",
+          "label": "OpenAI gpt-5",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/gpt-5-chat",
+          "label": "OpenAI gpt-5-chat (preview)",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/gpt-5-mini",
+          "label": "OpenAI gpt-5-mini",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/gpt-5-nano",
+          "label": "OpenAI gpt-5-nano",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/o1",
+          "label": "OpenAI o1",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/o1-mini",
+          "label": "OpenAI o1-mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 65536
+        },
+        {
+          "id": "openai/o1-preview",
+          "label": "OpenAI o1-preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 128000,
+          "max_output_tokens": 32768
+        },
+        {
+          "id": "openai/o3",
+          "label": "OpenAI o3",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/o3-mini",
+          "label": "OpenAI o3-mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/o4-mini",
+          "label": "OpenAI o4-mini",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "max_input_tokens": 200000,
+          "max_output_tokens": 100000
+        },
+        {
+          "id": "openai/text-embedding-3-large",
+          "label": "OpenAI Text Embedding 3 (large)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 8191
+        },
+        {
+          "id": "openai/text-embedding-3-small",
+          "label": "OpenAI Text Embedding 3 (small)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          },
+          "max_input_tokens": 8191
+        }
+      ]
+    },
+    "groq": {
+      "source": "api",
+      "models": [
+        {
+          "id": "allam-2-7b",
+          "label": "Allam 2 7b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "canopylabs/orpheus-arabic-saudi",
+          "label": "Canopylabs Orpheus Arabic Saudi",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "canopylabs/orpheus-v1-english",
+          "label": "Canopylabs Orpheus V1 English",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "groq/compound",
+          "label": "Groq Compound",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          }
+        },
+        {
+          "id": "groq/compound-mini",
+          "label": "Groq Compound Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": false
+          }
+        },
+        {
+          "id": "meta-llama/llama-prompt-guard-2-22m",
+          "label": "Meta Llama Llama Prompt Guard 2 22m",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "meta-llama/llama-prompt-guard-2-86m",
+          "label": "Meta Llama Llama Prompt Guard 2 86m",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "Openai Gpt Oss 120b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "label": "Openai Gpt Oss 20b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "label": "Openai Gpt Oss Safeguard 20b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "qwen/qwen3.6-27b",
+          "label": "Qwen Qwen3.6 27b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "whisper-large-v3",
+          "label": "Whisper Large V3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "whisper-large-v3-turbo",
+          "label": "Whisper Large V3 Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        }
+      ]
+    },
+    "huggingface": {
+      "source": "api",
+      "models": [
+        {
+          "id": "CohereLabs/aya-expanse-32b",
+          "label": "CohereLabs Aya Expanse 32b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/aya-vision-32b",
+          "label": "CohereLabs Aya Vision 32b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/c4ai-command-a-03-2025",
+          "label": "CohereLabs C4ai Command A 03 2025",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/c4ai-command-r-08-2024",
+          "label": "CohereLabs C4ai Command R 08 2024",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/c4ai-command-r7b-12-2024",
+          "label": "CohereLabs C4ai Command R7b 12 2024",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/c4ai-command-r7b-arabic-02-2025",
+          "label": "CohereLabs C4ai Command R7b Arabic 02 2025",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/command-a-reasoning-08-2025",
+          "label": "CohereLabs Command A Reasoning 08 2025",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/command-a-translate-08-2025",
+          "label": "CohereLabs Command A Translate 08 2025",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/command-a-vision-07-2025",
+          "label": "CohereLabs Command A Vision 07 2025",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/tiny-aya-earth",
+          "label": "CohereLabs Tiny Aya Earth",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/tiny-aya-fire",
+          "label": "CohereLabs Tiny Aya Fire",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/tiny-aya-global",
+          "label": "CohereLabs Tiny Aya Global",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "CohereLabs/tiny-aya-water",
+          "label": "CohereLabs Tiny Aya Water",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M1-80k",
+          "label": "MiniMaxAI MiniMax M1 80k",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M2",
+          "label": "MiniMaxAI MiniMax M2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M2.1",
+          "label": "MiniMaxAI MiniMax M2.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M2.5",
+          "label": "MiniMaxAI MiniMax M2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M2.7",
+          "label": "MiniMaxAI MiniMax M2.7",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M3",
+          "label": "MiniMaxAI MiniMax M3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "NousResearch/Hermes-3-Llama-3.1-70B",
+          "label": "NousResearch Hermes 3 Llama 3.1 70B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen2.5-72B-Instruct",
+          "label": "Qwen Qwen2.5 72B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen2.5-7B-Instruct",
+          "label": "Qwen Qwen2.5 7B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+          "label": "Qwen Qwen2.5 Coder 32B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+          "label": "Qwen Qwen2.5 Coder 3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "label": "Qwen Qwen2.5 Coder 7B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen2.5-VL-72B-Instruct",
+          "label": "Qwen Qwen2.5 VL 72B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-14B",
+          "label": "Qwen Qwen3 14B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-235B-A22B",
+          "label": "Qwen Qwen3 235B A22B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+          "label": "Qwen Qwen3 235B A22B Instruct 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+          "label": "Qwen Qwen3 235B A22B Thinking 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-30B-A3B",
+          "label": "Qwen Qwen3 30B A3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-32B",
+          "label": "Qwen Qwen3 32B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-4B-Instruct-2507",
+          "label": "Qwen Qwen3 4B Instruct 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-4B-Thinking-2507",
+          "label": "Qwen Qwen3 4B Thinking 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-8B",
+          "label": "Qwen Qwen3 8B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "label": "Qwen Qwen3 Coder 30B A3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+          "label": "Qwen Qwen3 Coder 480B A35B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-Coder-Next",
+          "label": "Qwen Qwen3 Coder Next",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+          "label": "Qwen Qwen3 Next 80B A3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+          "label": "Qwen Qwen3 VL 235B A22B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-VL-235B-A22B-Thinking",
+          "label": "Qwen Qwen3 VL 235B A22B Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+          "label": "Qwen Qwen3 VL 30B A3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.5-122B-A10B",
+          "label": "Qwen Qwen3.5 122B A10B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.5-27B",
+          "label": "Qwen Qwen3.5 27B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.5-35B-A3B",
+          "label": "Qwen Qwen3.5 35B A3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.5-397B-A17B",
+          "label": "Qwen Qwen3.5 397B A17B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.5-9B",
+          "label": "Qwen Qwen3.5 9B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.6-27B",
+          "label": "Qwen Qwen3.6 27B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.6-35B-A3B",
+          "label": "Qwen Qwen3.6 35B A3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Qwen/Qwen3.8-2.4T-A95B",
+          "label": "Qwen Qwen3.8 2.4T A95B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Sao10K/L3-8B-Lunaris-v1",
+          "label": "Sao10K L3 8B Lunaris V1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "Sao10K/L3-8B-Stheno-v3.2",
+          "label": "Sao10K L3 8B Stheno V3.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "XiaomiMiMo/MiMo-V2.5",
+          "label": "XiaomiMiMo MiMo V2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "XiaomiMiMo/MiMo-V2.5-Pro",
+          "label": "XiaomiMiMo MiMo V2.5 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
+          "label": "Aisingapore Gemma SEA LION V4 27B IT",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "aisingapore/Qwen-SEA-LION-v4-32B-IT",
+          "label": "Aisingapore Qwen SEA LION V4 32B IT",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "baidu/ERNIE-4.5-VL-424B-A47B-Base-PT",
+          "label": "Baidu ERNIE 4.5 VL 424B A47B Base PT",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepcogito/cogito-671b-v2.1",
+          "label": "Deepcogito Cogito 671b V2.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepcogito/cogito-671b-v2.1-FP8",
+          "label": "Deepcogito Cogito 671b V2.1 FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1",
+          "label": "Deepseek Ai DeepSeek R1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1-0528",
+          "label": "Deepseek Ai DeepSeek R1 0528",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+          "label": "Deepseek Ai DeepSeek R1 Distill Llama 70B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+          "label": "Deepseek Ai DeepSeek R1 Distill Llama 8B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+          "label": "Deepseek Ai DeepSeek R1 Distill Qwen 14B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+          "label": "Deepseek Ai DeepSeek R1 Distill Qwen 7B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3",
+          "label": "Deepseek Ai DeepSeek V3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3-0324",
+          "label": "Deepseek Ai DeepSeek V3 0324",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.1",
+          "label": "Deepseek Ai DeepSeek V3.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.1-Terminus",
+          "label": "Deepseek Ai DeepSeek V3.1 Terminus",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.2",
+          "label": "Deepseek Ai DeepSeek V3.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V3.2-Exp",
+          "label": "Deepseek Ai DeepSeek V3.2 Exp",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Flash",
+          "label": "Deepseek Ai DeepSeek V4 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "label": "Deepseek Ai DeepSeek V4 Flash 0731",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Pro",
+          "label": "Deepseek Ai DeepSeek V4 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+          "label": "Deepseek Ai DeepSeek V4 Pro 0813",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "google/gemma-3-12b-it",
+          "label": "Google Gemma 3 12b It",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "google/gemma-3-27b-it",
+          "label": "Google Gemma 3 27b It",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "google/gemma-3n-E4B-it",
+          "label": "Google Gemma 3n E4B It",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "google/gemma-4-26B-A4B-it",
+          "label": "Google Gemma 4 26B A4B It",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "google/gemma-4-31B-it",
+          "label": "Google Gemma 4 31B It",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "inclusionAI/Ling-2.6-1T",
+          "label": "InclusionAI Ling 2.6 1T",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "meta-llama/Llama-3.1-8B-Instruct",
+          "label": "Meta Llama Llama 3.1 8B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "meta-llama/Llama-3.3-70B-Instruct",
+          "label": "Meta Llama Llama 3.3 70B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+          "label": "Meta Llama Llama 4 Maverick 17B 128E Instruct FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+          "label": "Meta Llama Llama 4 Scout 17B 16E Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "meta-llama/Llama-Guard-4-12B",
+          "label": "Meta Llama Llama Guard 4 12B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "meta-models/Muse-Glimmer-30B",
+          "label": "Meta Models Muse Glimmer 30B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "microsoft/phi-4",
+          "label": "Microsoft Phi 4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "moonshotai/Kimi-K2-Instruct",
+          "label": "Moonshotai Kimi K2 Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "moonshotai/Kimi-K2-Instruct-0905",
+          "label": "Moonshotai Kimi K2 Instruct 0905",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "moonshotai/Kimi-K2.5",
+          "label": "Moonshotai Kimi K2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "moonshotai/Kimi-K2.6",
+          "label": "Moonshotai Kimi K2.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "moonshotai/Kimi-K2.7-Code",
+          "label": "Moonshotai Kimi K2.7 Code",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "moonshotai/Kimi-K3",
+          "label": "Moonshotai Kimi K3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+          "label": "Nvidia NVIDIA Nemotron 3 Ultra 550B A55B BF16",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+          "label": "Nvidia NVIDIA Nemotron 3 Ultra 550B A55B NVFP4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "label": "Nvidia NVIDIA Nemotron 3.5 Lightning 30B A3B BF16",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "Openai Gpt Oss 120b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "label": "Openai Gpt Oss 20b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "label": "Openai Gpt Oss Safeguard 20b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "pearl-ai/Gemma-4-31B-it-pearl",
+          "label": "Pearl Ai Gemma 4 31B It Pearl",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "prism-ml/Ternary-Bonsai-27B-AWQ-4bit",
+          "label": "Prism Ml Ternary Bonsai 27B AWQ 4bit",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "prism-ml/Ternary-Bonsai-27B-gguf",
+          "label": "Prism Ml Ternary Bonsai 27B Gguf",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "speakleash/Bielik-11B-v3.0-Instruct",
+          "label": "Speakleash Bielik 11B V3.0 Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "stepfun-ai/Step-3.5-Flash",
+          "label": "Stepfun Ai Step 3.5 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "stepfun-ai/Step-3.7-Flash",
+          "label": "Stepfun Ai Step 3.7 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "swiss-ai/Apertus-70B-Instruct-2509",
+          "label": "Swiss Ai Apertus 70B Instruct 2509",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "swiss-ai/Apertus-v1.5-70B",
+          "label": "Swiss Ai Apertus V1.5 70B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "tencent/Hy3",
+          "label": "Tencent Hy3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "thinkingmachines/Inkling",
+          "label": "Thinkingmachines Inkling",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "thinkingmachines/Inkling-Small",
+          "label": "Thinkingmachines Inkling Small",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/AutoGLM-Phone-9B-Multilingual",
+          "label": "Zai Org AutoGLM Phone 9B Multilingual",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4-32B-0414",
+          "label": "Zai Org GLM 4 32B 0414",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.5",
+          "label": "Zai Org GLM 4.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.5-Air",
+          "label": "Zai Org GLM 4.5 Air",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.5V",
+          "label": "Zai Org GLM 4.5V",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.5V-FP8",
+          "label": "Zai Org GLM 4.5V FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.6",
+          "label": "Zai Org GLM 4.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.6-FP8",
+          "label": "Zai Org GLM 4.6 FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.6V",
+          "label": "Zai Org GLM 4.6V",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.6V-FP8",
+          "label": "Zai Org GLM 4.6V FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.6V-Flash",
+          "label": "Zai Org GLM 4.6V Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.7",
+          "label": "Zai Org GLM 4.7",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.7-FP8",
+          "label": "Zai Org GLM 4.7 FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-4.7-Flash",
+          "label": "Zai Org GLM 4.7 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-5",
+          "label": "Zai Org GLM 5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-5.1",
+          "label": "Zai Org GLM 5.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-5.2",
+          "label": "Zai Org GLM 5.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-org/GLM-5.2-FP8",
+          "label": "Zai Org GLM 5.2 FP8",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        }
+      ]
+    },
+    "mistral": {
+      "source": "api",
+      "models": [
+        {
+          "id": "codestral-2508",
+          "label": "Codestral 2508",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "codestral-latest",
+          "label": "Codestral Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "devstral-2512",
+          "label": "Devstral 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "devstral-latest",
+          "label": "Devstral Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "devstral-medium-latest",
+          "label": "Devstral Medium Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "glm-5-2",
+          "label": "Glm 5 2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "labs-leanstral-1-5",
+          "label": "Labs Leanstral 1 5",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "labs-leanstral-1-5-1",
+          "label": "Labs Leanstral 1 5 1",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "magistral-small-latest",
+          "label": "Magistral Small Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "ministral-14b-2512",
+          "label": "Ministral 14b 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "ministral-14b-latest",
+          "label": "Ministral 14b Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "ministral-3b-2512",
+          "label": "Ministral 3b 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "ministral-3b-latest",
+          "label": "Ministral 3b Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "ministral-8b-2512",
+          "label": "Ministral 8b 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "ministral-8b-latest",
+          "label": "Ministral 8b Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-code-agent-latest",
+          "label": "Mistral Code Agent Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-code-fim-latest",
+          "label": "Mistral Code Fim Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-code-latest",
+          "label": "Mistral Code Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-large-2512",
+          "label": "Mistral Large 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-large-latest",
+          "label": "Mistral Large Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium",
+          "label": "Mistral Medium",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium-2505",
+          "label": "Mistral Medium 2505",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium-2508",
+          "label": "Mistral Medium 2508",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium-2604",
+          "label": "Mistral Medium 2604",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium-3",
+          "label": "Mistral Medium 3",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium-3-5",
+          "label": "Mistral Medium 3 5",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium-3.5",
+          "label": "Mistral Medium 3.5",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-medium-latest",
+          "label": "Mistral Medium Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-small-2603",
+          "label": "Mistral Small 2603",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-small-latest",
+          "label": "Mistral Small Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-vibe-cli-fast",
+          "label": "Mistral Vibe Cli Fast",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-vibe-cli-latest",
+          "label": "Mistral Vibe Cli Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "mistral-vibe-cli-with-tools",
+          "label": "Mistral Vibe Cli With Tools",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "voxtral-small-2507",
+          "label": "Voxtral Small 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "voxtral-small-latest",
+          "label": "Voxtral Small Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "zai-glm-5-2",
+          "label": "Zai Glm 5 2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        }
+      ]
+    },
+    "moonshot": {
+      "source": "api",
+      "models": [
+        {
+          "id": "kimi-k2.6",
+          "label": "Kimi K2.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "label": "Kimi K2.7 Code",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        }
+      ]
+    },
+    "ollama": {
+      "source": "api",
+      "models": [
+        {
+          "id": "gemma3:4b",
+          "label": "gemma3:4b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": false
+          }
+        },
+        {
+          "id": "gemma4:12b",
+          "label": "gemma4:12b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "llama3.1:8b",
+          "label": "llama3.1:8b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "llava:7b",
+          "label": "llava:7b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": false
+          }
+        },
+        {
+          "id": "mistral:7b",
+          "label": "mistral:7b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "nomic-embed-text:latest",
+          "label": "nomic-embed-text:latest",
+          "capabilities": {
+            "chat": false,
+            "vision": false,
+            "tools": false
+          }
+        },
+        {
+          "id": "qwen2.5-coder:14b",
+          "label": "qwen2.5-coder:14b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "qwen2.5-coder:7b",
+          "label": "qwen2.5-coder:7b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "qwen2.5vl:3b",
+          "label": "qwen2.5vl:3b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": false
+          }
+        },
+        {
+          "id": "qwen2.5vl:7b",
+          "label": "qwen2.5vl:7b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": false
+          }
+        },
+        {
+          "id": "qwen3-vl:8b-instruct",
+          "label": "qwen3-vl:8b-instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "qwen3.5:4b",
+          "label": "qwen3.5:4b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "qwen3.5:9b",
+          "label": "qwen3.5:9b",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          }
+        },
+        {
+          "id": "qwen3:8b",
+          "label": "qwen3:8b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        }
+      ]
+    },
+    "openrouter": {
+      "source": "api",
+      "models": [
+        {
+          "id": "ai21/jamba-large-1.7",
+          "label": "AI21: Jamba Large 1.7",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "aion-labs/aion-2.0",
+          "label": "AionLabs: Aion-2.0",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "aion-labs/aion-3.0",
+          "label": "AionLabs: Aion-3.0",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "aion-labs/aion-3.0-mini",
+          "label": "AionLabs: Aion-3.0-Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "aion-labs/aion-rp-llama-3.1-8b",
+          "label": "AionLabs: Aion-RP 1.0 (8B)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "allenai/olmo-3-32b-think",
+          "label": "AllenAI: Olmo 3 32B Think",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "amazon/nova-2-lite-v1",
+          "label": "Amazon: Nova 2 Lite",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "amazon/nova-lite-v1",
+          "label": "Amazon: Nova Lite 1.0",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "amazon/nova-micro-v1",
+          "label": "Amazon: Nova Micro 1.0",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "amazon/nova-premier-v1",
+          "label": "Amazon: Nova Premier 1.0",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "amazon/nova-pro-v1",
+          "label": "Amazon: Nova Pro 1.0",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthracite-org/magnum-v4-72b",
+          "label": "Magnum v4 72B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-3-haiku",
+          "label": "Anthropic: Claude 3 Haiku",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-fable-5",
+          "label": "Anthropic: Claude Fable 5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-fable-5:batch",
+          "label": "Anthropic: Claude Fable 5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-haiku-4.5",
+          "label": "Anthropic: Claude Haiku 4.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-haiku-4.5:batch",
+          "label": "Anthropic: Claude Haiku 4.5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4",
+          "label": "Anthropic: Claude Opus 4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.1",
+          "label": "Anthropic: Claude Opus 4.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.1:batch",
+          "label": "Anthropic: Claude Opus 4.1 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.5",
+          "label": "Anthropic: Claude Opus 4.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.5:batch",
+          "label": "Anthropic: Claude Opus 4.5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.6",
+          "label": "Anthropic: Claude Opus 4.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.6:batch",
+          "label": "Anthropic: Claude Opus 4.6 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.7",
+          "label": "Anthropic: Claude Opus 4.7",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.7-fast",
+          "label": "Anthropic: Claude Opus 4.7 (Fast)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.7:batch",
+          "label": "Anthropic: Claude Opus 4.7 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.8",
+          "label": "Anthropic: Claude Opus 4.8",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.8-fast",
+          "label": "Anthropic: Claude Opus 4.8 (Fast)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-4.8:batch",
+          "label": "Anthropic: Claude Opus 4.8 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-5",
+          "label": "Claude Opus 5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-5-fast",
+          "label": "Claude Opus 5 (Fast)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-opus-5:batch",
+          "label": "Claude Opus 5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "label": "Anthropic: Claude Sonnet 4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.5",
+          "label": "Anthropic: Claude Sonnet 4.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.5:batch",
+          "label": "Anthropic: Claude Sonnet 4.5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.6",
+          "label": "Anthropic: Claude Sonnet 4.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4.6:batch",
+          "label": "Anthropic: Claude Sonnet 4.6 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5",
+          "label": "Anthropic: Claude Sonnet 5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5:batch",
+          "label": "Anthropic: Claude Sonnet 5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "arcee-ai/trinity-large-thinking",
+          "label": "Arcee AI: Trinity Large Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "arcee-ai/virtuoso-large",
+          "label": "Arcee AI: Virtuoso Large",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "baidu/ernie-4.5-vl-424b-a47b",
+          "label": "Baidu: ERNIE 4.5 VL 424B A47B ",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "bytedance-seed/seed-1.6",
+          "label": "ByteDance Seed: Seed 1.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "bytedance-seed/seed-1.6-flash",
+          "label": "ByteDance Seed: Seed 1.6 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "bytedance-seed/seed-2-1-turbo",
+          "label": "ByteDance Seed: Seed 2.1 Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-code",
+          "label": "ByteDance Seed: Seed-2.0-Code",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-lite",
+          "label": "ByteDance Seed: Seed-2.0-Lite",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "bytedance-seed/seed-2.0-mini",
+          "label": "ByteDance Seed: Seed-2.0-Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "bytedance/ui-tars-1.5-7b",
+          "label": "ByteDance: UI-TARS 7B ",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "label": "Venice: Uncensored",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "cohere/command-a",
+          "label": "Cohere: Command A",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "cohere/command-r-08-2024",
+          "label": "Cohere: Command R (08-2024)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "cohere/command-r-plus-08-2024",
+          "label": "Cohere: Command R+ (08-2024)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "cohere/command-r7b-12-2024",
+          "label": "Cohere: Command R7B (12-2024)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "cohere/north-mini-code:free",
+          "label": "Cohere: North Mini Code (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "deepcogito/cogito-v2.1-671b",
+          "label": "Deep Cogito: Cogito v2.1 671B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-chat",
+          "label": "DeepSeek: DeepSeek V3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-chat-v3-0324",
+          "label": "DeepSeek: DeepSeek V3 0324",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-chat-v3.1",
+          "label": "DeepSeek: DeepSeek V3.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-r1",
+          "label": "DeepSeek: R1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-r1-0528",
+          "label": "DeepSeek: R1 0528",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-r1-distill-llama-70b",
+          "label": "DeepSeek: R1 Distill Llama 70B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-v3.1-terminus",
+          "label": "DeepSeek: DeepSeek V3.1 Terminus",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-v3.2",
+          "label": "DeepSeek: DeepSeek V3.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-v3.2-exp",
+          "label": "DeepSeek: DeepSeek V3.2 Exp",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash",
+          "label": "DeepSeek: DeepSeek V4 Flash 0423",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-0731",
+          "label": "DeepSeek: DeepSeek V4 Flash 0731",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro",
+          "label": "DeepSeek: DeepSeek V4 Pro 0423",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "label": "DeepSeek: DeepSeek V4 Pro 0813",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "dots-studio/dots-3-note-preview:free",
+          "label": "Dots Studio: Dots3-Note Preview (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "label": "Google: Gemini 2.5 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-flash-image",
+          "label": "Google: Nano Banana (Gemini 2.5 Flash Image)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-flash-lite",
+          "label": "Google: Gemini 2.5 Flash Lite",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-flash-lite:batch",
+          "label": "Google: Gemini 2.5 Flash Lite (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-flash:batch",
+          "label": "Google: Gemini 2.5 Flash (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-pro",
+          "label": "Google: Gemini 2.5 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-pro-preview",
+          "label": "Google: Gemini 2.5 Pro Preview 06-05",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-pro-preview-05-06",
+          "label": "Google: Gemini 2.5 Pro Preview 05-06",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-2.5-pro:batch",
+          "label": "Google: Gemini 2.5 Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3-flash-preview",
+          "label": "Google: Gemini 3 Flash Preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3-flash-preview:batch",
+          "label": "Google: Gemini 3 Flash Preview (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3-pro-image",
+          "label": "Google: Nano Banana Pro (Gemini 3 Pro Image)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3-pro-image-preview",
+          "label": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-flash-image",
+          "label": "Google: Nano Banana 2 (Gemini 3.1 Flash Image)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-flash-image-preview",
+          "label": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite",
+          "label": "Google: Gemini 3.1 Flash Lite",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-image",
+          "label": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite-preview",
+          "label": "Google: Gemini 3.1 Flash Lite Preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-flash-lite:batch",
+          "label": "Google: Gemini 3.1 Flash Lite (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview",
+          "label": "Google: Gemini 3.1 Pro Preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview-customtools",
+          "label": "Google: Gemini 3.1 Pro Preview Custom Tools",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview:batch",
+          "label": "Google: Gemini 3.1 Pro Preview (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.5-flash",
+          "label": "Google: Gemini 3.5 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.5-flash-lite",
+          "label": "Google: Gemini 3.5 Flash Lite",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.5-flash-lite:batch",
+          "label": "Google: Gemini 3.5 Flash Lite (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.5-flash:batch",
+          "label": "Google: Gemini 3.5 Flash (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.6-flash",
+          "label": "Google: Gemini 3.6 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.6-flash:batch",
+          "label": "Google: Gemini 3.6 Flash (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.7-flash",
+          "label": "Google: Gemini 3.7 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemini-3.7-flash:batch",
+          "label": "Google: Gemini 3.7 Flash (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-2-27b-it",
+          "label": "Google: Gemma 2 27B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-3-12b-it",
+          "label": "Google: Gemma 3 12B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-3-27b-it",
+          "label": "Google: Gemma 3 27B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-3-4b-it",
+          "label": "Google: Gemma 3 4B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-3n-e4b-it",
+          "label": "Google: Gemma 3n 4B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it",
+          "label": "Google: Gemma 4 26B A4B ",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "label": "Google: Gemma 4 26B A4B  (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "google/gemma-4-31b-it",
+          "label": "Google: Gemma 4 31B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "google/gemma-4-31b-it:free",
+          "label": "Google: Gemma 4 31B (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "google/lyria-3-clip-preview",
+          "label": "Google: Lyria 3 Clip Preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "google/lyria-3-pro-preview",
+          "label": "Google: Lyria 3 Pro Preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "gryphe/mythomax-l2-13b",
+          "label": "MythoMax 13B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "ibm-granite/granite-4.0-h-micro",
+          "label": "IBM: Granite 4.0 Micro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "ibm-granite/granite-4.1-8b",
+          "label": "IBM: Granite 4.1 8B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "inception/mercury-2",
+          "label": "Inception: Mercury 2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "inclusionai/ling-2.6-1t",
+          "label": "inclusionAI: Ling-2.6-1T",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "inclusionai/ling-2.6-flash",
+          "label": "inclusionAI: Ling-2.6-flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "inclusionai/ling-3.0-flash",
+          "label": "Ling-3.0-flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "inclusionai/ring-2.6-1t",
+          "label": "inclusionAI: Ring-2.6-1T",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "kwaipilot/kat-coder-air-v2.5",
+          "label": "Kwaipilot: KAT-Coder-Air V2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "kwaipilot/kat-coder-pro-v2",
+          "label": "Kwaipilot: KAT-Coder-Pro V2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "kwaipilot/kat-coder-pro-v2.5",
+          "label": "Kwaipilot: KAT-Coder-Pro V2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "liquid/lfm-2.5-2.6b:free",
+          "label": "LiquidAI: LFM2.5-2.6B (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "mancer/weaver",
+          "label": "Mancer: Weaver (alpha)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meituan/longcat-2.0",
+          "label": "Meituan: LongCat 2.0",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-3.1-70b-instruct",
+          "label": "Meta: Llama 3.1 70B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-3.1-8b-instruct",
+          "label": "Meta: Llama 3.1 8B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-3.2-1b-instruct",
+          "label": "Meta: Llama 3.2 1B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-3.2-3b-instruct",
+          "label": "Meta: Llama 3.2 3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-3.3-70b-instruct",
+          "label": "Meta: Llama 3.3 70B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-4-maverick",
+          "label": "Meta: Llama 4 Maverick",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-4-scout",
+          "label": "Meta: Llama 4 Scout",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta-llama/llama-guard-4-12b",
+          "label": "Meta: Llama Guard 4 12B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta/muse-glimmer-30b",
+          "label": "Meta: Muse Glimmer 30B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta/muse-spark-1.1",
+          "label": "Meta: Muse Spark 1.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "meta/muse-spark-1.2",
+          "label": "Meta: Muse Spark 1.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "microsoft/phi-4",
+          "label": "Microsoft: Phi 4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "microsoft/wizardlm-2-8x22b",
+          "label": "WizardLM-2 8x22B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-01",
+          "label": "MiniMax: MiniMax-01",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m1",
+          "label": "MiniMax: MiniMax M1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m2",
+          "label": "MiniMax: MiniMax M2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m2-her",
+          "label": "MiniMax: MiniMax M2-her",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m2.1",
+          "label": "MiniMax: MiniMax M2.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m2.5",
+          "label": "MiniMax: MiniMax M2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m2.7",
+          "label": "MiniMax: MiniMax M2.7",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m3",
+          "label": "MiniMax: MiniMax M3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "minimax/minimax-m3:batch",
+          "label": "MiniMax: MiniMax M3 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/codestral-2508",
+          "label": "Mistral: Codestral 2508",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/ministral-14b-2512",
+          "label": "Mistral: Ministral 3 14B 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/ministral-3b-2512",
+          "label": "Mistral: Ministral 3 3B 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/ministral-8b-2512",
+          "label": "Mistral: Ministral 3 8B 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-large",
+          "label": "Mistral Large",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-large-2407",
+          "label": "Mistral Large 2407",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-large-2512",
+          "label": "Mistral: Mistral Large 3 2512",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-medium-3",
+          "label": "Mistral: Mistral Medium 3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-medium-3-5",
+          "label": "Mistral: Mistral Medium 3.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-medium-3.1",
+          "label": "Mistral: Mistral Medium 3.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-nemo",
+          "label": "Mistral: Mistral Nemo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-saba",
+          "label": "Mistral: Saba",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-small-24b-instruct-2501",
+          "label": "Mistral: Mistral Small 3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-small-2603",
+          "label": "Mistral: Mistral Small 4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-small-3.1-24b-instruct",
+          "label": "Mistral: Mistral Small 3.1 24B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mistral-small-3.2-24b-instruct",
+          "label": "Mistral: Mistral Small 3.2 24B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/mixtral-8x22b-instruct",
+          "label": "Mistral: Mixtral 8x22B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "mistralai/voxtral-small-24b-2507",
+          "label": "Mistral: Voxtral Small 24B 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k2",
+          "label": "MoonshotAI: Kimi K2 0711",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k2-0905",
+          "label": "MoonshotAI: Kimi K2 0905",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k2-thinking",
+          "label": "MoonshotAI: Kimi K2 Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k2.5",
+          "label": "MoonshotAI: Kimi K2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k2.6",
+          "label": "MoonshotAI: Kimi K2.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k2.7-code",
+          "label": "MoonshotAI: Kimi K2.7 Code",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k2.7-code:batch",
+          "label": "MoonshotAI: Kimi K2.7 Code (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "moonshotai/kimi-k3",
+          "label": "MoonshotAI: Kimi K3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "morph/morph-v3-fast",
+          "label": "Morph: Morph V3 Fast",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "morph/morph-v3-large",
+          "label": "Morph: Morph V3 Large",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nex-agi/nex-n2-mini",
+          "label": "Nex AGI: Nex-N2-Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nex-agi/nex-n2-pro",
+          "label": "Nex AGI: Nex-N2-Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nousresearch/hermes-3-llama-3.1-405b",
+          "label": "Nous: Hermes 3 405B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nousresearch/hermes-3-llama-3.1-70b",
+          "label": "Nous: Hermes 3 70B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nousresearch/hermes-4-405b",
+          "label": "Nous: Hermes 4 405B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nousresearch/hermes-4-70b",
+          "label": "Nous: Hermes 4 70B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-30b-a3b",
+          "label": "NVIDIA: Nemotron 3 Nano 30B A3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-30b-a3b:free",
+          "label": "NVIDIA: Nemotron 3 Nano 30B A3B (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "label": "NVIDIA: Nemotron 3 Nano Omni (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "label": "NVIDIA: Nemotron 3 Super",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b:free",
+          "label": "NVIDIA: Nemotron 3 Super (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "label": "NVIDIA: Nemotron 3 Ultra",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:batch",
+          "label": "NVIDIA: Nemotron 3 Ultra (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "NVIDIA: Nemotron 3 Ultra (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-content-safety:free",
+          "label": "NVIDIA: Nemotron 3.5 Content Safety (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning",
+          "label": "NVIDIA: Nemotron 3.5 Lightning",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "label": "NVIDIA: Nemotron 3.5 Lightning (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "nvidia/nemotron-nano-12b-v2-vl:free",
+          "label": "NVIDIA: Nemotron Nano 12B 2 VL (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "nvidia/nemotron-nano-9b-v2:free",
+          "label": "NVIDIA: Nemotron Nano 9B V2 (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo",
+          "label": "OpenAI: GPT-3.5 Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-0613",
+          "label": "OpenAI: GPT-3.5 Turbo (older v0613)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-16k",
+          "label": "OpenAI: GPT-3.5 Turbo 16k",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo-instruct",
+          "label": "OpenAI: GPT-3.5 Turbo Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-3.5-turbo:batch",
+          "label": "OpenAI: GPT-3.5 Turbo (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4",
+          "label": "OpenAI: GPT-4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4-turbo",
+          "label": "OpenAI: GPT-4 Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4-turbo-preview",
+          "label": "OpenAI: GPT-4 Turbo Preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4-turbo:batch",
+          "label": "OpenAI: GPT-4 Turbo (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4.1",
+          "label": "OpenAI: GPT-4.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4.1-mini",
+          "label": "OpenAI: GPT-4.1 Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4.1-mini:batch",
+          "label": "OpenAI: GPT-4.1 Mini (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4.1-nano",
+          "label": "OpenAI: GPT-4.1 Nano",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4.1-nano:batch",
+          "label": "OpenAI: GPT-4.1 Nano (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4.1:batch",
+          "label": "OpenAI: GPT-4.1 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o",
+          "label": "OpenAI: GPT-4o",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o-2024-05-13",
+          "label": "OpenAI: GPT-4o (2024-05-13)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o-2024-08-06",
+          "label": "OpenAI: GPT-4o (2024-08-06)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o-2024-11-20",
+          "label": "OpenAI: GPT-4o (2024-11-20)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o-mini",
+          "label": "OpenAI: GPT-4o-mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o-mini-2024-07-18",
+          "label": "OpenAI: GPT-4o-mini (2024-07-18)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o-mini:batch",
+          "label": "OpenAI: GPT-4o-mini (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-4o:batch",
+          "label": "OpenAI: GPT-4o (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5",
+          "label": "OpenAI: GPT-5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-codex:batch",
+          "label": "OpenAI: GPT-5 Codex (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-image",
+          "label": "OpenAI: GPT-5 Image",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-image-mini",
+          "label": "OpenAI: GPT-5 Image Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-mini",
+          "label": "OpenAI: GPT-5 Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-mini:batch",
+          "label": "OpenAI: GPT-5 Mini (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-nano",
+          "label": "OpenAI: GPT-5 Nano",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-nano:batch",
+          "label": "OpenAI: GPT-5 Nano (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-pro",
+          "label": "OpenAI: GPT-5 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5-pro:batch",
+          "label": "OpenAI: GPT-5 Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.1",
+          "label": "OpenAI: GPT-5.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.1-codex",
+          "label": "OpenAI: GPT-5.1-Codex",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.1-codex-max",
+          "label": "OpenAI: GPT-5.1-Codex-Max",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.1-codex-mini",
+          "label": "OpenAI: GPT-5.1-Codex-Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.1:batch",
+          "label": "OpenAI: GPT-5.1 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.2",
+          "label": "OpenAI: GPT-5.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.2-chat",
+          "label": "OpenAI: GPT-5.2 Chat",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.2-codex",
+          "label": "OpenAI: GPT-5.2-Codex",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.2-pro",
+          "label": "OpenAI: GPT-5.2 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.2-pro:batch",
+          "label": "OpenAI: GPT-5.2 Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.2:batch",
+          "label": "OpenAI: GPT-5.2 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.3-codex",
+          "label": "OpenAI: GPT-5.3-Codex",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4",
+          "label": "OpenAI: GPT-5.4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4-image-2",
+          "label": "OpenAI: GPT-5.4 Image 2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4-mini",
+          "label": "OpenAI: GPT-5.4 Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4-mini:batch",
+          "label": "OpenAI: GPT-5.4 Mini (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4-nano",
+          "label": "OpenAI: GPT-5.4 Nano",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4-nano:batch",
+          "label": "OpenAI: GPT-5.4 Nano (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4-pro",
+          "label": "OpenAI: GPT-5.4 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4-pro:batch",
+          "label": "OpenAI: GPT-5.4 Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.4:batch",
+          "label": "OpenAI: GPT-5.4 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.5",
+          "label": "OpenAI: GPT-5.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.5-pro",
+          "label": "OpenAI: GPT-5.5 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.5-pro:batch",
+          "label": "OpenAI: GPT-5.5 Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.5:batch",
+          "label": "OpenAI: GPT-5.5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-luna",
+          "label": "OpenAI: GPT-5.6 Luna",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-luna-pro",
+          "label": "OpenAI: GPT-5.6 Luna Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-luna-pro:batch",
+          "label": "OpenAI: GPT-5.6 Luna Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-luna:batch",
+          "label": "OpenAI: GPT-5.6 Luna (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-sol",
+          "label": "OpenAI: GPT-5.6 Sol",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-sol-pro",
+          "label": "OpenAI: GPT-5.6 Sol Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-sol-pro:batch",
+          "label": "OpenAI: GPT-5.6 Sol Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-sol:batch",
+          "label": "OpenAI: GPT-5.6 Sol (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-terra",
+          "label": "OpenAI: GPT-5.6 Terra",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-terra-pro",
+          "label": "OpenAI: GPT-5.6 Terra Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-terra-pro:batch",
+          "label": "OpenAI: GPT-5.6 Terra Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5.6-terra:batch",
+          "label": "OpenAI: GPT-5.6 Terra (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-5:batch",
+          "label": "OpenAI: GPT-5 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-audio",
+          "label": "OpenAI: GPT Audio",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-audio-mini",
+          "label": "OpenAI: GPT Audio Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-chat-latest",
+          "label": "OpenAI: GPT Chat Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "OpenAI: gpt-oss-120b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "label": "OpenAI: gpt-oss-20b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/gpt-oss-20b:free",
+          "label": "OpenAI: gpt-oss-20b (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "label": "OpenAI: gpt-oss-safeguard-20b",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o1",
+          "label": "OpenAI: o1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o1-pro",
+          "label": "OpenAI: o1-pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o1-pro:batch",
+          "label": "OpenAI: o1-pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o1:batch",
+          "label": "OpenAI: o1 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3",
+          "label": "OpenAI: o3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3-mini",
+          "label": "OpenAI: o3 Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3-mini-high",
+          "label": "OpenAI: o3 Mini High",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3-mini-high:batch",
+          "label": "OpenAI: o3 Mini High (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3-mini:batch",
+          "label": "OpenAI: o3 Mini (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3-pro",
+          "label": "OpenAI: o3 Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3-pro:batch",
+          "label": "OpenAI: o3 Pro (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o3:batch",
+          "label": "OpenAI: o3 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o4-mini",
+          "label": "OpenAI: o4 Mini",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o4-mini-high",
+          "label": "OpenAI: o4 Mini High",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o4-mini-high:batch",
+          "label": "OpenAI: o4 Mini High (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openai/o4-mini:batch",
+          "label": "OpenAI: o4 Mini (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "openrouter/auto",
+          "label": "Auto Router",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openrouter/auto-beta",
+          "label": "Auto Router (Beta)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openrouter/bodybuilder",
+          "label": "Body Builder (beta)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openrouter/free",
+          "label": "Free Models Router",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openrouter/fusion",
+          "label": "OpenRouter: Fusion",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "openrouter/pareto-code",
+          "label": "Pareto Code Router",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          }
+        },
+        {
+          "id": "perceptron/perceptron-mk1",
+          "label": "Perceptron: Perceptron Mk1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "perplexity/sonar",
+          "label": "Perplexity: Sonar",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "perplexity/sonar-deep-research",
+          "label": "Perplexity: Sonar Deep Research",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "perplexity/sonar-pro",
+          "label": "Perplexity: Sonar Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "perplexity/sonar-pro-search",
+          "label": "Perplexity: Sonar Pro Search",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "perplexity/sonar-reasoning-pro",
+          "label": "Perplexity: Sonar Reasoning Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "poolside/laguna-s-2.1",
+          "label": "Poolside: Laguna S 2.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "poolside/laguna-s-2.1:free",
+          "label": "Poolside: Laguna S 2.1 (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "poolside/laguna-xs-2.1",
+          "label": "Poolside: Laguna XS 2.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "poolside/laguna-xs-2.1:free",
+          "label": "Poolside: Laguna XS 2.1 (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "qwen/qwen-2.5-72b-instruct",
+          "label": "Qwen2.5 72B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen-2.5-7b-instruct",
+          "label": "Qwen: Qwen2.5 7B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen-2.5-coder-32b-instruct",
+          "label": "Qwen2.5 Coder 32B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen-plus",
+          "label": "Qwen: Qwen-Plus",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen-plus-2025-07-28",
+          "label": "Qwen: Qwen Plus 0728",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen-plus-2025-07-28:thinking",
+          "label": "Qwen: Qwen Plus 0728 (thinking)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen2.5-vl-72b-instruct",
+          "label": "Qwen: Qwen2.5 VL 72B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-14b",
+          "label": "Qwen: Qwen3 14B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b",
+          "label": "Qwen: Qwen3 235B A22B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b-2507",
+          "label": "Qwen: Qwen3 235B A22B Instruct 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-235b-a22b-thinking-2507",
+          "label": "Qwen: Qwen3 235B A22B Thinking 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b",
+          "label": "Qwen: Qwen3 30B A3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b-instruct-2507",
+          "label": "Qwen: Qwen3 30B A3B Instruct 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b-thinking-2507",
+          "label": "Qwen: Qwen3 30B A3B Thinking 2507",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-32b",
+          "label": "Qwen: Qwen3 32B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-8b",
+          "label": "Qwen: Qwen3 8B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-coder",
+          "label": "Qwen: Qwen3 Coder 480B A35B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-coder-30b-a3b-instruct",
+          "label": "Qwen: Qwen3 Coder 30B A3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-coder-flash",
+          "label": "Qwen: Qwen3 Coder Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-coder-next",
+          "label": "Qwen: Qwen3 Coder Next",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-coder-plus",
+          "label": "Qwen: Qwen3 Coder Plus",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-max",
+          "label": "Qwen: Qwen3 Max",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-max-thinking",
+          "label": "Qwen: Qwen3 Max Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-next-80b-a3b-instruct",
+          "label": "Qwen: Qwen3 Next 80B A3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-next-80b-a3b-thinking",
+          "label": "Qwen: Qwen3 Next 80B A3B Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-vl-235b-a22b-instruct",
+          "label": "Qwen: Qwen3 VL 235B A22B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-vl-235b-a22b-thinking",
+          "label": "Qwen: Qwen3 VL 235B A22B Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-vl-30b-a3b-instruct",
+          "label": "Qwen: Qwen3 VL 30B A3B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-vl-30b-a3b-thinking",
+          "label": "Qwen: Qwen3 VL 30B A3B Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-vl-32b-instruct",
+          "label": "Qwen: Qwen3 VL 32B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-vl-8b-instruct",
+          "label": "Qwen: Qwen3 VL 8B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3-vl-8b-thinking",
+          "label": "Qwen: Qwen3 VL 8B Thinking",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-122b-a10b",
+          "label": "Qwen: Qwen3.5-122B-A10B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-27b",
+          "label": "Qwen: Qwen3.5-27B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-35b-a3b",
+          "label": "Qwen: Qwen3.5-35B-A3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-397b-a17b",
+          "label": "Qwen: Qwen3.5 397B A17B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-9b",
+          "label": "Qwen: Qwen3.5-9B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-flash-02-23",
+          "label": "Qwen: Qwen3.5-Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-plus-02-15",
+          "label": "Qwen: Qwen3.5 Plus 2026-02-15",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.5-plus-20260420",
+          "label": "Qwen: Qwen3.5 Plus 2026-04-20",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.6-27b",
+          "label": "Qwen: Qwen3.6 27B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.6-35b-a3b",
+          "label": "Qwen: Qwen3.6 35B A3B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.6-flash",
+          "label": "Qwen: Qwen3.6 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.6-max-preview",
+          "label": "Qwen: Qwen3.6 Max Preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.6-plus",
+          "label": "Qwen: Qwen3.6 Plus",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.7-flash",
+          "label": "Qwen: Qwen3.7 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.7-max",
+          "label": "Qwen: Qwen3.7 Max",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.7-plus",
+          "label": "Qwen: Qwen3.7 Plus",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.8-2.4t-a95b",
+          "label": "Qwen: Qwen3.8 2.4T A95B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "label": "Qwen: Qwen3.8 27B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "qwen/qwen3.8-max",
+          "label": "Qwen: Qwen3.8 Max",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "rekaai/reka-edge",
+          "label": "Reka Edge",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "rekaai/reka-flash-3",
+          "label": "Reka Flash 3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "relace/relace-apply-3",
+          "label": "Relace: Relace Apply 3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "relace/relace-search",
+          "label": "Relace: Relace Search",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "sakana/fugu-ultra",
+          "label": "Sakana: Fugu Ultra",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "sakana/sakana-namazu",
+          "label": "Sakana: Sakana Namazu",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "sao10k/l3-lunaris-8b",
+          "label": "Sao10K: Llama 3 8B Lunaris",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "sao10k/l3.1-euryale-70b",
+          "label": "Sao10K: Llama 3.1 Euryale 70B v2.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "sao10k/l3.3-euryale-70b",
+          "label": "Sao10K: Llama 3.3 Euryale 70B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "stepfun/step-3.5-flash",
+          "label": "StepFun: Step 3.5 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "stepfun/step-3.7-flash",
+          "label": "StepFun: Step 3.7 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "tencent/hunyuan-a13b-instruct",
+          "label": "Tencent: Hunyuan A13B Instruct",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "tencent/hy3",
+          "label": "Tencent: Hy3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "tencent/hy3-preview",
+          "label": "Tencent: Hy3 preview",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "thedrummer/cydonia-24b-v4.1",
+          "label": "TheDrummer: Cydonia 24B V4.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "thedrummer/rocinante-12b",
+          "label": "TheDrummer: Rocinante 12B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "thedrummer/skyfall-36b-v2",
+          "label": "TheDrummer: Skyfall 36B V2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "thedrummer/unslopnemo-12b",
+          "label": "TheDrummer: UnslopNemo 12B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "thinkingmachines/inkling",
+          "label": "Thinking Machines: Inkling",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "thinkingmachines/inkling-small",
+          "label": "Thinking Machines: Inkling Small",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "thinkingmachines/inkling:batch",
+          "label": "Thinking Machines: Inkling (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "undi95/remm-slerp-l2-13b",
+          "label": "ReMM SLERP 13B",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "upstage/solar-pro-3",
+          "label": "Upstage: Solar Pro 3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "upstage/solar-pro4",
+          "label": "Upstage: Solar Pro 4",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "writer/palmyra-x5",
+          "label": "Writer: Palmyra X5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "x-ai/grok-4.20",
+          "label": "SpaceXAI: Grok 4.20",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "x-ai/grok-4.20-multi-agent",
+          "label": "SpaceXAI: Grok 4.20 Multi-Agent",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "x-ai/grok-4.3",
+          "label": "SpaceXAI: Grok 4.3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "x-ai/grok-4.5",
+          "label": "SpaceXAI: Grok 4.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "x-ai/grok-4.6",
+          "label": "SpaceXAI: Grok 4.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "x-ai/grok-build-0.1",
+          "label": "SpaceXAI: Grok Build 0.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "xiaomi/mimo-v2.5",
+          "label": "Xiaomi: MiMo-V2.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "xiaomi/mimo-v2.5-pro",
+          "label": "Xiaomi: MiMo-V2.5-Pro",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-4.5",
+          "label": "Z.ai: GLM 4.5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-4.5-air",
+          "label": "Z.ai: GLM 4.5 Air",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-4.5v",
+          "label": "Z.ai: GLM 4.5V",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-4.6",
+          "label": "Z.ai: GLM 4.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-4.6v",
+          "label": "Z.ai: GLM 4.6V",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-4.7",
+          "label": "Z.ai: GLM 4.7",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-4.7-flash",
+          "label": "Z.ai: GLM 4.7 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-5",
+          "label": "Z.ai: GLM 5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-5-turbo",
+          "label": "Z.ai: GLM 5 Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-5.1",
+          "label": "Z.ai: GLM 5.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "label": "Z.ai: GLM 5.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-5.2:batch",
+          "label": "Z.ai: GLM 5.2 (batch)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-5.2:free",
+          "label": "Z.ai: GLM 5.2 (free)",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "z-ai/glm-5.3",
+          "label": "Z.ai: GLM 5.3",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "z-ai/glm-5v-turbo",
+          "label": "Z.ai: GLM 5V Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~anthropic/claude-fable-latest",
+          "label": "Anthropic: Claude Fable Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~anthropic/claude-haiku-latest",
+          "label": "Anthropic Claude Haiku Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~anthropic/claude-opus-latest",
+          "label": "Anthropic: Claude Opus Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~anthropic/claude-sonnet-latest",
+          "label": "Anthropic Claude Sonnet Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~deepseek/deepseek-v4-flash-latest",
+          "label": "DeepSeek V4 Flash Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~google/gemini-flash-latest",
+          "label": "Google Gemini Flash Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~google/gemini-pro-latest",
+          "label": "Google Gemini Pro Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~moonshotai/kimi-latest",
+          "label": "MoonshotAI Kimi Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~openai/gpt-latest",
+          "label": "OpenAI GPT Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~openai/gpt-mini-latest",
+          "label": "OpenAI GPT Mini Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "~x-ai/grok-latest",
+          "label": "xAI: Grok Latest",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        }
+      ]
+    },
+    "xai": {
+      "source": "error",
+      "error": "Provider xai is not configured. Add an API key in backend/.env or enable LLM_DEMO_KEYS_ENABLED.",
+      "models": []
+    },
+    "zai": {
+      "source": "api",
+      "models": [
+        {
+          "id": "glm-4.7-flash",
+          "label": "GLM-4.7 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "glm-4.5-flash",
+          "label": "GLM-4.5 Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "free"
+        },
+        {
+          "id": "glm-4.6v-flash",
+          "label": "GLM-4.6V Flash",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "free"
+        }
+      ]
+    },
+    "zai-pro": {
+      "source": "api",
+      "models": [
+        {
+          "id": "glm-4.7",
+          "label": "GLM-4.7",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-4.7-flashx",
+          "label": "GLM-4.7 FlashX",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-5",
+          "label": "GLM-5",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-5.1",
+          "label": "GLM-5.1",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-5.2",
+          "label": "GLM-5.2",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-5-turbo",
+          "label": "GLM-5 Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-4.6",
+          "label": "GLM-4.6",
+          "capabilities": {
+            "chat": true,
+            "vision": false,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-4.6v",
+          "label": "GLM-4.6V",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-4.6v-flashx",
+          "label": "GLM-4.6V FlashX",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        },
+        {
+          "id": "glm-5v-turbo",
+          "label": "GLM-5V Turbo",
+          "capabilities": {
+            "chat": true,
+            "vision": true,
+            "tools": true
+          },
+          "billing": "paid"
+        }
+      ]
+    }
+  }
+}

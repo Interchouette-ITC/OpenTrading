@@ -1,0 +1,12 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+/// Default border (1px solid --app-border). Use for panels, dividers.
+@mixin border-default {
+  border: 1px solid var(--app-border);
+}
+
+/// Input-style border (--app-border-input).
+@mixin border-input {
+  border: 1px solid var(--app-border-input);
+}

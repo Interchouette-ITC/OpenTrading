@@ -1,0 +1,69 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (isOpen()) {
+  <div
+    class="modal-backdrop fade show"
+    [attr.role]="dismissible() ? 'button' : null"
+    [attr.tabindex]="dismissible() ? 0 : null"
+    (click)="dismissible() ? onCloseButton() : null"
+    (keydown.enter)="dismissible() ? onCloseButton() : null"
+    (keydown.space)="
+      dismissible() ? onCloseButton() : null; $event.preventDefault()
+    "
+  ></div>
+  <div
+    class="modal fade show modal--visible"
+    [class.modal--fullscreen]="fullscreen()"
+    tabindex="0"
+    role="dialog"
+    [attr.aria-labelledby]="fullscreen() ? null : titleId()"
+    (click)="onOuterClick($event)"
+    (keydown.enter)="onOuterClick($event)"
+    (keydown.space)="onOuterClick($event); $event.preventDefault()"
+  >
+    <div
+      class="modal-dialog"
+      [class.modal-dialog--fullscreen]="fullscreen()"
+      [class.modal-dialog--large]="dialogSize() === 'large'"
+      role="document"
+      tabindex="0"
+      (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()"
+    >
+      <div
+        class="modal-content"
+        [class.modal-content--fullscreen]="fullscreen()"
+      >
+        @if (!fullscreen()) {
+          <div class="modal-header">
+            <h5 [id]="titleId()" class="modal-title">{{ title() }}</h5>
+            @if (dismissible()) {
+              <button
+                type="button"
+                class="btn-close"
+                (click)="onCloseButton()"
+                (keydown.enter)="onCloseButton()"
+                (keydown.space)="onCloseButton(); $event.preventDefault()"
+                aria-label="Close"
+              ></button>
+            }
+          </div>
+        }
+        <div class="modal-body" [class.modal-body--fullscreen]="fullscreen()">
+          @if (fullscreen() && dismissible()) {
+            <button
+              type="button"
+              class="app-modal__fullscreen-close"
+              (click)="onCloseButton()"
+              (keydown.enter)="onCloseButton()"
+              (keydown.space)="onCloseButton(); $event.preventDefault()"
+              aria-label="Close"
+            ></button>
+          }
+          <ng-content />
+        </div>
+      </div>
+    </div>
+  </div>
+}

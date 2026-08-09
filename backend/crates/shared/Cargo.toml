@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "shared"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+description = "Shared configuration for open-trading backend components"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+utoipa = { workspace = true }
+config = { version = "0.15", default-features = false }
+dotenvy = { version = "0.15", default-features = false }
+open-trading-exchange = { path = "../exchange" }
+reqwest = { workspace = true }
+tokio = { workspace = true, features = [
+    "rt-multi-thread",
+    "sync",
+    "time",
+    "macros",
+] }

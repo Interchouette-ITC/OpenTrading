@@ -1,0 +1,28 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  class="chart-interval-toolbar"
+  id="header-toolbar-intervals"
+  role="radiogroup"
+  aria-orientation="horizontal"
+  aria-label="Chart interval"
+>
+  @for (opt of options(); track opt.value) {
+    <button
+      type="button"
+      class="chart-interval-toolbar__btn"
+      [class.chart-interval-toolbar__btn--active]="interval() === opt.value"
+      [class.chart-interval-toolbar__btn--disabled]="opt.disabled"
+      [disabled]="opt.disabled"
+      [attr.aria-label]="opt.title"
+      role="radio"
+      [attr.aria-checked]="interval() === opt.value"
+      [attr.aria-disabled]="opt.disabled"
+      [attr.title]="opt.title"
+      (click)="select(opt)"
+    >
+      {{ opt.label }}
+    </button>
+  }
+</div>

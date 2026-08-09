@@ -1,0 +1,143 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.market-picker-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  color: var(--app-text);
+  font-size: 0.875rem;
+  transition: background-color 0.15s, color 0.15s;
+  list-style: none;
+
+  &:hover {
+    background-color: var(--app-surface-elevated);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--app-primary);
+    outline-offset: -0.125rem;
+  }
+
+  &--in-watchlist {
+    color: var(--app-text-muted);
+    background-color: var(--app-primary-subtle);
+  }
+
+  &--active {
+    background-color: var(--app-surface-elevated);
+    outline: 0.125rem solid var(--app-primary);
+    outline-offset: -0.125rem;
+  }
+
+  &--compact {
+    padding-left: 2.25rem;
+  }
+}
+
+.market-picker-row__icon {
+  flex-shrink: 0;
+}
+
+.market-picker-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.market-picker-row__pair {
+  display: flex;
+  align-items: baseline;
+  gap: 0.125rem;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.market-picker-row__base {
+  font-weight: 600;
+  color: var(--app-primary);
+}
+
+.market-picker-row__slash {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.market-picker-row__quote {
+  font-size: 0.8125rem;
+  color: var(--app-text-muted);
+}
+
+.market-picker-row__symbol {
+  font-weight: 600;
+}
+
+.market-picker-row__name {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.market-picker-row__venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  justify-self: end;
+}
+
+.market-picker-row__logo {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  flex-shrink: 0;
+}
+
+.market-picker-row__exchange {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+}
+
+.market-picker-row__action {
+  background: none;
+  border: none;
+  color: var(--app-text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  transition: color 0.15s, background-color 0.15s;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+
+  &:hover {
+    color: var(--app-text);
+    background-color: var(--app-surface-elevated);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--app-primary);
+    outline-offset: 0.125rem;
+  }
+
+  &--remove {
+    color: var(--app-error);
+
+    &:hover {
+      color: var(--app-text);
+      background-color: var(--app-error);
+    }
+  }
+}

@@ -1,0 +1,166 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<section class="filter-editor">
+  <p class="filter-editor__intro">
+    The alert plays when a candle closes
+    <strong>only if every condition below is true</strong>
+    (AND). Leave empty to play on every close.
+  </p>
+
+  <div class="filter-editor__presets" aria-label="Filter presets">
+    <span class="filter-editor__presets-label">Recipes</span>
+    <div class="filter-editor__preset-chips">
+      @for (preset of presets; track preset.id) {
+        <button
+          type="button"
+          class="filter-editor__preset-chip"
+          [title]="preset.hint"
+          (click)="applyPreset(preset)"
+        >
+          <span class="filter-editor__preset-name">{{ preset.label }}</span>
+          @if (preset.pairsWith === 'up') {
+            <span
+              class="filter-editor__preset-tag filter-editor__preset-tag--up"
+              >▲</span
+            >
+          } @else if (preset.pairsWith === 'down') {
+            <span
+              class="filter-editor__preset-tag filter-editor__preset-tag--down"
+              >▼</span
+            >
+          }
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (!hasFilters()) {
+    <p class="filter-editor__empty">
+      No filters — the alert plays on every green/red candle close.
+    </p>
+  }
+
+  <ul class="filter-editor__list">
+    @for (filter of filters(); track $index; let i = $index) {
+      <li
+        class="filter-editor__row"
+        [class.filter-editor__row--pass]="resultFor(i)?.passed === true"
+        [class.filter-editor__row--fail]="resultFor(i)?.passed === false"
+      >
+        <div class="filter-editor__row-fields">
+          <select
+            class="filter-editor__select"
+            [value]="filter.indicatorId"
+            (change)="onIndicatorChange(i, $event)"
+          >
+            @for (entry of catalog; track entry.id) {
+              <option [value]="entry.id">{{ entry.label }}</option>
+            }
+          </select>
+
+          <select
+            class="filter-editor__select filter-editor__select--narrow"
+            [value]="filter.output"
+            (change)="onOutputChange(i, $event)"
+          >
+            @for (out of outputsFor(filter.indicatorId); track out.key) {
+              <option [value]="out.key">{{ out.label }}</option>
+            }
+          </select>
+
+          <select
+            class="filter-editor__select filter-editor__select--op"
+            [value]="filter.op"
+            (change)="onOpChange(i, $event)"
+          >
+            @for (op of allowedOpsFor(filter.indicatorId); track op) {
+              <option [value]="op">{{ opLabel(op) }}</option>
+            }
+          </select>
+
+          <input
+            class="filter-editor__input filter-editor__input--value"
+            type="number"
+            step="any"
+            [value]="filter.value"
+            (input)="onValueInput(i, $event)"
+          />
+
+          @if (entryFor(filter.indicatorId)?.defaultPeriod !== undefined) {
+            <input
+              class="filter-editor__input filter-editor__input--period"
+              type="number"
+              min="1"
+              placeholder="period"
+              [value]="
+                filter.period ?? entryFor(filter.indicatorId)?.defaultPeriod
+              "
+              (input)="onPeriodInput(i, $event)"
+            />
+          }
+        </div>
+
+        @if (resultFor(i); as result) {
+          <p
+            class="filter-editor__result"
+            [class.filter-editor__result--pass]="result.passed"
+          >
+            Now: {{ result.current ?? '—' }}
+            @if (result.passed) {
+              <span>· passes</span>
+            } @else {
+              <span>· fails</span>
+            }
+          </p>
+        }
+
+        <button
+          type="button"
+          class="filter-editor__remove"
+          aria-label="Remove condition"
+          (click)="removeFilter(i)"
+        >
+          ×
+        </button>
+      </li>
+    }
+  </ul>
+
+  <div class="filter-editor__toolbar">
+    <button type="button" class="filter-editor__btn" (click)="addFilter()">
+      + Add condition
+    </button>
+    @if (hasFilters()) {
+      <button
+        type="button"
+        class="filter-editor__btn filter-editor__btn--ghost"
+        (click)="clearFilters()"
+      >
+        Clear all
+      </button>
+      <button
+        type="button"
+        class="filter-editor__btn filter-editor__btn--check"
+        [disabled]="checkLoading()"
+        (click)="requestCheck()"
+      >
+        {{ checkLoading() ? 'Checking…' : 'Check now' }}
+      </button>
+    }
+  </div>
+
+  @if (checkPassed() !== null && hasFilters()) {
+    <p
+      class="filter-editor__verdict"
+      [class.filter-editor__verdict--pass]="checkPassed()"
+      [class.filter-editor__verdict--fail]="!checkPassed()"
+    >
+      @if (checkPassed()) {
+        All conditions pass on the latest closed candle — the alert would play.
+      } @else {
+        Some conditions fail — the alert would be skipped this candle.
+      }
+    </p>
+  }
+</section>

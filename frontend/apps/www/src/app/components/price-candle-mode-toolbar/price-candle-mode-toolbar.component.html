@@ -1,0 +1,58 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  class="price-candle-mode-toolbar"
+  role="radiogroup"
+  aria-orientation="horizontal"
+  aria-label="Price candle style"
+>
+  @for (opt of options; track opt.value) {
+    <button
+      type="button"
+      class="price-candle-mode-toolbar__btn"
+      [class.price-candle-mode-toolbar__btn--active]="mode() === opt.value"
+      [attr.aria-label]="opt.label"
+      [attr.title]="opt.label"
+      role="radio"
+      [attr.aria-checked]="mode() === opt.value"
+      (click)="select(opt)"
+    >
+      @switch (opt.value) {
+        @case (PriceCandleMode.Candles) {
+          <svg
+            class="price-candle-mode-toolbar__icon"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
+            <path
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              d="M3 2v8M3 6h0M6 3.5v5M6 6h0M9 1.5v9M9 5.5h0"
+            />
+            <rect x="2.25" y="4" width="1.5" height="3" fill="currentColor" />
+            <rect x="5.25" y="5" width="1.5" height="2" fill="currentColor" />
+            <rect x="8.25" y="3.5" width="1.5" height="4" fill="currentColor" />
+          </svg>
+        }
+        @case (PriceCandleMode.HeikinAshi) {
+          <svg
+            class="price-candle-mode-toolbar__icon"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
+            <path
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              d="M3.5 3.5v5M8.5 2.5v7"
+            />
+            <rect x="2.5" y="4.5" width="2" height="3" fill="currentColor" />
+            <rect x="7.5" y="4" width="2" height="4" fill="currentColor" />
+          </svg>
+        }
+      }
+    </button>
+  }
+</div>

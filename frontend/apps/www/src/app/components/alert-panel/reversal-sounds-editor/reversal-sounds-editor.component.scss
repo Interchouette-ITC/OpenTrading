@@ -1,0 +1,304 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.reversal-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  border: 1px dashed var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-surface-elevated);
+}
+
+.reversal-editor__intro {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+
+  strong {
+    color: var(--app-text);
+    font-weight: 600;
+  }
+}
+
+.reversal-editor__master {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.375rem 0.4375rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-bg);
+  cursor: pointer;
+}
+
+.reversal-editor__master-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.reversal-editor__master-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.reversal-editor__master-hint {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  line-height: 1.35;
+}
+
+.reversal-editor__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.reversal-editor__patterns-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.375rem;
+}
+
+.reversal-editor__patterns-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-text-muted);
+}
+
+.reversal-editor__patterns-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reversal-editor__link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--app-accent);
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.125rem;
+
+  &:hover {
+    color: var(--app-text);
+  }
+}
+
+.reversal-editor__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.reversal-editor__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-height: 5.5rem;
+  padding: 0.4375rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.375rem;
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: var(--app-accent);
+  }
+
+  &--selected {
+    border-color: var(--app-text);
+    box-shadow: 0 0 0 1px var(--app-text);
+    background: var(--app-surface-hover);
+  }
+
+  &--bull.reversal-editor__card--selected,
+  &--bear.reversal-editor__card--selected {
+    border-color: var(--app-text);
+    box-shadow: 0 0 0 1px var(--app-text);
+    background: var(--app-surface-hover);
+  }
+}
+
+.reversal-editor__card-icon {
+  display: block;
+  width: 1.75rem;
+  height: 1.125rem;
+  border-radius: 0.125rem;
+  background: var(--app-border);
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0.0625rem;
+    background: var(--app-text-muted);
+  }
+
+  &--engulfing {
+    background: var(--app-border);
+
+    &::before {
+      width: 0.5rem;
+      height: 0.625rem;
+      top: 0.3125rem;
+      opacity: 0.55;
+    }
+
+    &::after {
+      width: 0.75rem;
+      height: 0.875rem;
+      top: 0.1875rem;
+      background: var(--app-text);
+    }
+  }
+
+  &--hammer {
+    background: var(--app-surface-hover);
+
+    &::before {
+      width: 0.375rem;
+      height: 0.375rem;
+      top: 0.1875rem;
+      background: var(--app-text);
+    }
+
+    &::after {
+      width: 0.125rem;
+      height: 0.625rem;
+      top: 0.4375rem;
+      background: var(--app-text);
+    }
+  }
+
+  &--doji {
+    background: var(--app-surface-elevated);
+
+    &::before {
+      width: 0.125rem;
+      height: 0.75rem;
+      top: 0.1875rem;
+    }
+
+    &::after {
+      width: 0.5rem;
+      height: 0.125rem;
+      top: 0.5rem;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+.reversal-editor__card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reversal-editor__card-hint {
+  font-size: 0.625rem;
+  line-height: 1.35;
+  color: var(--app-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reversal-editor__warn {
+  margin: 0.375rem 0 0;
+  font-size: 0.75rem;
+  color: var(--app-text);
+}
+
+.reversal-editor__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--app-text-muted);
+  cursor: pointer;
+}
+
+.reversal-editor__scan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.reversal-editor__scan-btn {
+  align-self: flex-start;
+  padding: 0.3125rem 0.625rem;
+  border: 1px solid var(--app-accent);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--app-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--app-surface-hover);
+  }
+}
+
+.reversal-editor__scan-result {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--app-text-muted);
+  background: var(--app-surface-elevated);
+  border: 1px solid var(--app-border);
+
+  &--hit {
+    color: var(--app-text);
+    background: var(--app-surface-hover);
+    border-color: var(--app-text);
+  }
+}
+
+@media (max-width: 48rem) {
+  .reversal-editor__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .reversal-editor__card {
+    min-height: 0;
+  }
+
+  .reversal-editor__card-hint {
+    -webkit-line-clamp: 2;
+  }
+
+  .reversal-editor__scan-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

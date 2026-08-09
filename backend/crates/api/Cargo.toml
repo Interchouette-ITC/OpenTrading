@@ -1,0 +1,67 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "open-trading-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+readme.workspace = true
+keywords.workspace = true
+description = "HTTP API server for open-trading (exchange data, LLM); used by NestJS"
+
+[lib]
+name = "open_trading_api"
+path = "src/lib.rs"
+
+[features]
+default = ["swagger-ui"]
+swagger-ui = ["utoipa-swagger-ui"]
+# Optional TradingView screener client (path dep). Off by default.
+screener = ["dep:tvscreener"]
+
+[[bin]]
+name = "open-trading-api"
+path = "src/main.rs"
+
+[dependencies]
+jsonwebtoken = { version = "11", default-features = false, features = [
+    "aws_lc_rs",
+] }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+utoipa = { workspace = true }
+async-trait = { workspace = true }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+validator = { version = "0.21", default-features = false, features = [
+    "derive",
+] }
+rustls = { workspace = true }
+actix-web = { version = "4", features = ["macros"] }
+actix-cors = "0.7"
+reqwest = { workspace = true }
+actix-ws = "0.4"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+open-trading-database = { path = "../database" }
+open-trading-exchange = { path = "../exchange" }
+open-trading-llm = { path = "../llm" }
+open-trading-mcp = { path = "../mcp" }
+open-trading-indicators = { path = "../indicators" }
+utoipa-swagger-ui = { version = "10", optional = true, features = [
+    "actix-web",
+], default-features = false }
+# Optional; enable with `--features screener`.
+tvscreener = { git = "https://github.com/Interchouette-ITC/tvscreener-rs", optional = true }
+shared = { path = "../shared" }
+
+urlencoding = "2"
+base64 = { workspace = true }

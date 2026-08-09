@@ -1,0 +1,105 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.trend-chart {
+  position: relative;
+  width: 100%;
+  height: 12rem;
+  min-height: 12rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.5rem;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  &__content-inner {
+    position: absolute;
+    inset: 0;
+    background: var(--app-chart-inner-bg);
+    border-radius: 0.25rem;
+  }
+
+  &__error {
+    font-size: 0.6875rem;
+    color: var(--app-text-muted);
+    background: var(--app-chart-inner-bg);
+    border-radius: 0.25rem;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  &__y-labels {
+    position: absolute;
+    right: 0.25rem;
+    top: 0.5rem;
+    bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
+    text-align: right;
+  }
+
+  &__y-label {
+    font-size: 0.625rem;
+    color: var(--app-text-muted);
+    line-height: 1;
+  }
+
+  &__x-labels {
+    position: absolute;
+    left: 0.5rem;
+    right: 2.75rem;
+    bottom: 0.25rem;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__x-label {
+    font-size: 0.625rem;
+    color: var(--app-text-muted);
+    line-height: 1;
+  }
+
+  &__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  &__axis {
+    stroke: var(--app-border);
+    stroke-width: 0.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  &__grid-line {
+    stroke: var(--app-border);
+    stroke-width: 0.5;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  &__path {
+    stroke: var(--app-chart-line);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+}

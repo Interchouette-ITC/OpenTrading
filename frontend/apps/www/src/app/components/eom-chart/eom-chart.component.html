@@ -1,0 +1,22 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-chart-shell
+  class="eom-chart"
+  [loading]="loading()"
+  [error]="error()"
+  [hasData]="candles().length > 0"
+  [contextMenuOpen]="contextMenuOpen()"
+  [contextMenuPosition]="contextMenuPosition()"
+  (contextMenu)="onContextMenu($event)"
+  (auto)="onAutoFitPriceScale()"
+  (snapshot)="onSnapshot()"
+  (resetScale)="onResetPriceScale()"
+>
+  <div
+    #chartContainer
+    class="eom-chart__container"
+    role="img"
+    [attr.aria-label]="'EOM chart ' + symbol()"
+  ></div>
+</app-chart-shell>

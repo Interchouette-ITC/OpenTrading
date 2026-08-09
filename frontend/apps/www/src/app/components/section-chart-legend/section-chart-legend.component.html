@@ -1,0 +1,93 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (chartType() === 'adx') {
+  <div class="section-chart-legend__group" role="group" aria-label="ADX legend">
+    <span
+      class="section-chart-legend__item section-chart-legend__item--plus-di"
+      title="+DI measures upward price movement strength; rising +DI suggests bullish momentum."
+      >+DI (positive)</span
+    >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--adx"
+      title="Average Directional Index measures how strong the trend is regardless of direction; higher means stronger trend."
+      >Average Directional Index (trend strength)</span
+    >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--minus-di"
+      title="-DI measures downward price movement strength; rising -DI suggests bearish momentum."
+      >-DI (negative)</span
+    >
+  </div>
+} @else if (chartType() === 'cumulativeVolume') {
+  <div
+    class="section-chart-legend__group"
+    role="group"
+    aria-label="Cumulative volume legend"
+  >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--cumulative-obv"
+      title="On-Balance Volume: cumulative volume on up closes minus down closes. Rising suggests buying pressure; falling suggests selling pressure."
+      >On-Balance Volume</span
+    >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--cumulative-ad"
+      title="Accumulation/Distribution: cumulative money flow from bar close position. Rising suggests accumulation; falling suggests distribution."
+      >Accumulation/Distribution</span
+    >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--cumulative-vpt"
+      title="Volume Price Trend: volume weighted by percent price change. Rising suggests volume supporting price up; falling suggests volume supporting price down."
+      >Volume Price Trend</span
+    >
+  </div>
+} @else if (chartType() === 'nviPvi') {
+  <div
+    class="section-chart-legend__group"
+    role="group"
+    aria-label="NVI/PVI legend"
+  >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--nvi"
+      title="Negative Volume Index: price change on lower-volume days. Rising suggests smart money accumulating; falling suggests the opposite."
+      >Negative Volume Index</span
+    >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--pvi"
+      title="Positive Volume Index: price change on higher-volume days. Rising suggests crowd buying; falling suggests crowd selling."
+      >Positive Volume Index</span
+    >
+  </div>
+} @else if (chartType() === 'bollinger') {
+  <div
+    class="section-chart-legend__group"
+    role="group"
+    aria-label="Bollinger legend"
+  >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--bollinger-upper"
+      title="Upper band: volatility band above the middle. Price near or above suggests overbought; falling back from it suggests resistance."
+      >Upper</span
+    >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--bollinger-middle"
+      title="Simple Moving Average: middle line of the bands. Price above suggests strength; below suggests weakness."
+      >Simple Moving Average</span
+    >
+    <span
+      class="section-chart-legend__item section-chart-legend__item--bollinger-lower"
+      title="Lower band: volatility band below the middle. Price near or below suggests oversold; bouncing from it suggests support."
+      >Lower</span
+    >
+  </div>
+} @else if (chartTypeDescription(chartType()); as desc) {
+  <span
+    class="section-chart-legend__item"
+    [class.section-chart-legend__item--atr]="chartType() === 'atr'"
+    [class.section-chart-legend__item--cmf]="chartType() === 'cmf'"
+    [class.section-chart-legend__item--vwap]="chartType() === 'vwap'"
+    [class.section-chart-legend__item--eom]="chartType() === 'eom'"
+    [attr.title]="chartTypeTitle(chartType())"
+    >{{ desc }}</span
+  >
+}

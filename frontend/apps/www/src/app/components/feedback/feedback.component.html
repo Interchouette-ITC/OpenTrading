@@ -1,0 +1,152 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="feedbackModal.isOpen()"
+  title="Send Feedback"
+  titleId="feedback-title"
+  dialogSize="large"
+  (closed)="onClose()"
+>
+  <div class="feedback">
+    <div
+      class="feedback__categories"
+      role="radiogroup"
+      aria-label="Feedback category"
+    >
+      @for (option of categories; track option.id) {
+        <button
+          type="button"
+          class="feedback__category"
+          [class.feedback__category--selected]="category() === option.id"
+          role="radio"
+          [attr.aria-checked]="category() === option.id"
+          (click)="selectCategory(option.id)"
+        >
+          <span class="feedback__category-title">{{ option.title }}</span>
+          <span class="feedback__category-subtitle">{{ option.subtitle }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="feedback__contact-row">
+      <label class="app-modal__label" for="feedback-name">
+        Name
+        <span class="feedback__optional">(optional)</span>
+        <input
+          id="feedback-name"
+          type="text"
+          class="app-modal__input"
+          autocomplete="name"
+          [value]="name()"
+          [disabled]="submitting()"
+          placeholder="Your name"
+          (input)="onNameInput($any($event.target).value)"
+        />
+      </label>
+      <label class="app-modal__label" for="feedback-email">
+        Email
+        <span class="feedback__optional">(optional)</span>
+        <input
+          id="feedback-email"
+          type="email"
+          class="app-modal__input"
+          autocomplete="email"
+          [value]="email()"
+          [disabled]="submitting()"
+          placeholder="you@example.com"
+          (input)="onEmailInput($any($event.target).value)"
+        />
+      </label>
+    </div>
+
+    <label class="app-modal__label" for="feedback-message">Message</label>
+    <textarea
+      id="feedback-message"
+      class="feedback__textarea"
+      rows="6"
+      [value]="message()"
+      [placeholder]="selectedCategory()?.placeholder ?? 'Describe…'"
+      [disabled]="submitting()"
+      (input)="onMessageInput($any($event.target).value)"
+    ></textarea>
+
+    <div class="feedback__attach-row">
+      <label class="feedback__attach-btn">
+        <input
+          type="file"
+          class="feedback__file-input"
+          accept="image/png,image/jpeg,image/gif"
+          multiple
+          [disabled]="submitting() || attachments().length >= 2"
+          (change)="onFilesSelected($event)"
+        />
+        Attach images
+      </label>
+      <span class="feedback__attach-hint"
+        >PNG, JPEG, or GIF · max 2 · 3 MB each</span
+      >
+    </div>
+
+    @if (fileError(); as err) {
+      <p class="feedback__error" role="alert">{{ err }}</p>
+    }
+
+    @if (attachments().length > 0) {
+      <ul class="feedback__thumbs" aria-label="Attached images">
+        @for (item of attachments(); track item.objectUrl; let i = $index) {
+          <li class="feedback__thumb">
+            <img
+              class="feedback__thumb-image"
+              [src]="item.objectUrl"
+              [alt]="item.file.name"
+            />
+            <button
+              type="button"
+              class="feedback__thumb-remove"
+              [attr.aria-label]="'Remove ' + item.file.name"
+              [disabled]="submitting()"
+              (click)="removeAttachment(i)"
+            >
+              Remove
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (submitError(); as err) {
+      <p class="feedback__error" role="alert">{{ err }}</p>
+    }
+
+    <div class="feedback__actions">
+      @if (secondsUntilSend() > 0) {
+        <p class="feedback__wait-hint">
+          You can send again in {{ secondsUntilSend() }}s
+        </p>
+      }
+      <div class="app-modal__actions">
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--secondary"
+          [disabled]="submitting()"
+          (click)="onClose()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--primary"
+          [disabled]="!canSubmit()"
+          (click)="onSubmit()"
+        >
+          @if (submitting()) {
+            Sending…
+          } @else {
+            Send Feedback
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</app-modal>

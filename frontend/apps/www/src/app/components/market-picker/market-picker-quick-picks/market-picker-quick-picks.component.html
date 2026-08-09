@@ -1,0 +1,82 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="market-picker-quick">
+  <div class="market-picker-quick__section">
+    <span class="market-picker-quick__label">Popular by volume</span>
+    @if (popularLoading() && popular().length === 0) {
+      <div class="market-picker-quick__pills" aria-busy="true">
+        @for (slot of popularSkeletonSlots; track slot) {
+          <span
+            class="market-picker-quick__pill market-picker-quick__pill--skeleton"
+          ></span>
+        }
+      </div>
+    } @else if (popular().length > 0) {
+      <div class="market-picker-quick__pills">
+        @for (item of popular(); track item.symbol + item.exchange_id) {
+          <button
+            type="button"
+            class="market-picker-quick__pill"
+            [class.market-picker-quick__pill--in-watchlist]="
+              isInWatchlist()(item.symbol, item.exchange_id)
+            "
+            (click)="addPopular.emit(item)"
+            [attr.aria-label]="
+              isInWatchlist()(item.symbol, item.exchange_id)
+                ? item.base + ' already in watchlist'
+                : 'Add ' + item.base + ' to watchlist'
+            "
+          >
+            <app-asset-icon
+              size="sm"
+              [imageUrl]="item.base_image_url"
+              [symbol]="item.base"
+              [letterFallback]="false"
+            />
+            <span class="market-picker-quick__pill-symbol" translate="no">{{
+              item.base
+            }}</span>
+            <app-exchange-logo
+              [exchangeId]="item.exchange_id"
+              [exchangeName]="exchangeLabel(item.exchange)"
+              size="xs"
+            />
+          </button>
+        }
+      </div>
+    }
+  </div>
+  @if (recents().length > 0) {
+    <div class="market-picker-quick__section">
+      <span class="market-picker-quick__label">Recent</span>
+      <ul class="market-picker-quick__recents">
+        @for (item of recents(); track item.symbol + item.exchange_id) {
+          <li class="market-picker-quick__recent">
+            <button
+              type="button"
+              class="market-picker-quick__recent-btn"
+              (click)="addRecent.emit(item)"
+            >
+              <app-asset-icon
+                size="sm"
+                [imageUrl]="item.base_image_url"
+                [symbol]="item.base || item.symbol"
+                [letterFallback]="false"
+              />
+              <span class="market-picker-quick__recent-symbol" translate="no">{{
+                item.symbol
+              }}</span>
+              <app-exchange-logo
+                class="market-picker-quick__recent-exchange"
+                [exchangeId]="item.exchange_id"
+                [exchangeName]="exchangeLabel(item.exchange)"
+                size="xs"
+              />
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

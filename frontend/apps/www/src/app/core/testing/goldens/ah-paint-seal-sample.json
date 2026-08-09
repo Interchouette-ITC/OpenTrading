@@ -1,0 +1,19 @@
+{
+  "mode": "heikinAshi",
+  "event": "ah_paint_seal",
+  "candleCount": 3,
+  "seriesLength": 3,
+  "wickHigh": 13,
+  "wickLow": 9,
+  "bodyHigh": 11.125,
+  "bodyLow": 10.25,
+  "upCount": 1,
+  "downCount": 1,
+  "flatCount": 1,
+  "firstTime": 1700000000,
+  "lastTime": 1700007200,
+  "scaleYFrom": 8,
+  "scaleYTo": 14,
+  "scaleYSpan": 6,
+  "yCoversWicks": true
+}

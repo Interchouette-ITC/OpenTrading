@@ -1,0 +1,132 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="layout">
+  <div class="layout__area--topleft"></div>
+  <div class="layout__area--top">
+    <div class="layout__topbar-menu">
+      <app-topbar-brand />
+      <button
+        type="button"
+        class="layout__topbar-btn layout__topbar-btn--add"
+        aria-label="Add section"
+        (click)="onAddSection()"
+      >
+        <span
+          class="layout__topbar-add-icon svg-icon--add-section"
+          aria-hidden="true"
+        ></span>
+      </button>
+      <app-chart-interval-toolbar />
+      <div class="layout__topbar-actions">
+        <button
+          type="button"
+          class="layout__topbar-btn layout__topbar-btn--icon layout__topbar-btn--ai"
+          aria-label="Open AI chat"
+          (click)="openAiChatPanel()"
+        >
+          <strong class="layout__topbar-ai-label">AI</strong>
+          <span
+            class="layout__topbar-add-icon svg-icon--ai"
+            aria-hidden="true"
+          ></span>
+        </button>
+        <button
+          type="button"
+          class="layout__topbar-btn layout__topbar-btn--icon layout__topbar-btn--screenshot"
+          [attr.aria-label]="
+            popupScreenshotModalOpen()
+              ? 'Screenshot charts (open in other window)'
+              : screenshotCheckedLabel()
+          "
+          [disabled]="popupScreenshotModalOpen()"
+          (click)="openScreenshotModal()"
+        >
+          <span
+            class="layout__topbar-add-icon svg-icon--screenshot"
+            aria-hidden="true"
+          ></span>
+        </button>
+      </div>
+    </div>
+    <div class="layout__topbar-right">
+      <button
+        type="button"
+        class="layout__topbar-utc"
+        aria-live="polite"
+        [attr.aria-label]="clockDisplay.toggleAriaLabel()"
+        (click)="clockDisplay.toggle()"
+      >
+        {{
+          utcNow() | date: 'd MMM yyyy HH:mm:ss' : clockDisplay.datePipeOffset()
+        }}
+        @if (clockDisplay.timezoneSuffix(); as suffix) {
+          {{ ' ' }}{{ suffix }}
+        }
+      </button>
+      <button
+        type="button"
+        class="layout__topbar-btn layout__topbar-btn--icon layout__topbar-btn--theme"
+        [attr.aria-label]="
+          themeService.isDark()
+            ? 'Switch to light theme'
+            : 'Switch to dark theme'
+        "
+        (click)="themeService.toggleTheme()"
+      >
+        <span
+          class="layout__topbar-add-icon"
+          [class.svg-icon--theme-sun]="themeService.isDark()"
+          [class.svg-icon--theme-moon]="themeService.isLight()"
+          aria-hidden="true"
+        ></span>
+      </button>
+    </div>
+  </div>
+  <app-screenshot-modal
+    [isOpen]="showScreenshotModal()"
+    [resultView]="screenshotResultView()"
+    [captureInProgress]="captureInProgress()"
+    [captureError]="screenshotCaptureError()"
+    [chartTypesForExport]="allChartTypes"
+    [inViewChartTypes]="inViewChartTypes()"
+    (closed)="onScreenshotModalClosed()"
+    (captureRequest)="onScreenshotCaptureRequest($event)"
+    (captureAgain)="onScreenshotCaptureAgain()"
+  />
+  <app-image-preview-modal />
+  <app-legal-disclaimer />
+  <app-about-opentrading />
+  <app-support-development />
+  <app-feedback />
+  <app-llm-settings-modal-host />
+  <app-app-settings-modal-host />
+  <app-alert-sounds-modal-host />
+  <app-precompute-config-modal-host />
+  <div class="layout__row">
+    <div class="layout__area--left"></div>
+    <div class="layout__area--center">
+      <app-center-sections [selection]="chartSelection.selection()" />
+    </div>
+    @if (!isSidebarCollapsed()) {
+      <div
+        class="widgetbar-handle"
+        role="separator"
+        aria-orientation="vertical"
+        [attr.aria-valuenow]="sidebarWidth()"
+        (mousedown)="startResize($event)"
+      ></div>
+    }
+    <div
+      class="layout__area--right"
+      [class.layout__area--right--collapsed]="isSidebarCollapsed()"
+      [appCssVars]="{ '--sidebar-width': sidebarWidth() + 'rem' }"
+    >
+      <app-sidebar
+        [collapsed]="isSidebarCollapsed()"
+        (toggleSidebar)="onToggleSidebar()"
+        (expandSidebar)="onExpandSidebar()"
+      />
+    </div>
+  </div>
+</div>

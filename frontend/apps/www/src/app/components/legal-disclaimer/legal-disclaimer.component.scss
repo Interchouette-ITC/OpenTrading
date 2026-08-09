@@ -1,0 +1,118 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+app-legal-disclaimer .modal-dialog {
+  max-width: 64rem;
+  width: min(64rem, 100%);
+}
+
+app-legal-disclaimer .modal-body {
+  max-height: min(90vh, 62rem);
+  overflow-y: auto;
+}
+
+.legal-disclaimer__status,
+.legal-disclaimer__error {
+  font-size: 0.875rem;
+  color: var(--app-text-muted);
+}
+
+.legal-disclaimer__error {
+  color: var(--app-error);
+}
+
+.legal-disclaimer__section {
+  margin-bottom: 1rem;
+}
+
+.legal-disclaimer__content-scroll {
+  max-height: min(52vh, 34rem);
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.legal-disclaimer__section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.legal-disclaimer__text {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.legal-disclaimer__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  color: var(--app-text);
+}
+
+.legal-disclaimer__hint {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+}
+
+.legal-disclaimer__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.legal-disclaimer__btn {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--app-primary);
+    outline-offset: 0.125rem;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.legal-disclaimer__btn--primary {
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  color: var(--app-on-primary);
+}
+
+.legal-disclaimer__blocked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.legal-disclaimer__blocked-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.legal-disclaimer__blocked-text {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.875rem;
+}

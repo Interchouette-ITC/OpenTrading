@@ -1,0 +1,88 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.market-picker-group {
+  list-style: none;
+}
+
+.market-picker-group__header {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--app-text);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+
+  &:hover {
+    background-color: var(--app-surface-elevated);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--app-primary);
+    outline-offset: -0.125rem;
+  }
+
+  &--active {
+    background-color: var(--app-surface-elevated);
+    outline: 0.125rem solid var(--app-primary);
+    outline-offset: -0.125rem;
+  }
+}
+
+.market-picker-group__icon {
+  flex-shrink: 0;
+}
+
+.market-picker-group__chevron {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 0.125rem solid var(--app-text-muted);
+  border-bottom: 0.125rem solid var(--app-text-muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+
+  &--open {
+    transform: rotate(45deg);
+  }
+}
+
+.market-picker-group__pair {
+  display: flex;
+  align-items: baseline;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.market-picker-group__base {
+  font-weight: 600;
+  color: var(--app-primary);
+}
+
+.market-picker-group__slash {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.market-picker-group__quote {
+  font-size: 0.8125rem;
+  color: var(--app-text-muted);
+}
+
+.market-picker-group__count {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+}
+
+.market-picker-group__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--app-border);
+}

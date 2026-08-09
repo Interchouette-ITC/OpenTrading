@@ -1,0 +1,250 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.filter-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  border: 1px dashed var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-surface-elevated);
+}
+
+.filter-editor__intro {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+
+  strong {
+    color: var(--app-text);
+    font-weight: 600;
+  }
+}
+
+.filter-editor__presets-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.filter-editor__preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.filter-editor__preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.4375rem;
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  font-size: 0.75rem;
+  cursor: pointer;
+  line-height: 1.2;
+
+  &:hover {
+    border-color: var(--app-accent);
+  }
+}
+
+.filter-editor__preset-tag {
+  font-size: 0.625rem;
+  font-weight: 700;
+
+  &--up {
+    color: var(--tp-up);
+  }
+
+  &--down {
+    color: var(--tp-down);
+  }
+}
+
+.filter-editor__empty {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  font-style: italic;
+}
+
+.filter-editor__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-editor__row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem 1.75rem 0.375rem 0.375rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-bg);
+
+  &--pass {
+    border-color: var(--app-text);
+  }
+
+  &--fail {
+    border-color: var(--app-text-muted);
+    border-style: dashed;
+  }
+}
+
+.filter-editor__row-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.filter-editor__select,
+.filter-editor__input {
+  padding: 0.1875rem 0.3125rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  font-size: 0.75rem;
+  min-width: 0;
+}
+
+.filter-editor__select {
+  flex: 1 1 5rem;
+}
+
+.filter-editor__select--narrow {
+  flex: 0 1 4rem;
+}
+
+.filter-editor__select--op {
+  flex: 0 1 6.5rem;
+}
+
+.filter-editor__input--value {
+  flex: 0 1 4rem;
+  width: 4rem;
+}
+
+.filter-editor__input--period {
+  flex: 0 1 3rem;
+  width: 3rem;
+}
+
+.filter-editor__result {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+
+  &--pass {
+    color: var(--app-text);
+    font-weight: 600;
+  }
+}
+
+.filter-editor__remove {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--app-text);
+    background: var(--app-surface-elevated);
+  }
+}
+
+.filter-editor__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.filter-editor__btn {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  font-size: 0.75rem;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--app-text-muted);
+  }
+
+  &--check {
+    margin-left: auto;
+    border-color: var(--app-accent);
+    color: var(--app-accent);
+  }
+}
+
+.filter-editor__verdict {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+
+  &--pass {
+    background: var(--app-surface-hover);
+    color: var(--app-text);
+    border: 1px solid var(--app-text);
+  }
+
+  &--fail {
+    background: var(--app-surface-elevated);
+    color: var(--app-text-muted);
+    border: 1px dashed var(--app-border);
+  }
+}
+
+@media (max-width: 48rem) {
+  .filter-editor__row-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-editor__select,
+  .filter-editor__input--value,
+  .filter-editor__input--period {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .filter-editor__btn--check {
+    margin-left: 0;
+    width: 100%;
+  }
+}

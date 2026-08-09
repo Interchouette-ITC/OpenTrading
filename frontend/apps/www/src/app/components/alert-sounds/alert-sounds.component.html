@@ -1,0 +1,90 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="isOpen()"
+  title="Alert sounds"
+  titleId="alert-sounds-modal-title"
+  [dialogSize]="'large'"
+  (closed)="onClose()"
+>
+  <div class="alert-sounds">
+    <p class="alert-sounds__intro">
+      Browse and preview sounds from the shared library. Assign sounds per alert
+      in the Alerts panel when creating or editing an alert.
+    </p>
+
+    @if (preferences().globalMute) {
+      <p class="alert-sounds__warn" role="status">
+        Alerts are muted globally. Unmute in the Alerts panel to hear previews.
+      </p>
+    }
+
+    <div class="alert-sounds__toolbar">
+      <label class="alert-sounds__search-label">
+        <span class="alert-sounds__search-text">Search</span>
+        <input
+          class="alert-sounds__search-input"
+          type="search"
+          placeholder="Filter by name or description"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchInput($event)"
+        />
+      </label>
+    </div>
+
+    @if (allTags.length > 0) {
+      <div class="alert-sounds__tags" aria-label="Filter by tag">
+        @for (tag of allTags; track tag) {
+          <button
+            type="button"
+            class="alert-sounds__tag"
+            [class.alert-sounds__tag--active]="isTagSelected(tag)"
+            [attr.aria-pressed]="isTagSelected(tag)"
+            (click)="toggleTag(tag)"
+          >
+            {{ tag }}
+          </button>
+        }
+        @if (selectedTags().length > 0) {
+          <button
+            type="button"
+            class="alert-sounds__tag-clear"
+            (click)="clearTags()"
+          >
+            Clear tags
+          </button>
+        }
+      </div>
+    }
+
+    <ul class="alert-sounds__list" aria-label="Sound library">
+      @for (sound of filteredSounds(); track sound.id) {
+        <li class="alert-sounds__row">
+          <app-alert-sound-icon [iconId]="sound.icon" />
+          <div class="alert-sounds__row-main">
+            <span class="alert-sounds__label">{{ sound.label }}</span>
+            <span class="alert-sounds__description">{{
+              sound.description
+            }}</span>
+            @if (sound.tags && sound.tags.length > 0) {
+              <span class="alert-sounds__row-tags">{{
+                formatTags(sound.tags)
+              }}</span>
+            }
+          </div>
+          <button
+            type="button"
+            class="alert-sounds__play-btn"
+            [attr.aria-label]="'Play ' + sound.label"
+            (click)="playSound(sound.id)"
+          >
+            Play
+          </button>
+        </li>
+      } @empty {
+        <li class="alert-sounds__empty">No sounds match your filters.</li>
+      }
+    </ul>
+  </div>
+</app-modal>

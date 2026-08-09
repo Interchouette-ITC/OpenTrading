@@ -1,0 +1,81 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  #container
+  class="seasonal-chart"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  aria-label="Seasonal comparison chart"
+>
+  @if (loading()) {
+    <div class="seasonal-chart__loading" aria-hidden="true"></div>
+  } @else if (error()) {
+    <div class="seasonal-chart__error">No chart data</div>
+  } @else if (!hasData()) {
+    <div class="seasonal-chart__error">Not enough data</div>
+  } @else {
+    <div class="seasonal-chart__content-inner">
+      <div class="seasonal-chart__legend" aria-hidden="true">
+        @for (y of yearsToShow; track y) {
+          <span
+            class="seasonal-chart__legend-item seasonal-chart__legend-item--{{
+              $index
+            }}"
+            >{{ y }}</span
+          >
+        }
+      </div>
+      <div #plotArea class="seasonal-chart__plot">
+        <svg
+          class="seasonal-chart__svg"
+          [attr.viewBox]="viewBox()"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          @for (i of gridLineIndices; track i) {
+            <line
+              class="seasonal-chart__grid-line"
+              [attr.x1]="2"
+              [attr.y1]="gridLineY(i)"
+              [attr.x2]="width() - 2"
+              [attr.y2]="gridLineY(i)"
+            />
+          }
+          <line
+            class="seasonal-chart__axis"
+            [attr.x1]="2"
+            [attr.y1]="height() - 2"
+            [attr.x2]="width() - 2"
+            [attr.y2]="height() - 2"
+          />
+          @for (y of yearsToShow; track y) {
+            @if (pathByYear()[y]; as d) {
+              <path
+                class="seasonal-chart__path seasonal-chart__path--{{ $index }}"
+                [attr.d]="d"
+                fill="none"
+              />
+            }
+          }
+        </svg>
+      </div>
+      <div class="seasonal-chart__x-labels" aria-hidden="true">
+        <span class="seasonal-chart__x-label seasonal-chart__x-label--jan"
+          >Jan</span
+        >
+        <span class="seasonal-chart__x-label seasonal-chart__x-label--apr"
+          >Apr</span
+        >
+        <span class="seasonal-chart__x-label seasonal-chart__x-label--jul"
+          >Jul</span
+        >
+        <span class="seasonal-chart__x-label seasonal-chart__x-label--oct"
+          >Oct</span
+        >
+        <span class="seasonal-chart__x-label seasonal-chart__x-label--dec"
+          >Dec</span
+        >
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,108 @@
+.env
+.env.*
+!.env.example
+backend.env
+**/backend.env
+
+# Private keys & certs
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+*.keystore
+
+*.secret
+*.secrets
+# =============================================================================
+# LLM debug / generated dumps (may contain prompts, keys context, API metadata)
+# =============================================================================
+backend/llm-logs/
+
+# =============================================================================
+# Rust
+# =============================================================================
+**/target/
+backend/coverage/
+
+# =============================================================================
+# WASM — pkg/ is committed for frontend-only devs; wasm-pack spawns pkg/.gitignore
+# =============================================================================
+wasm/pkg/.gitignore
+
+# =============================================================================
+# Node (frontend, desktop, nested Nx apps)
+# =============================================================================
+**/node_modules/
+
+# =============================================================================
+# Frontend (Nx / Angular)
+# =============================================================================
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/.angular/
+frontend/.nx/
+frontend/coverage/
+frontend/**/__screenshots__/
+frontend/apps/www-scenarios/screenshots/
+frontend/.sass-cache/
+frontend/connect.lock
+frontend/libpeerconnection.log
+frontend/testem.log
+frontend/typings/
+
+# =============================================================================
+# Desktop / Electron
+# =============================================================================
+desktop/electron/binaries/
+desktop/electron/release/
+
+# Desktop / Tauri — filled by tauri-ci-build.sh / make desktop-tauri (do not commit)
+desktop/tauri/src-tauri/resources/binaries/**
+!desktop/tauri/src-tauri/resources/binaries/.gitkeep
+desktop/tauri/src-tauri/resources/nest-api/**
+!desktop/tauri/src-tauri/resources/nest-api/.gitkeep
+desktop/tauri/src-tauri/resources/postgres/
+desktop/tauri/src-tauri/resources/postgres-template.tar.gz
+
+# =============================================================================
+# Generated Rust documentation (authored docs are tracked)
+# =============================================================================
+docs/api-rust/
+
+# =============================================================================
+# Logs & local DB/cache
+# =============================================================================
+*.log
+npm-debug.log*
+yarn-error.log*
+yarn-error.log
+testem.log
+*.sqlite
+*.sqlite3
+*.db
+!**/node_modules/**/*.db
+
+# =============================================================================
+# OS & editors
+# =============================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# VS Code — keep shared workspace config if you use it
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

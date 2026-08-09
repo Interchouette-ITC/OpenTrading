@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "open-trading-indicators"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+description = "Shared technical indicator calculations (Heikin Ashi, MACD, RSI, MFI)"
+
+[dependencies]

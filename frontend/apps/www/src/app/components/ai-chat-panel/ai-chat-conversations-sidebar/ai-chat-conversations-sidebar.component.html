@@ -1,0 +1,187 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="ai-chat-panel__sidebar-shell">
+  @if (!collapsed()) {
+    <div
+      class="ai-chat-panel__sidebar-backdrop"
+      role="button"
+      tabindex="0"
+      aria-label="Close conversations"
+      (click)="sidebarToggle.emit()"
+      (keydown.enter)="sidebarToggle.emit()"
+      (keydown.space)="sidebarToggle.emit(); $event.preventDefault()"
+    ></div>
+  }
+  <aside
+    class="ai-chat-panel__sidebar"
+    [class.ai-chat-panel__sidebar--collapsed]="collapsed()"
+    [attr.aria-hidden]="collapsed()"
+  >
+    @if (!collapsed()) {
+      <div class="ai-chat-panel__sidebar-title-row">
+        <h3 class="ai-chat-panel__sidebar-title">Conversations</h3>
+        <button
+          type="button"
+          class="ai-chat-panel__header-btn ai-chat-panel__conversations-toggle"
+          [attr.aria-label]="'Hide conversations'"
+          [title]="'Hide conversations'"
+          (click)="sidebarToggle.emit()"
+        >
+          <span
+            class="ai-chat-panel__header-btn-icon ai-chat-panel__conv-toggle-menu"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+            </svg>
+          </span>
+          <span
+            class="ai-chat-panel__header-btn-icon ai-chat-panel__conv-toggle-close"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </span>
+        </button>
+      </div>
+      <button
+        type="button"
+        class="ai-chat-panel__new-conv"
+        [disabled]="newConversationDisabled()"
+        [attr.title]="newConversationTitle()"
+        [attr.aria-label]="'New conversation. ' + newConversationTitle()"
+        (click)="newConversation.emit()"
+      >
+        New conversation
+      </button>
+      @if (loading() && conversations().length === 0) {
+        <p class="ai-chat-panel__conv-placeholder">Loading…</p>
+      } @else if (conversations().length > 0) {
+        <ul class="ai-chat-panel__conv-list" role="list">
+          @for (conv of conversations(); track conv.id) {
+            <li
+              class="ai-chat-panel__conv-item"
+              [class.ai-chat-panel__conv-item--selected]="
+                selectedConversationId() === conv.id
+              "
+            >
+              <button
+                type="button"
+                class="ai-chat-panel__conv-btn"
+                [disabled]="!isConversationSymbolInWatchlist(conv.symbol)"
+                [attr.title]="
+                  !isConversationSymbolInWatchlist(conv.symbol)
+                    ? 'Add ' +
+                      conv.symbol +
+                      ' to the watchlist to open this conversation.'
+                    : null
+                "
+                (click)="selectConversation.emit(conv)"
+                (keydown.enter)="selectConversation.emit(conv)"
+                (keydown.space)="
+                  selectConversation.emit(conv); $event.preventDefault()
+                "
+                [attr.aria-current]="
+                  selectedConversationId() === conv.id ? 'true' : null
+                "
+              >
+                <span class="ai-chat-panel__conv-symbol-row">
+                  <app-asset-icon
+                    class="ai-chat-panel__conv-asset"
+                    [cacheBase]="symbolToBase(conv.symbol)"
+                    [symbol]="conv.symbol"
+                    size="sm"
+                  />
+                  <span class="ai-chat-panel__conv-symbol">{{
+                    conv.symbol
+                  }}</span>
+                  @if (venueForSymbol(conv.symbol); as venue) {
+                    <app-exchange-logo
+                      class="ai-chat-panel__conv-exchange"
+                      [exchangeId]="venue.exchangeId"
+                      [exchangeName]="venue.exchange"
+                      size="xs"
+                    />
+                  }
+                </span>
+                <span class="ai-chat-panel__conv-date">{{
+                  conv.created_at | date: 'short'
+                }}</span>
+              </button>
+              <button
+                type="button"
+                class="ai-chat-panel__conv-delete"
+                aria-label="Delete conversation"
+                (click)="
+                  deleteConversation.emit(conv); $event.stopPropagation()
+                "
+                (keydown.enter)="
+                  deleteConversation.emit(conv); $event.stopPropagation()
+                "
+                (keydown.space)="
+                  deleteConversation.emit(conv);
+                  $event.stopPropagation();
+                  $event.preventDefault()
+                "
+              >
+                <span
+                  class="ai-chat-panel__conv-delete-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+                    />
+                    <line x1="10" y1="11" x2="10" y2="17" />
+                    <line x1="14" y1="11" x2="14" y2="17" />
+                  </svg>
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    } @else {
+      <button
+        type="button"
+        class="ai-chat-panel__sidebar-expand"
+        aria-label="Show conversations"
+        (click)="sidebarToggle.emit()"
+      >
+        <span class="ai-chat-panel__header-btn-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+          </svg>
+        </span>
+      </button>
+    }
+  </aside>
+</div>

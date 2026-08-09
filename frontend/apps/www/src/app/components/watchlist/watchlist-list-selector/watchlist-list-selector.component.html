@@ -1,0 +1,121 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="watchlist-list-selector">
+  @if (lists().length === 0) {
+    <button
+      type="button"
+      class="watchlist-list-selector__trigger watchlist-list-selector__trigger--add"
+      data-name="watchlists-add-when-empty"
+      [disabled]="!canAddList()"
+      (click)="addNewList($event)"
+    >
+      <span class="watchlist-list-selector__trigger-inner">
+        <span class="watchlist-list-selector__trigger-content">
+          <span class="watchlist-list-selector__title">Add list</span>
+        </span>
+      </span>
+    </button>
+  } @else {
+    <button
+      type="button"
+      class="watchlist-list-selector__trigger"
+      data-name="watchlists-button"
+      (click)="toggleDropdown($event)"
+    >
+      <span class="watchlist-list-selector__trigger-inner">
+        <span class="watchlist-list-selector__trigger-content">
+          <span
+            class="watchlist-list-selector__swatch"
+            [ngClass]="
+              'watchlist-list-selector__swatch--' + getCurrentListColorIndex()
+            "
+          ></span>
+          <span class="watchlist-list-selector__title">{{
+            getCurrentListName()
+          }}</span>
+        </span>
+        <span class="watchlist-list-selector__arrow">
+          <span
+            role="img"
+            class="watchlist-list-selector__icon svg-icon--sidebar-arrow"
+            [class.rotated]="dropdownOpen()"
+            aria-hidden="true"
+          ></span>
+        </span>
+      </span>
+    </button>
+  }
+  @if (lists().length > 0 && dropdownOpen()) {
+    <div class="watchlist-list-selector__menu">
+      @for (list of lists(); track list.id) {
+        <div
+          class="watchlist-list-selector__item"
+          role="button"
+          tabindex="0"
+          [class.active]="activeListId() === list.id"
+          (click)="selectList(list.id, $event)"
+          (keydown.enter)="selectList(list.id, $event)"
+          (keydown.space)="selectList(list.id, $event); $event.preventDefault()"
+        >
+          <span
+            class="watchlist-list-selector__swatch"
+            [ngClass]="
+              'watchlist-list-selector__swatch--' + getListColorIndex(list)
+            "
+          ></span>
+          <span class="watchlist-list-selector__item-name">{{
+            list.name
+          }}</span>
+          <button
+            type="button"
+            class="watchlist-list-selector__item-delete"
+            (click)="requestDeleteList(list.id, $event)"
+            aria-label="Delete list"
+          >
+            <span role="img" class="svg-icon--remove" aria-hidden="true"></span>
+          </button>
+        </div>
+      }
+      <div
+        class="watchlist-list-selector__item watchlist-list-selector__item--add"
+        role="button"
+        tabindex="0"
+        [class.disabled]="!canAddList()"
+        (click)="addNewList($event)"
+        (keydown.enter)="addNewList($event)"
+        (keydown.space)="addNewList($event); $event.preventDefault()"
+      >
+        <span class="watchlist-list-selector__item-name">Add list</span>
+      </div>
+    </div>
+  }
+  @if (showDeleteConfirm() !== null) {
+    <div class="watchlist-list-selector__confirm-overlay">
+      <div class="watchlist-list-selector__confirm">
+        <p>Delete list «{{ listToDeleteName() }}»?</p>
+        <div class="watchlist-list-selector__confirm-actions">
+          <button
+            type="button"
+            class="watchlist-list-selector__confirm-btn watchlist-list-selector__confirm-btn--cancel"
+            (click)="cancelDelete()"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="watchlist-list-selector__confirm-btn watchlist-list-selector__confirm-btn--delete"
+            (click)="confirmDelete()"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+  <app-add-list-modal
+    [isOpen]="showAddListModal()"
+    (listSubmit)="onAddListSubmit($event)"
+    (closed)="closeAddListModal()"
+  />
+</div>

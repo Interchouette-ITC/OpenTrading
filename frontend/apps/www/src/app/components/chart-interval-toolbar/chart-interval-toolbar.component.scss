@@ -1,0 +1,58 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.chart-interval-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0 0.125rem;
+  padding-inline: 0.375rem;
+  border: 1px solid var(--app-interval-border);
+  border-radius: 0.1875rem;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  background-color: var(--app-interval-bg);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chart-interval-toolbar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  padding: 0.125rem 0.25rem;
+  border: none;
+  border-right: 1px solid var(--app-interval-divider);
+  background: transparent;
+  color: var(--app-interval-text);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  cursor: pointer;
+
+  &:last-child {
+    border-right: none;
+  }
+
+  &:hover:not(.chart-interval-toolbar__btn--active) {
+    background-color: var(--app-interval-bg-hover);
+    color: var(--app-text);
+  }
+
+  &.chart-interval-toolbar__btn--active {
+    background-color: var(--app-interval-bg-active);
+    color: var(--app-interval-text-active);
+    font-weight: 600;
+  }
+
+  &.chart-interval-toolbar__btn--disabled,
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:disabled:hover {
+    background: transparent;
+    color: var(--app-interval-text);
+  }
+}

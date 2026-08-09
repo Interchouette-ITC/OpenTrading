@@ -1,0 +1,185 @@
+{
+  "name": "OpenTrading",
+  "version": "1.0.0",
+  "description": "OpenTrading is a trading workstation for multi-exchange charting, technical signal analysis, and AI-assisted workflows. Available as a desktop app (Electron) and self-hosted Docker stack.",
+  "keywords": [
+    "trading",
+    "charting",
+    "finance",
+    "technical-analysis",
+    "ai",
+    "cryptocurrency",
+    "markets",
+    "electron",
+    "docker",
+    "postgres"
+  ],
+  "homepage": "https://github.com/Interchouette-ITC/open-trading",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Interchouette-ITC/open-trading.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:linux": "electron-builder --linux",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "license": "BUSL-1.1",
+  "author": "Interchouette <contact@interchouette.net>",
+  "dependencies": {
+    "electron-updater": "^6.8.12",
+    "tar": "7.5.23"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.1"
+  },
+  "build": {
+    "appId": "com.interchouette.opentrading",
+    "productName": "OpenTrading",
+    "compression": "store",
+    "directories": {
+      "output": "release"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "open-trading-ai",
+      "repo": "OpenTrading"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png",
+      "executableName": "OpenTrading",
+      "artifactName": "OpenTrading-Setup-${version}.${ext}",
+      "extraResources": [
+        {
+          "from": "binaries/open-trading-api.exe",
+          "to": "binaries/open-trading-api.exe"
+        },
+        {
+          "from": "binaries/open-trading-mcp.exe",
+          "to": "binaries/open-trading-mcp.exe"
+        },
+        {
+          "from": "binaries/postgrest.exe",
+          "to": "binaries/postgrest.exe"
+        },
+        {
+          "from": "binaries/postgres",
+          "to": "binaries/postgres"
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Finance",
+      "maintainer": "Interchouette-ITC",
+      "icon": "icon.png",
+      "executableName": "OpenTrading",
+      "artifactName": "OpenTrading-${version}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "OpenTrading",
+          "Comment": "Trading workstation for charting, signal analysis, and AI-assisted workflows.",
+          "Categories": "Finance;Office;"
+        }
+      },
+      "extraResources": [
+        {
+          "from": "binaries/open-trading-api",
+          "to": "binaries/open-trading-api"
+        },
+        {
+          "from": "binaries/open-trading-mcp",
+          "to": "binaries/open-trading-mcp"
+        },
+        {
+          "from": "binaries/postgrest",
+          "to": "binaries/postgrest"
+        },
+        {
+          "from": "binaries/postgres",
+          "to": "binaries/postgres"
+        }
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.finance",
+      "icon": "icon.png",
+      "extraResources": [
+        {
+          "from": "binaries/open-trading-api",
+          "to": "binaries/open-trading-api"
+        },
+        {
+          "from": "binaries/open-trading-mcp",
+          "to": "binaries/open-trading-mcp"
+        },
+        {
+          "from": "binaries/postgrest",
+          "to": "binaries/postgrest"
+        },
+        {
+          "from": "binaries/postgres",
+          "to": "binaries/postgres"
+        }
+      ]
+    },
+    "files": [
+      "index.js",
+      "auto-updater.js",
+      "env-config.js",
+      "postgres-sidecar.js",
+      "application-menu.js",
+      "menu-channels.js",
+      "preload.js",
+      "splash.html",
+      "icon.png"
+    ],
+    "extraFiles": [
+      {
+        "from": "../../frontend/dist/apps/www/browser",
+        "to": "frontend/dist/apps/www/browser"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "backend.env",
+        "to": "backend.env"
+      },
+      {
+        "from": "binaries/postgres-template.tar.gz",
+        "to": "postgres-template.tar.gz"
+      },
+      {
+        "from": "../../frontend/dist/apps/api",
+        "to": "nest-api",
+        "filter": [
+          "**/*",
+          "!node_modules/**"
+        ]
+      },
+      {
+        "from": "../../frontend/dist/apps/api/node_modules",
+        "to": "nest-api/node_modules"
+      }
+    ]
+  },
+  "overrides": {
+    "fast-uri": "3.1.9",
+    "js-yaml": "5.5.0",
+    "undici": "7.30.1",
+    "@xmldom/xmldom": "0.9.12",
+    "brace-expansion": "5.0.12"
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true
+  }
+}

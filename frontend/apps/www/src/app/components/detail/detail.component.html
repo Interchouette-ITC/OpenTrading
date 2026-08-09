@@ -1,0 +1,592 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (!hasSelection()) {
+  <div class="detail detail--empty">
+    <p class="detail__empty-text">Select a symbol from the watchlist</p>
+  </div>
+} @else if (hasError()) {
+  <div class="detail detail--error">
+    <p class="detail__error-text">{{ errorMessage() }}</p>
+  </div>
+} @else {
+  <div class="detail detail--content">
+    <div
+      class="detail__chrome"
+      data-test-id="detail-section-header"
+      (mousedown)="onChromeMouseDown($event)"
+    >
+      <button
+        type="button"
+        class="detail__toggle"
+        [attr.aria-expanded]="expanded()"
+        tabindex="-1"
+      >
+        <span
+          class="detail__chevron"
+          [class.detail__chevron--collapsed]="!expanded()"
+          aria-hidden="true"
+        ></span>
+        <div class="detail__chrome-meta">
+          <span class="detail__chrome-asset">{{ chromeAssetLabel() }}</span>
+          <span class="detail__chrome-market">{{
+            selectionMarketLabel()
+          }}</span>
+        </div>
+      </button>
+    </div>
+    @if (isLoading()) {
+      @if (expanded()) {
+        <div
+          class="detail__loading-block"
+          aria-busy="true"
+          aria-label="Loading"
+          aria-hidden="true"
+        ></div>
+      }
+    } @else if (data(); as ticker) {
+      @if (expanded()) {
+        <div class="detail__scroll">
+          <div class="detail__content-inner">
+            <div class="detail__body">
+              <section class="detail__section detail__header">
+                <div class="detail__header-title">
+                  <app-asset-icon
+                    class="detail__header-asset"
+                    [cacheBase]="headerBaseSymbol()"
+                    [symbol]="headerBaseSymbol()"
+                    size="sm"
+                  />
+                  <h2 class="detail__symbol">
+                    {{ ticker.symbol | uppercase }}
+                  </h2>
+                  @if (selection(); as sel) {
+                    @let exchangeUrl =
+                      tradeUrlFor(sel.exchangeId, ticker.symbol);
+                    @if (exchangeUrl) {
+                      <a
+                        [href]="exchangeUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="detail__exchange detail__exchange--link"
+                      >
+                        <app-exchange-logo
+                          [exchangeId]="sel.exchangeId"
+                          [exchangeName]="sel.exchange"
+                          size="xs"
+                        />
+                        {{ sel.exchange }}
+                      </a>
+                    } @else {
+                      <span class="detail__exchange">
+                        <app-exchange-logo
+                          [exchangeId]="sel.exchangeId"
+                          [exchangeName]="sel.exchange"
+                          size="xs"
+                        />
+                        {{ sel.exchange }}
+                      </span>
+                    }
+                  }
+                </div>
+              </section>
+
+              <section class="detail__section detail__price">
+                <div class="detail__price-row">
+                  <span class="detail__price-value">
+                    <app-price-segments [segments]="detailPriceSegments()" />
+                  </span>
+                  @if (getQuoteSymbol(ticker)) {
+                    <span class="detail__quote">{{
+                      getQuoteSymbol(ticker)
+                    }}</span>
+                  }
+                  @if (ticker.last_price === 0 && !ticker.last_price_display) {
+                    <span class="detail__price-change">
+                      <span class="detail__change-value">–</span>
+                      <span class="detail__change-pct">–</span>
+                    </span>
+                  } @else if (
+                    ticker.changeMidnight !== null &&
+                    ticker.changeMidnight !== undefined &&
+                    ticker.changePercentMidnight !== null &&
+                    ticker.changePercentMidnight !== undefined
+                  ) {
+                    <span class="detail__price-change">
+                      <span
+                        class="detail__change-value"
+                        [class]="priceClass(ticker)"
+                        >{{ formatChange(ticker.changeMidnight) }}</span
+                      >
+                      <span
+                        class="detail__change-pct"
+                        [class]="priceClass(ticker)"
+                        >{{
+                          formatChange(ticker.changePercentMidnight, true)
+                        }}</span
+                      >
+                    </span>
+                  }
+                </div>
+                <div class="detail__price-bid-ask">
+                  <span
+                    class="detail__price-bid-ask-label detail__price-bid-ask-label--ask"
+                    title="Best ask: lowest price a seller is currently willing to accept for this asset"
+                    ><span class="detail__price-bid-ask-label-word">Offer</span>
+                    (Ask)</span
+                  >
+                  <span class="detail__price-bid-ask-value">
+                    <app-price-segments [segments]="askPriceSegments()" />
+                  </span>
+                  <span class="detail__price-bid-ask-sep" aria-hidden="true"
+                    >/</span
+                  >
+                  <span
+                    class="detail__price-bid-ask-label detail__price-bid-ask-label--bid"
+                    title="Best bid: highest price a buyer is currently willing to pay for this asset"
+                    ><span class="detail__price-bid-ask-label-word"
+                      >Demand</span
+                    >
+                    (Bid)</span
+                  >
+                  <span class="detail__price-bid-ask-value">
+                    <app-price-segments [segments]="bidPriceSegments()" />
+                  </span>
+                  <span class="detail__price-bid-ask-spread">
+                    <span
+                      class="detail__price-bid-ask-label"
+                      title="Difference between best ask and best bid (ask minus bid)."
+                      >Spread</span
+                    >
+                    <span class="detail__price-bid-ask-value">{{
+                      ticker.ask_price !== undefined &&
+                      ticker.ask_price !== null &&
+                      ticker.bid_price !== undefined &&
+                      ticker.bid_price !== null
+                        ? formatPrice(ticker.ask_price - ticker.bid_price)
+                        : '—'
+                    }}</span>
+                  </span>
+                </div>
+              </section>
+
+              <section class="detail__section detail__stats">
+                <fieldset class="detail__stats-fieldset">
+                  <legend align="right">Stats</legend>
+                  <dl class="detail__stats-list">
+                    <div class="detail__stat-row">
+                      <div class="detail__stat">
+                        <dt
+                          class="detail__stat-label"
+                          title="Price at UTC midnight (00:00)."
+                        >
+                          Prev close (UTC)
+                        </dt>
+                        <dd class="detail__stat-value">
+                          {{
+                            ticker.price_at_utc_midnight !== undefined &&
+                            ticker.price_at_utc_midnight !== null &&
+                            ticker.price_at_utc_midnight > 0
+                              ? formatPrice(ticker.price_at_utc_midnight)
+                              : '—'
+                          }}
+                        </dd>
+                      </div>
+                    </div>
+                    <div class="detail__stat-row">
+                      <div class="detail__stat">
+                        <dt
+                          class="detail__stat-label"
+                          title="Total trading volume in the quote currency (e.g. USDT) over the last 24 hours: sum of (price × quantity) for all trades."
+                        >
+                          Volume
+                        </dt>
+                        <dd class="detail__stat-value">
+                          {{
+                            ticker.extended?.quote_volume !== undefined &&
+                            ticker.extended.quote_volume !== null
+                              ? formatVolume(ticker.extended.quote_volume)
+                              : '—'
+                          }}
+                        </dd>
+                      </div>
+                      <div class="detail__stat">
+                        <dt
+                          class="detail__stat-label"
+                          title="Total trading volume in the base asset (e.g. BTC) over the last 24 hours: sum of quantities traded."
+                        >
+                          Base volume
+                        </dt>
+                        <dd class="detail__stat-value">
+                          {{
+                            ticker.volume > 0
+                              ? formatVolume(ticker.volume)
+                              : '—'
+                          }}
+                        </dd>
+                      </div>
+                    </div>
+                    <div class="detail__stat-row">
+                      <div class="detail__stat">
+                        <dt
+                          class="detail__stat-label"
+                          title="Lowest trade price reached in the last 24 hours."
+                        >
+                          Low
+                        </dt>
+                        <dd class="detail__stat-value">
+                          {{
+                            ticker.extended?.low_24h !== undefined &&
+                            ticker.extended.low_24h !== null
+                              ? formatPrice(ticker.extended.low_24h)
+                              : '—'
+                          }}
+                        </dd>
+                      </div>
+                      <div class="detail__stat">
+                        <dt
+                          class="detail__stat-label"
+                          title="Highest trade price reached in the last 24 hours."
+                        >
+                          High
+                        </dt>
+                        <dd class="detail__stat-value">
+                          {{
+                            ticker.extended?.high_24h !== undefined &&
+                            ticker.extended.high_24h !== null
+                              ? formatPrice(ticker.extended.high_24h)
+                              : '—'
+                          }}
+                        </dd>
+                      </div>
+                    </div>
+                    <div class="detail__stat-row">
+                      <div class="detail__stat">
+                        <dt
+                          class="detail__stat-label"
+                          title="Total number of trades (buy or sell executions) in the last 24 hours."
+                        >
+                          Trades
+                        </dt>
+                        <dd class="detail__stat-value">
+                          {{
+                            ticker.extended?.num_trades !== undefined &&
+                            ticker.extended.num_trades !== null
+                              ? formatInteger(ticker.extended.num_trades)
+                              : '—'
+                          }}
+                        </dd>
+                      </div>
+                    </div>
+                    @if (isPerpetualSelection()) {
+                      <div class="detail__stat-row">
+                        <div class="detail__stat">
+                          <dt
+                            class="detail__stat-label"
+                            title="Periodic payment rate between long and short positions. Positive: longs pay shorts; negative: shorts pay longs. Rate and interval depend on the exchange."
+                          >
+                            Funding rate
+                          </dt>
+                          <dd class="detail__stat-value">
+                            {{
+                              formatFundingRate(ticker.perpetual?.funding_rate)
+                            }}
+                          </dd>
+                        </div>
+                        @if (
+                          hasPerpetualField(ticker.perpetual?.predicted_funding)
+                        ) {
+                          <div class="detail__stat">
+                            <dt
+                              class="detail__stat-label"
+                              title="Exchange estimate of the next funding payment rate."
+                            >
+                              Predicted funding
+                            </dt>
+                            <dd class="detail__stat-value">
+                              {{
+                                formatFundingRate(
+                                  ticker.perpetual!.predicted_funding!
+                                )
+                              }}
+                            </dd>
+                          </div>
+                        }
+                      </div>
+                      <div class="detail__stat-row">
+                        <div class="detail__stat">
+                          <dt
+                            class="detail__stat-label"
+                            title="Fair value used for positions, liquidations, and unrealized profit and loss. May differ from the last traded price."
+                          >
+                            Mark price
+                          </dt>
+                          <dd class="detail__stat-value">
+                            {{
+                              ticker.perpetual?.mark_price !== undefined &&
+                              ticker.perpetual.mark_price !== null
+                                ? formatPrice(ticker.perpetual.mark_price)
+                                : '—'
+                            }}
+                          </dd>
+                        </div>
+                        <div class="detail__stat">
+                          <dt
+                            class="detail__stat-label"
+                            title="Reference spot or index price from external sources (oracle or composite). Used for funding and basis calculations."
+                          >
+                            Index price
+                          </dt>
+                          <dd class="detail__stat-value">
+                            {{
+                              ticker.perpetual?.index_price !== undefined &&
+                              ticker.perpetual.index_price !== null
+                                ? formatPrice(ticker.perpetual.index_price)
+                                : '—'
+                            }}
+                          </dd>
+                        </div>
+                      </div>
+                      <div class="detail__stat-row">
+                        <div class="detail__stat">
+                          <dt
+                            class="detail__stat-label"
+                            title="Total size of open perpetual positions still held by traders. Units vary by exchange (base asset or notional)."
+                          >
+                            Open interest
+                          </dt>
+                          <dd class="detail__stat-value">
+                            {{
+                              ticker.perpetual?.open_interest !== undefined &&
+                              ticker.perpetual.open_interest !== null
+                                ? formatVolume(ticker.perpetual.open_interest)
+                                : '—'
+                            }}
+                          </dd>
+                        </div>
+                        @if (
+                          hasPerpetualField(
+                            ticker.perpetual?.open_interest_delta
+                          )
+                        ) {
+                          <div class="detail__stat">
+                            <dt
+                              class="detail__stat-label"
+                              title="Change in open interest since the previous REST refresh for this instrument."
+                            >
+                              Open interest delta
+                            </dt>
+                            <dd class="detail__stat-value">
+                              {{
+                                formatOpenInterestDelta(
+                                  ticker.perpetual!.open_interest_delta!
+                                )
+                              }}
+                            </dd>
+                          </div>
+                        }
+                      </div>
+                      <div class="detail__stat-row">
+                        <div class="detail__stat">
+                          <dt
+                            class="detail__stat-label"
+                            title="Premium of the perpetual over the index: (mark price − index price) / index price."
+                          >
+                            Basis
+                          </dt>
+                          <dd class="detail__stat-value">
+                            {{ formatBasis(ticker.perpetual?.basis) }}
+                          </dd>
+                        </div>
+                        @if (
+                          hasPerpetualField(ticker.perpetual?.long_short_ratio)
+                        ) {
+                          <div class="detail__stat">
+                            <dt
+                              class="detail__stat-label"
+                              title="Ratio of long to short open interest or accounts when the exchange publishes it."
+                            >
+                              Long / short ratio
+                            </dt>
+                            <dd class="detail__stat-value">
+                              {{
+                                formatLongShortRatio(
+                                  ticker.perpetual!.long_short_ratio!
+                                )
+                              }}
+                            </dd>
+                          </div>
+                        }
+                      </div>
+                      @if (
+                        hasLiquidationStats(
+                          ticker.perpetual?.liquidation_statistics
+                        )
+                      ) {
+                        <div class="detail__stat-row">
+                          <div class="detail__stat">
+                            <dt
+                              class="detail__stat-label"
+                              title="Recent liquidation trade count from the exchange public tape when available."
+                            >
+                              Liquidations
+                            </dt>
+                            <dd class="detail__stat-value">
+                              {{
+                                formatLiquidationSummary(
+                                  ticker.perpetual!.liquidation_statistics!
+                                )
+                              }}
+                            </dd>
+                          </div>
+                        </div>
+                      }
+                      @if (
+                        hasExchangeSpecific(ticker.perpetual?.exchange_specific)
+                      ) {
+                        <details class="detail__exchange-specific">
+                          <summary class="detail__exchange-specific-summary">
+                            Exchange-specific
+                          </summary>
+                          <dl
+                            class="detail__stats detail__exchange-specific-list"
+                          >
+                            @for (
+                              row of exchangeSpecificRows(
+                                selection()!.exchangeId,
+                                ticker.perpetual!.exchange_specific!
+                              );
+                              track $index
+                            ) {
+                              <div class="detail__stat-row">
+                                @for (entry of row; track entry.key) {
+                                  <div class="detail__stat">
+                                    <dt
+                                      class="detail__stat-label"
+                                      [title]="entry.title"
+                                    >
+                                      {{ entry.label }}
+                                    </dt>
+                                    <dd class="detail__stat-value">
+                                      {{ entry.value }}
+                                    </dd>
+                                  </div>
+                                }
+                              </div>
+                            }
+                          </dl>
+                        </details>
+                      }
+                    }
+                  </dl>
+                </fieldset>
+              </section>
+
+              @if (selection(); as sel) {
+                <section class="detail__section detail__chart">
+                  <ul
+                    class="nav nav-tabs detail__chart-tabs"
+                    role="tablist"
+                    aria-label="Chart tabs"
+                  >
+                    @for (tab of chartTabs; track tab.index) {
+                      <li class="nav-item" role="presentation">
+                        <button
+                          type="button"
+                          class="nav-link detail__chart-tab"
+                          [class.active]="activeChartTab() === tab.index"
+                          (click)="setActiveChartTab(tab.index)"
+                          role="tab"
+                          [attr.aria-selected]="activeChartTab() === tab.index"
+                          [attr.aria-controls]="
+                            'detail-chart-pane-' + tab.index
+                          "
+                          [attr.id]="'detail-chart-tab-' + tab.index"
+                        >
+                          {{ tab.label }}
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                  <div class="tab-content detail__chart-tab-content">
+                    <div
+                      class="detail__chart-pane detail__chart-pane--active"
+                      role="tabpanel"
+                      [attr.id]="'detail-chart-pane-' + activeChartTab()"
+                      [attr.aria-labelledby]="
+                        'detail-chart-tab-' + activeChartTab()
+                      "
+                    >
+                      @switch (activeChartTab()) {
+                        @case (0) {
+                          <app-trend-chart
+                            [symbol]="sel.symbol"
+                            [exchangeId]="sel.exchangeId"
+                            [marketType]="sel.marketType"
+                            [interval]="interval1d"
+                            [limit]="trend1dLimit"
+                          />
+                        }
+                        @case (1) {
+                          <app-trend-chart
+                            [symbol]="sel.symbol"
+                            [exchangeId]="sel.exchangeId"
+                            [marketType]="sel.marketType"
+                            [interval]="interval4h"
+                            [limit]="trendWeek4hLimit"
+                          />
+                        }
+                        @case (2) {
+                          <app-trend-chart
+                            [symbol]="sel.symbol"
+                            [exchangeId]="sel.exchangeId"
+                            [marketType]="sel.marketType"
+                            [interval]="interval1h"
+                            [limit]="trend1dLimit"
+                          />
+                        }
+                        @case (3) {
+                          <app-trend-chart
+                            [symbol]="sel.symbol"
+                            [exchangeId]="sel.exchangeId"
+                            [marketType]="sel.marketType"
+                            [interval]="interval15m"
+                            [limit]="trend1dLimit"
+                          />
+                        }
+                        @case (4) {
+                          <app-seasonal-chart
+                            [symbol]="sel.symbol"
+                            [exchangeId]="sel.exchangeId"
+                            [marketType]="sel.marketType"
+                          />
+                        }
+                      }
+                    </div>
+                  </div>
+                </section>
+
+                <section class="detail__section detail__performance">
+                  <app-performance-panel
+                    [symbol]="sel.symbol"
+                    [exchangeId]="sel.exchangeId"
+                    [marketType]="sel.marketType"
+                    [oneDayChangePercent]="
+                      (data()?.last_price ?? 0) > 0
+                        ? (data()?.changePercentMidnight ?? null)
+                        : null
+                    "
+                  />
+                </section>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="detail__loading-block">
+        <p class="detail__empty-text">No data for this symbol</p>
+      </div>
+    }
+  </div>
+}

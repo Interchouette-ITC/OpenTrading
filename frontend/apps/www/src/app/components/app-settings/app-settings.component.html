@@ -1,0 +1,368 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="isOpen()"
+  title="Settings"
+  titleId="app-settings-modal-title"
+  dialogSize="large"
+  (closed)="onClose()"
+>
+  <div class="app-settings">
+    <ul
+      class="nav app-settings__tabs"
+      role="tablist"
+      aria-label="Settings sections"
+    >
+      <li class="nav-item" role="presentation">
+        <button
+          type="button"
+          class="nav-link app-settings__tab"
+          [class.active]="activeTab() === 'theme'"
+          id="app-settings-tab-theme"
+          role="tab"
+          [attr.aria-selected]="activeTab() === 'theme'"
+          aria-controls="app-settings-panel-theme"
+          title="Appearance and section-header colors."
+          (click)="setActiveTab('theme')"
+        >
+          Theme
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button
+          type="button"
+          class="nav-link app-settings__tab"
+          [class.active]="activeTab() === 'clock'"
+          id="app-settings-tab-clock"
+          role="tab"
+          [attr.aria-selected]="activeTab() === 'clock'"
+          aria-controls="app-settings-panel-clock"
+          title="Top bar clock timezone."
+          (click)="setActiveTab('clock')"
+        >
+          Clock
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button
+          type="button"
+          class="nav-link app-settings__tab"
+          [class.active]="activeTab() === 'alerts'"
+          id="app-settings-tab-alerts"
+          role="tab"
+          [attr.aria-selected]="activeTab() === 'alerts'"
+          aria-controls="app-settings-panel-alerts"
+          title="Global alert sound preferences."
+          (click)="setActiveTab('alerts')"
+        >
+          Alerts
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content app-settings__tab-content">
+      @if (activeTab() === 'theme') {
+        <div
+          class="app-settings__panel"
+          id="app-settings-panel-theme"
+          role="tabpanel"
+          aria-labelledby="app-settings-tab-theme"
+        >
+          <fieldset
+            class="app-settings__fieldset"
+            title="Choose how Open Trading looks."
+          >
+            <legend class="app-settings__legend">Appearance</legend>
+            <label
+              class="app-settings__radio"
+              title="Always use the dark color theme."
+            >
+              <input
+                type="radio"
+                name="theme-mode"
+                value="dark"
+                [checked]="displaySettings.themeMode() === 'dark'"
+                (change)="onThemeModeChange('dark')"
+              />
+              Dark
+            </label>
+            <label
+              class="app-settings__radio"
+              title="Always use the light color theme."
+            >
+              <input
+                type="radio"
+                name="theme-mode"
+                value="light"
+                [checked]="displaySettings.themeMode() === 'light'"
+                (change)="onThemeModeChange('light')"
+              />
+              Light
+            </label>
+            <label
+              class="app-settings__radio"
+              title="Switch between light and dark automatically at the times below."
+            >
+              <input
+                type="radio"
+                name="theme-mode"
+                value="auto"
+                [checked]="displaySettings.themeMode() === 'auto'"
+                (change)="onThemeModeChange('auto')"
+              />
+              Auto (schedule)
+            </label>
+          </fieldset>
+          @if (displaySettings.themeMode() === 'auto') {
+            <p class="app-settings__note">
+              Times use your browser's local timezone. Light and dark start must
+              differ; if they match, auto schedule stays on light theme.
+            </p>
+            <div class="app-settings__schedule-grid">
+              <div>
+                <label
+                  class="app-settings__label"
+                  for="app-settings-light-start"
+                  title="When auto mode switches to the light theme each day."
+                >
+                  Light theme starts
+                </label>
+                <input
+                  id="app-settings-light-start"
+                  type="time"
+                  class="app-settings__input"
+                  title="Daily time to enable the light theme in auto mode."
+                  [ngModel]="displaySettings.lightStart()"
+                  (ngModelChange)="onLightStartChange($event)"
+                />
+              </div>
+              <div>
+                <label
+                  class="app-settings__label"
+                  for="app-settings-dark-start"
+                  title="When auto mode switches to the dark theme each day."
+                >
+                  Dark theme starts
+                </label>
+                <input
+                  id="app-settings-dark-start"
+                  type="time"
+                  class="app-settings__input"
+                  title="Daily time to enable the dark theme in auto mode."
+                  [ngModel]="displaySettings.darkStart()"
+                  (ngModelChange)="onDarkStartChange($event)"
+                />
+              </div>
+            </div>
+          }
+
+          <h3 class="app-settings__subsection-title">Section headers</h3>
+          <p class="app-settings__note app-settings__note--tight">
+            Sidebar headers, list hover/selected, AI New conversation, and
+            bullish/bearish switch fill.
+          </p>
+          <div class="app-settings__color-fields">
+            <app-section-header-color-field
+              theme="dark"
+              label="Dark theme"
+              inputIdPrefix="app-settings-section-dark"
+              [value]="darkChromeValue()"
+              [hasOverride]="hasDarkChromeOverride()"
+              (colorChange)="onSectionHeaderColor('dark', $event)"
+              (cleared)="resetChromeColor('dark')"
+            />
+            <app-section-header-color-field
+              theme="light"
+              label="Light theme"
+              inputIdPrefix="app-settings-section-light"
+              [value]="lightChromeValue()"
+              [hasOverride]="hasLightChromeOverride()"
+              (colorChange)="onSectionHeaderColor('light', $event)"
+              (cleared)="resetChromeColor('light')"
+            />
+          </div>
+        </div>
+      }
+
+      @if (activeTab() === 'clock') {
+        <div
+          class="app-settings__panel"
+          id="app-settings-panel-clock"
+          role="tabpanel"
+          aria-labelledby="app-settings-tab-clock"
+        >
+          <fieldset
+            class="app-settings__fieldset"
+            title="Timezone used for the top bar clock."
+          >
+            <legend class="app-settings__legend">Top bar time</legend>
+            <label
+              class="app-settings__radio"
+              title="Show coordinated universal time (UTC) in the top bar."
+            >
+              <input
+                type="radio"
+                name="clock-mode"
+                value="utc"
+                [checked]="displaySettings.clockMode() === 'utc'"
+                (change)="onClockModeChange('utc')"
+              />
+              UTC
+            </label>
+            <label
+              class="app-settings__radio"
+              title="Show time in your computer's local timezone."
+            >
+              <input
+                type="radio"
+                name="clock-mode"
+                value="local"
+                [checked]="displaySettings.clockMode() === 'local'"
+                (change)="onClockModeChange('local')"
+              />
+              <span class="app-settings__radio-text">
+                Local
+                <span class="app-settings__radio-hint">{{
+                  clockDisplay.browserTimeZoneHint()
+                }}</span>
+              </span>
+            </label>
+            <label
+              class="app-settings__radio"
+              title="Show time in a specific IANA timezone you choose below."
+            >
+              <input
+                type="radio"
+                name="clock-mode"
+                value="custom"
+                [checked]="displaySettings.clockMode() === 'custom'"
+                (change)="onClockModeChange('custom')"
+              />
+              Custom timezone
+            </label>
+          </fieldset>
+          @if (displaySettings.clockMode() === 'custom') {
+            <label
+              class="app-settings__label"
+              for="app-settings-clock-timezone"
+              title="IANA timezone name, e.g. Europe/Paris or America/New_York."
+            >
+              IANA timezone
+            </label>
+            <input
+              id="app-settings-clock-timezone"
+              type="text"
+              class="app-settings__input"
+              list="app-settings-clock-timezone-suggestions"
+              placeholder="Europe/Paris"
+              title="Type or pick an IANA timezone for the top bar clock."
+              [ngModel]="customTimeZoneDraft()"
+              (ngModelChange)="onCustomTimeZoneInput($event)"
+            />
+            <datalist id="app-settings-clock-timezone-suggestions">
+              @for (zone of timeZoneSuggestions; track zone) {
+                <option [value]="zone"></option>
+              }
+            </datalist>
+            <p class="app-settings__note">{{ customTimeZoneHint() }}</p>
+          }
+          <p class="app-settings__note">
+            Click the top bar clock to switch between UTC and local time. Custom
+            timezone is set here only.
+          </p>
+        </div>
+      }
+
+      @if (activeTab() === 'alerts') {
+        <div
+          class="app-settings__panel"
+          id="app-settings-panel-alerts"
+          role="tabpanel"
+          aria-labelledby="app-settings-tab-alerts"
+        >
+          <div class="app-settings__alert-row">
+            <button
+              type="button"
+              class="app-settings__mute-btn"
+              [class.app-settings__mute-btn--active]="
+                alertPreferences().globalMute
+              "
+              [attr.aria-pressed]="alertPreferences().globalMute"
+              [title]="
+                alertPreferences().globalMute
+                  ? 'Turn all alert sounds back on. You can also press M in the Alerts panel.'
+                  : 'Silence all alert sounds. You can also press M in the Alerts panel.'
+              "
+              (click)="toggleMuteAll()"
+            >
+              <span
+                class="app-settings__mute-icon"
+                [class.svg-icon--speaker-off]="alertPreferences().globalMute"
+                [class.svg-icon--speaker-on]="!alertPreferences().globalMute"
+                aria-hidden="true"
+              ></span>
+              {{ alertPreferences().globalMute ? 'Unmute all' : 'Mute all' }}
+            </button>
+          </div>
+          <label
+            class="app-settings__volume"
+            title="Default loudness for newly created alerts. Each alert can override this."
+          >
+            <span class="app-settings__volume-head">
+              <span class="app-settings__label">Default volume</span>
+              <span class="app-settings__volume-value"
+                >{{ defaultVolumePercent() }}%</span
+              >
+            </span>
+            <div class="app-settings__volume-row">
+              <input
+                type="range"
+                class="app-settings__volume-slider"
+                min="0"
+                max="1"
+                step="0.05"
+                list="app-settings-default-volume-ticks"
+                title="Starting volume for new alerts (0–100%). Existing alerts keep their own level."
+                [value]="alertPreferences().globalVolume"
+                (input)="onDefaultVolumeInput($event)"
+              />
+              <button
+                type="button"
+                class="app-settings__volume-preview"
+                title="Preview the default alert sound at the volume above."
+                (click)="previewDefaultVolume()"
+              >
+                Play
+              </button>
+            </div>
+            <datalist id="app-settings-default-volume-ticks">
+              @for (tick of volumeTicks; track tick) {
+                <option [value]="tick"></option>
+              }
+            </datalist>
+          </label>
+          <p class="app-settings__note app-settings__note--tight">
+            Starting level for new alerts. Adjust volume per alert when creating
+            or editing.
+          </p>
+          <label
+            class="app-settings__checkbox"
+            title="When enabled, alert sounds do not play while the window is minimized or in the background."
+          >
+            <input
+              type="checkbox"
+              [checked]="alertPreferences().pauseWhenHidden"
+              (change)="togglePauseWhenHidden()"
+            />
+            <span>Pause alert sounds when window is hidden</span>
+          </label>
+          <p class="app-settings__note app-settings__note--tight">
+            Skips sounds while Open Trading is minimized or in the background.
+            Per-alert volume still applies when sounds play.
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</app-modal>

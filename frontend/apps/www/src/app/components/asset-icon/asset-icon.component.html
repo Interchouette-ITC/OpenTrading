@@ -1,0 +1,22 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (src() || letterFallback()) {
+  <span
+    class="asset-icon"
+    [class.asset-icon--sm]="size() === 'sm'"
+    aria-hidden="true"
+  >
+    @if (src(); as url) {
+      <img
+        class="asset-icon__img"
+        [src]="url"
+        alt=""
+        referrerpolicy="no-referrer"
+        (error)="onError()"
+      />
+    } @else {
+      <span class="asset-icon__letter">{{ letter() }}</span>
+    }
+  </span>
+}

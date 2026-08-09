@@ -1,0 +1,135 @@
+{
+  "name": "www",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/www/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/www",
+        "browser": "apps/www/src/main.ts",
+        "tsConfig": "apps/www/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "allowedCommonJsDependencies": [
+          "promise-worker",
+          "highlight.js",
+          "debug"
+        ],
+        "webWorkerTsConfig": "apps/www/tsconfig.webworker.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/www/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/www/src/assets",
+            "output": "/assets"
+          },
+          {
+            "input": "node_modules/open-trading-wasm",
+            "glob": "open_trading_wasm_bg.wasm",
+            "output": "assets"
+          },
+          {
+            "glob": "*.md",
+            "input": "node_modules/open-trading-legal",
+            "output": "/assets/legal"
+          }
+        ],
+        "styles": ["apps/www/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "baseHref": "/",
+          "fileReplacements": [
+            {
+              "replace": "apps/www/src/environments/environment.ts",
+              "with": "apps/www/src/environments/environment.prod.ts"
+            }
+          ],
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2.2mb",
+              "maximumError": "2.5mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "256kb",
+              "maximumError": "1mb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "electron": {
+          "baseHref": "./",
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2.2mb",
+              "maximumError": "2.5mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "256kb",
+              "maximumError": "1mb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "proxyConfig": "apps/www/proxy.conf.json"
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "www:build:production"
+        },
+        "development": {
+          "buildTarget": "www:build:development"
+        }
+      }
+    },
+    "lint": {
+      "inputs": [
+        "default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {}
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "www:build",
+        "port": 4200,
+        "staticFilePath": "dist/apps/www/browser",
+        "spa": true
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "open_time": 1700000000000,
+    "open": 10,
+    "high": 12,
+    "low": 9,
+    "close": 11,
+    "volume": 1
+  },
+  {
+    "open_time": 1700003600000,
+    "open": 11,
+    "high": 13,
+    "low": 10,
+    "close": 10.5,
+    "volume": 1
+  },
+  {
+    "open_time": 1700007200000,
+    "open": 10.5,
+    "high": 11,
+    "low": 9.5,
+    "close": 10,
+    "volume": 1
+  }
+]

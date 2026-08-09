@@ -1,0 +1,148 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+:root,
+[data-theme='dark'] {
+  --app-body-bg: #131722;
+  --app-surface: #1e222d;
+  --app-surface-elevated: #2a2e39;
+  --app-surface-hover: #2f3441;
+  /* Sidebar section headers + list row hover/selected only. */
+  --app-section-header: #1e222d;
+  --app-section-header-elevated: #2a2e39;
+  --app-section-header-hover: #2f3441;
+  --app-section-header-text: #ffffff;
+  --app-section-header-elevated-text: #ffffff;
+  --app-section-header-hover-text: #ffffff;
+  --app-border: #2a2e39;
+  --app-border-input: #363a45;
+  --app-text: #d1d4dc;
+  --app-text-muted: #787b86;
+  /* Brighter than text-muted for secondary action icons. */
+  --app-icon-action: color-mix(
+    in srgb,
+    var(--app-text-muted) 55%,
+    var(--app-text)
+  );
+  /* Darker than body-bg for secondary window surfaces. */
+  --app-window-bg: color-mix(in srgb, var(--app-body-bg) 88%, #000);
+  --app-primary: #2962ff;
+  --app-primary-hover: #1e53e5;
+  --app-error: #ef5350;
+  --app-error-hover: #d32f2f;
+  /* Bootstrap-style danger red. */
+  --app-danger: #dc3545;
+  --app-success: #198754;
+  --app-accent: #5c7cfa;
+  --app-accent-hover: #4c6ef5;
+  --app-on-accent: #ffffff;
+  --app-on-primary: #ffffff;
+  --app-bg: #1a1e28;
+  --app-bg-elevated: #2a2e39;
+  --app-bg-hover: #363a45;
+  /* Full black. */
+  --app-chart-bg: #000;
+  /* Dark gray inner panel. */
+  --app-chart-inner-bg: #1a1e28;
+  --app-chart-inner-bg-mid: #252a36;
+  /* Primary color at 10% opacity. */
+  --app-primary-subtle: rgba(41, 98, 255, 0.1);
+  /* Purple (e.g. #9c27b0). */
+  --app-indicator-purple: #9c27b0;
+  /* Blue (e.g. #2196f3). */
+  --app-indicator-blue: #2196f3;
+  /* Gray with opacity for overlays. */
+  --app-grid-overlay: rgba(107, 114, 128, 0.35);
+  /* Official up/down (green/red) for prices, volume, MACD, watchlist, detail, performance. */
+  --app-up: #26a69a;
+  --app-down: #ff5252;
+  --tp-up: var(--app-up);
+  --tp-down: var(--app-down);
+  /* Offer (Ask) label and chart line; orange to distinguish from bid/down. */
+  --app-ask: #ff9800;
+  /* Indicator pane labels (ATR, ADX, +DI, -DI) in center-sections. */
+  --app-indicator-atr: #7c4dff;
+  --app-indicator-adx: #ff9800;
+  --app-chart-line: #9c27b0;
+  --app-performance-card-bg-up: #1a2d1a;
+  --app-performance-card-bg-down: #2d1a1a;
+  --app-performance-card-bg-disabled: #252830;
+  --app-interval-bg: var(--app-surface-elevated);
+  --app-interval-border: var(--app-border);
+  --app-interval-divider: var(--app-border);
+  --app-interval-text: var(--app-text);
+  --app-interval-text-active: var(--app-danger);
+  --app-interval-bg-active: color-mix(
+    in srgb,
+    var(--app-danger) 18%,
+    var(--app-surface-elevated)
+  );
+  --app-interval-bg-hover: color-mix(
+    in srgb,
+    var(--app-border) 30%,
+    transparent
+  );
+}
+
+[data-theme='light'] {
+  --app-body-bg: #ffffff;
+  /* Neutral grays — no blue cast (avoids blue flash behind loading cloaks). */
+  --app-surface: #f2f2f2;
+  --app-surface-elevated: #e8e8e8;
+  --app-surface-hover: #dedede;
+  /* Sidebar section headers + list row hover/selected only. */
+  --app-section-header: #f2f2f2;
+  --app-section-header-elevated: #e8e8e8;
+  --app-section-header-hover: #dedede;
+  --app-section-header-text: #000000;
+  --app-section-header-elevated-text: #000000;
+  --app-section-header-hover-text: #000000;
+  --app-border: #e0e0e0;
+  --app-border-input: #b5b5b5;
+  --app-text: #131722;
+  --app-text-muted: #787b86;
+  --app-icon-action: color-mix(
+    in srgb,
+    var(--app-text-muted) 55%,
+    var(--app-text)
+  );
+  --app-window-bg: color-mix(in srgb, var(--app-body-bg) 92%, #000);
+  --app-primary: #2962ff;
+  --app-primary-hover: #1e53e5;
+  --app-error: #ef5350;
+  --app-error-hover: #d32f2f;
+  --app-danger: #dc3545;
+  --app-success: #198754;
+  --app-accent: #4263eb;
+  --app-accent-hover: #364fc7;
+  --app-on-accent: #ffffff;
+  --app-on-primary: #ffffff;
+  --app-bg: #f7f7f7;
+  --app-bg-elevated: #e8e8e8;
+  --app-bg-hover: #dedede;
+  --app-chart-bg: #ffffff;
+  --app-chart-inner-bg: #f7f7f7;
+  --app-chart-inner-bg-mid: #eeeeee;
+  --app-primary-subtle: rgba(41, 98, 255, 0.12);
+  --app-indicator-purple: #9c27b0;
+  --app-indicator-blue: #2196f3;
+  --app-grid-overlay: rgba(107, 114, 128, 0.2);
+  --app-up: #26a69a;
+  --app-down: #ff5252;
+  --tp-up: var(--app-up);
+  --tp-down: var(--app-down);
+  --app-ask: #ff9800;
+  --app-indicator-atr: #7c4dff;
+  --app-indicator-adx: #ff9800;
+  --app-chart-line: #9c27b0;
+  --app-performance-card-bg-up: #e6f4f1;
+  --app-performance-card-bg-down: #fdeaea;
+  --app-performance-card-bg-disabled: #eeeeee;
+  --app-interval-bg: #ffffff;
+  --app-interval-border: #c8c8c8;
+  --app-interval-divider: #dcdcdc;
+  --app-interval-text: #787b86;
+  --app-interval-text-active: #2962ff;
+  --app-interval-bg-active: rgba(41, 98, 255, 0.1);
+  --app-interval-bg-hover: #f2f2f2;
+}

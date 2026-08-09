@@ -1,0 +1,34 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-chart-shell
+  class="price-chart"
+  [loading]="loading()"
+  [error]="error()"
+  [hasData]="candles().length > 0"
+  [contextMenuOpen]="contextMenuOpen()"
+  [contextMenuPosition]="contextMenuPosition()"
+  [showLock]="true"
+  [locked]="priceScaleLocked()"
+  (contextMenu)="onContextMenu($event)"
+  (auto)="onAutoFitPriceScale()"
+  (snapshot)="onSnapshot()"
+  (resetScale)="onResetPriceScale()"
+  (lock)="onToggleLockPriceBarRatio()"
+>
+  @if (patternBadge(); as badge) {
+    <div
+      class="price-chart__pattern-badge"
+      [appCssVars]="{ '--pattern-badge-bias-color': badge.biasColor }"
+    >
+      <span class="price-chart__pattern-badge-name">{{ badge.title }}</span>
+      <span class="price-chart__pattern-badge-bias">{{ badge.biasLabel }}</span>
+    </div>
+  }
+    <div
+      #chartContainer
+      class="price-chart__container"
+      role="img"
+    [attr.aria-label]="'Price chart ' + symbol()"
+  ></div>
+</app-chart-shell>

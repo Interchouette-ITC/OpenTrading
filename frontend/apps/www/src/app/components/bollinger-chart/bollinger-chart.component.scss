@@ -1,0 +1,47 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.bollinger-chart__loading,
+.bollinger-chart__error {
+  font-size: 0.8125rem;
+  color: var(--app-text-muted);
+}
+
+.bollinger-chart__error {
+  color: var(--app-danger);
+}
+
+.bollinger-chart {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bollinger-chart__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.bollinger-chart__container {
+  width: 100%;
+  height: 100%;
+  min-height: 4rem;
+  padding: 0;
+  margin: 0;
+}

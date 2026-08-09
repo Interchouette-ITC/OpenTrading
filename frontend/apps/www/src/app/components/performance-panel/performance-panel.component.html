@@ -1,0 +1,37 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  class="performance-panel"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  aria-label="Performance by period"
+>
+  @if (loading()) {
+    <div class="performance-panel__loading" aria-hidden="true"></div>
+  } @else if (error()) {
+    <div class="performance-panel__error">No data</div>
+  } @else {
+    <div class="performance-panel__content">
+      <h3 class="performance-panel__title">Performance</h3>
+      <div class="performance-panel__grid">
+        @for (p of periods; track p) {
+          <div
+            class="performance-panel__card"
+            [class.performance-panel__card--up]="cardUp(data()[p])"
+            [class.performance-panel__card--down]="cardDown(data()[p])"
+            [class.performance-panel__card--no-data]="cardNoData(data()[p])"
+          >
+            <span class="performance-panel__label">{{ p }}</span>
+            <span class="performance-panel__pct" [class]="pctClass(data()[p])">
+              {{
+                data()[p] !== undefined && data()[p] !== null
+                  ? formatChange(data()[p]!, true)
+                  : '—'
+              }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

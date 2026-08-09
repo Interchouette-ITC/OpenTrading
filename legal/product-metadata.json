@@ -1,0 +1,22 @@
+{
+  "name": "OpenTrading",
+  "tagline": "Trading workstation for charting, signal analysis, and AI-assisted workflows.",
+  "description": "OpenTrading is a trading workstation for multi-exchange charting, technical signal analysis, and AI-assisted workflows. Available as a desktop app (Electron) and self-hosted Docker stack.",
+  "wasmDescription": "OpenTrading WASM bindings for technical indicators",
+  "keywords": [
+    "trading",
+    "charting",
+    "finance",
+    "technical-analysis",
+    "ai",
+    "cryptocurrency",
+    "markets",
+    "electron",
+    "docker",
+    "postgres"
+  ],
+  "license": "BUSL-1.1",
+  "vendor": "Interchouette-ITC",
+  "homepage": "https://github.com/Interchouette-ITC/open-trading",
+  "repository": "https://github.com/Interchouette-ITC/open-trading"
+}

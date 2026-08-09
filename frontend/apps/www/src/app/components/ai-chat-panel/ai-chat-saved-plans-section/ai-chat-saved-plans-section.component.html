@@ -1,0 +1,150 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<section
+  class="ai-chat-panel__plans"
+  [class.ai-chat-panel__plans--collapsed]="!sectionExpanded()"
+  [attr.aria-label]="plansSectionLabel(plans().length)"
+>
+  <button
+    type="button"
+    class="ai-chat-panel__plans-head"
+    [attr.aria-expanded]="sectionExpanded()"
+    (click)="toggleSection.emit()"
+  >
+    <span
+      class="ai-chat-panel__plans-chevron"
+      [class.ai-chat-panel__plans-chevron--collapsed]="!sectionExpanded()"
+      aria-hidden="true"
+    ></span>
+    <span class="ai-chat-panel__plans-title">{{
+      plansSectionLabel(plans().length)
+    }}</span>
+    @if (plans().length > 1) {
+      <span class="ai-chat-panel__plans-count">{{ plans().length }}</span>
+    }
+  </button>
+  @if (sectionExpanded()) {
+    <ul class="ai-chat-panel__plan-list" role="list">
+      @for (plan of plans(); track plan.id) {
+        <li class="ai-chat-panel__plan-item">
+          <article class="ai-chat-panel__saved-plan">
+            <div class="ai-chat-panel__saved-plan-toolbar">
+              <button
+                type="button"
+                class="ai-chat-panel__saved-plan-toggle"
+                [attr.aria-expanded]="isPlanExpanded(plan.id)"
+                [attr.aria-controls]="'saved-plan-body-' + plan.id"
+                (click)="togglePlanExpanded.emit(plan.id)"
+              >
+                <span
+                  class="ai-chat-panel__saved-plan-chevron"
+                  [class.ai-chat-panel__saved-plan-chevron--collapsed]="
+                    !isPlanExpanded(plan.id)
+                  "
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="ai-chat-panel__pipeline-chip"
+                  [class.ai-chat-panel__pipeline-chip--long]="
+                    isPlanDirectionBullish(plan.direction)
+                  "
+                  [class.ai-chat-panel__pipeline-chip--short]="
+                    isPlanDirectionBearish(plan.direction)
+                  "
+                >
+                  <span class="ai-chat-panel__pipeline-chip-phase">{{
+                    plan.direction
+                  }}</span>
+                </span>
+                <app-asset-icon
+                  class="ai-chat-panel__saved-plan-asset"
+                  [cacheBase]="symbolToBase(plan.symbol)"
+                  [symbol]="plan.symbol"
+                  size="sm"
+                />
+                @if (venueForSymbol(plan.symbol); as venue) {
+                  <app-exchange-logo
+                    class="ai-chat-panel__saved-plan-exchange"
+                    [exchangeId]="venue.exchangeId"
+                    [exchangeName]="venue.exchange"
+                    size="xs"
+                  />
+                }
+                <span class="ai-chat-panel__saved-plan-symbol">{{
+                  plan.symbol
+                }}</span>
+                <time
+                  class="ai-chat-panel__saved-plan-date"
+                  [dateTime]="plan.created_at"
+                  >{{ plan.created_at | date: 'short' }}</time
+                >
+              </button>
+              <button
+                type="button"
+                class="ai-chat-panel__plan-delete"
+                aria-label="Delete plan"
+                (click)="deletePlan.emit(plan); $event.stopPropagation()"
+                (keydown.enter)="
+                  deletePlan.emit(plan); $event.stopPropagation()
+                "
+                (keydown.space)="
+                  deletePlan.emit(plan);
+                  $event.stopPropagation();
+                  $event.preventDefault()
+                "
+              >
+                <span
+                  class="ai-chat-panel__plan-delete-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+                    />
+                    <line x1="10" y1="11" x2="10" y2="17" />
+                    <line x1="14" y1="11" x2="14" y2="17" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            @if (isPlanExpanded(plan.id)) {
+              <div
+                class="ai-chat-panel__saved-plan-body"
+                [id]="'saved-plan-body-' + plan.id"
+              >
+                <app-chat-message-body
+                  cssClass="ai-chat-panel__saved-plan-json"
+                  [content]="planJsonFence(plan)"
+                />
+                @if (plan.screenshot_json) {
+                  <div
+                    class="ai-chat-panel__message-attachments ai-chat-panel__message-attachments--pattern"
+                  >
+                    <div
+                      class="ai-chat-panel__message-attachment ai-chat-panel__message-attachment--pattern flex-column align-items-stretch"
+                    >
+                      <img
+                        [src]="plan.screenshot_json.dataUrl"
+                        [alt]="plan.screenshot_json.label"
+                        class="ai-chat-panel__pattern-screenshot-img"
+                      />
+                      <span class="ai-chat-panel__message-attachment-label">{{
+                        plan.screenshot_json.label
+                      }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </article>
+        </li>
+      }
+    </ul>
+  }
+</section>

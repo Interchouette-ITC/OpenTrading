@@ -1,0 +1,108 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  class="watchlist-row"
+  [class.selected]="isSelected()"
+  (click)="onClick()"
+  role="button"
+  tabindex="0"
+  [attr.aria-selected]="isSelected()"
+  [attr.data-selected]="isSelected()"
+>
+  <div class="watchlist-row__indicators">
+    <span class="watchlist-row__flag-wrap">
+      <span
+        role="img"
+        class="watchlist-row__flag svg-icon--flag"
+        [ngClass]="flagColorClass()"
+        aria-hidden="true"
+      ></span>
+    </span>
+  </div>
+  <div class="watchlist-row__symbol">
+    <span class="watchlist-row__cell watchlist-row__cell--flex">
+      <app-asset-icon
+        class="watchlist-row__asset-icon"
+        [cacheBase]="baseSymbol()"
+        [symbol]="baseSymbol()"
+        size="sm"
+      />
+      <div class="watchlist-row__symbol-inner">
+        <span class="watchlist-row__name" translate="no">
+          {{ item().symbol }}
+          <span class="watchlist-row__exchange">
+            ({{ toExchangeLabel(item().exchange) }})
+          </span>
+        </span>
+      </div>
+    </span>
+  </div>
+  <span class="watchlist-row__cell watchlist-row__cell--last">
+    <span class="watchlist-row__value" translate="no">
+      <app-price-segments [segments]="lastPriceSegments()" />
+    </span>
+  </span>
+  <span class="watchlist-row__cell watchlist-row__cell--chg-r">
+    <span
+      class="watchlist-row__value"
+      [class.watchlist-row__value--up]="
+        hasRollingChg() && isChangePositive(item().changeRolling24h)
+      "
+      [class.watchlist-row__value--down]="
+        hasRollingChg() && isChangeNegative(item().changeRolling24h)
+      "
+      translate="no"
+      >{{ formattedChangeRolling() }}</span
+    >
+  </span>
+  <span class="watchlist-row__cell watchlist-row__cell--chg-r-pct">
+    <span
+      class="watchlist-row__value"
+      [class.watchlist-row__value--up]="
+        hasRollingChgPct() && isChangePositive(item().changePercentRolling24h)
+      "
+      [class.watchlist-row__value--down]="
+        hasRollingChgPct() && isChangeNegative(item().changePercentRolling24h)
+      "
+      translate="no"
+      >{{ formattedChangePercentRolling() }}</span
+    >
+  </span>
+  <span class="watchlist-row__cell watchlist-row__cell--chg">
+    <span
+      class="watchlist-row__value"
+      [class.watchlist-row__value--up]="
+        hasMidnightChg() && isChangePositive(item().changeMidnight)
+      "
+      [class.watchlist-row__value--down]="
+        hasMidnightChg() && isChangeNegative(item().changeMidnight)
+      "
+      translate="no"
+      >{{ formattedChange() }}</span
+    >
+  </span>
+  <span class="watchlist-row__cell watchlist-row__cell--chg-pct">
+    <span
+      class="watchlist-row__value"
+      [class.watchlist-row__value--up]="
+        hasMidnightChgPct() && isChangePositive(item().changePercentMidnight)
+      "
+      [class.watchlist-row__value--down]="
+        hasMidnightChgPct() && isChangeNegative(item().changePercentMidnight)
+      "
+      translate="no"
+      >{{ formattedChangePercent() }}</span
+    >
+  </span>
+  <div class="watchlist-row__actions">
+    <button
+      type="button"
+      class="watchlist-row__remove"
+      (click)="onRemove($event)"
+      aria-label="Remove {{ item().symbol }} from watchlist"
+    >
+      <span role="img" class="svg-icon--remove" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>

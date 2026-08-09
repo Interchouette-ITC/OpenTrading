@@ -1,0 +1,4 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+export const getGreeting = () => cy.get('h1');

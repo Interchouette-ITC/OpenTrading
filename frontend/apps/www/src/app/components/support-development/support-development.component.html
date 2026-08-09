@@ -1,0 +1,158 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="support.isOpen()"
+  title="Support development"
+  titleId="support-development-title"
+  dialogSize="large"
+  (closed)="onClose()"
+>
+  <div class="support-development">
+    @if (loadError(); as err) {
+      <p class="support-development__error" role="alert">{{ err }}</p>
+    } @else if (config(); as links) {
+      <section class="support-development__section">
+        <p class="support-development__section-title">
+          Why support OpenTrading?
+        </p>
+        <p class="support-development__lead">
+          OpenTrading is built independently by Interchouette-ITC. It is
+          source-available under BUSL-1.1 and not VC-funded. Ongoing work has
+          real costs:
+        </p>
+        <ul class="support-development__list">
+          <li>LLM and AI features (API usage for chat and analysis)</li>
+          <li>Infrastructure (hosted demos, builds, signing, Docker stack)</li>
+          <li>Exchange integrations (maintenance, testing, data pipelines)</li>
+          <li>
+            Continued product development (charting, signals, desktop app)
+          </li>
+        </ul>
+        <p class="support-development__note">
+          Backing development helps keep the tool maintained and speeds the
+          roadmap. Support is entirely optional — the app stays fully usable
+          without it.
+        </p>
+      </section>
+
+      @if (hasDirectSupport()) {
+        <section class="support-development__section">
+          <p class="support-development__section-title">Support now</p>
+          <p class="support-development__hint">
+            One-time or recurring contributions while the project is still in
+            active development.
+          </p>
+          <div class="support-development__cards">
+            @for (option of directSupportOptions(); track option.id) {
+              <button
+                type="button"
+                class="support-development__card"
+                (click)="openExternal(option.url)"
+              >
+                <span class="support-development__card-title">{{
+                  option.label
+                }}</span>
+                <span class="support-development__card-action"
+                  >Open in browser</span
+                >
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      @if (showGitHubSponsorsSection()) {
+        <section
+          class="support-development__section support-development__section--github"
+        >
+          <p class="support-development__section-title">GitHub Sponsors</p>
+          @if (showGitHubSponsorsLink()) {
+            <p class="support-development__hint">
+              Recurring sponsorship through GitHub with tier rewards.
+            </p>
+            <button
+              type="button"
+              class="support-development__card support-development__card--github"
+              (click)="openExternal(links.githubSponsors.url)"
+            >
+              <span class="support-development__card-title"
+                >Sponsor on GitHub</span
+              >
+              <span class="support-development__card-action"
+                >Open sponsors page</span
+              >
+            </button>
+          } @else {
+            <p class="support-development__github-status">
+              {{ links.githubSponsors.statusMessage }}
+            </p>
+          }
+        </section>
+      }
+
+      @if (hasPartners()) {
+        <section class="support-development__section">
+          <p class="support-development__section-title">Trading tools</p>
+          <p class="support-development__hint">
+            Optional partner links. Using these may earn referral commission;
+            they are separate from sponsoring OpenTrading directly.
+          </p>
+          <div class="support-development__partners">
+            @if (hasThreeCommasPartner()) {
+              <a
+                class="support-development__partner-link"
+                [href]="links.partners.threeCommas.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="support-development__partner-image"
+                  [src]="links.partners.threeCommas.imageUrl"
+                  [alt]="links.partners.threeCommas.imageAlt"
+                  loading="lazy"
+                />
+              </a>
+            }
+            @if (hasKuCoinReferralPartner()) {
+              <a
+                class="support-development__partner-btn"
+                [href]="links.partners.kucoinReferral.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ links.partners.kucoinReferral.label }}
+              </a>
+            }
+          </div>
+        </section>
+      }
+
+      @if (
+        !hasDirectSupport() && !hasPartners() && !showGitHubSponsorsSection()
+      ) {
+        <section class="support-development__section">
+          <p class="support-development__hint">
+            Direct support links will appear here once configured.
+          </p>
+        </section>
+      }
+
+      @if (links.partnershipEmail) {
+        <section class="support-development__section">
+          <p class="support-development__section-title">Partnerships</p>
+          <p class="support-development__line">
+            For business or partnership inquiries:
+            <a
+              class="support-development__email"
+              [href]="'mailto:' + links.partnershipEmail"
+              >{{ links.partnershipEmail }}</a
+            >
+          </p>
+        </section>
+      }
+    } @else {
+      <p class="support-development__loading" aria-busy="true">Loading…</p>
+    }
+  </div>
+</app-modal>

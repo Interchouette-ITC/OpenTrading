@@ -1,0 +1,100 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<button
+  type="button"
+  class="topbar-brand__btn"
+  [class.topbar-brand__btn--menu-open]="showMenu() && menuOpen()"
+  [attr.aria-label]="showMenu() ? 'OpenTrading menu' : 'OpenTrading'"
+  [attr.aria-expanded]="showMenu() ? menuOpen() : null"
+  [attr.aria-haspopup]="showMenu() ? 'menu' : null"
+  [title]="showMenu() ? 'OpenTrading menu' : null"
+  (click)="onLogoClick()"
+>
+  <img src="assets/svg/app-icon-ot.svg" alt="" class="topbar-brand__logo" />
+  @if (showMenu()) {
+    <span class="topbar-brand__chevron" aria-hidden="true"></span>
+  }
+</button>
+@if (showMenu() && menuOpen()) {
+  <div class="topbar-brand__menu" role="menu">
+    @for (item of workspaceMenuGroup.items; track item.action) {
+      <button
+        type="button"
+        class="topbar-brand__menu-item"
+        role="menuitem"
+        [class.topbar-brand__menu-item--disabled]="isItemDisabled(item)"
+        [disabled]="isItemDisabled(item)"
+        (click)="onMenuItemClick(item)"
+      >
+        <span class="topbar-brand__menu-label">{{ item.label }}</span>
+        @if (item.shortcut) {
+          <span class="topbar-brand__menu-shortcut" aria-hidden="true">{{
+            item.shortcut
+          }}</span>
+        }
+      </button>
+    }
+    <div class="topbar-brand__menu-separator" role="separator"></div>
+    @for (item of displayMenuGroup.items; track item.action) {
+      <button
+        type="button"
+        class="topbar-brand__menu-item"
+        role="menuitem"
+        (click)="onMenuItemClick(item)"
+      >
+        <span class="topbar-brand__menu-label">{{ item.label }}</span>
+      </button>
+    }
+    <div class="topbar-brand__menu-separator" role="separator"></div>
+    @for (item of aiMenuGroup.items; track item.action) {
+      <button
+        type="button"
+        class="topbar-brand__menu-item"
+        role="menuitem"
+        (click)="onMenuItemClick(item)"
+      >
+        <span class="topbar-brand__menu-label">{{ item.label }}</span>
+        @if (item.shortcut) {
+          <span class="topbar-brand__menu-shortcut" aria-hidden="true">{{
+            item.shortcut
+          }}</span>
+        }
+      </button>
+    }
+    <div class="topbar-brand__menu-separator" role="separator"></div>
+    @for (item of helpMenuGroup().items; track item.action) {
+      <button
+        type="button"
+        class="topbar-brand__menu-item"
+        role="menuitem"
+        (click)="onMenuItemClick(item)"
+      >
+        <span class="topbar-brand__menu-label">{{ item.label }}</span>
+      </button>
+    }
+  </div>
+}
+@if (chartSelection.selection(); as sel) {
+  <div class="topbar-brand__pair">
+    <app-asset-icon
+      class="topbar-brand__asset"
+      [cacheBase]="pairBaseSymbol()"
+      [symbol]="pairBaseSymbol()"
+      size="sm"
+    />
+    <span class="topbar-brand__symbol" aria-label="Current symbol">{{
+      sel.symbol
+    }}</span>
+    <span class="topbar-brand__venue">
+      <span class="topbar-brand__exchange" aria-label="Exchange">{{
+        sel.exchange
+      }}</span>
+      @if (intervalLabel(); as label) {
+        <span class="topbar-brand__interval" aria-label="Timeframe">{{
+          label
+        }}</span>
+      }
+    </span>
+  </div>
+}

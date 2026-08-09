@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "open-trading-database"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+description = "Postgres URL and sslmode logic for the API"
+
+[dependencies]
+tracing = { workspace = true }

@@ -1,0 +1,38 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "open-trading-llm"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+description = "LLM client with multi-provider support (Ollama, OpenAI, Anthropic)"
+
+[dependencies]
+async-trait = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true, features = ["stream", "multipart"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tokio-stream = { version = "0.1", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = [
+  "rt-multi-thread",
+  "macros",
+  "process",
+] }
+tiktoken-rs = "0.12"
+base64 = { workspace = true }
+rmcp = { workspace = true, features = [
+  "client",
+  "server",
+  "transport-child-process",
+  "schemars",
+  "macros",
+] }
+llm-guard = "0.2"

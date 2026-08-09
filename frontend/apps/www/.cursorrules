@@ -1,0 +1,9 @@
+# Cursor AI Rules
+
+## www Linting and Build Rules
+
+- After modifying any files in `frontend/apps/www`, you MUST:
+  1. Run `npm run lint:www` in the `www` directory
+  2. Run `npm run build:www` in the `www` directory
+- Fix any linting or build errors before marking tasks as complete
+- Treat lint/build failures as blockers that must be resolved

@@ -1,0 +1,31 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+/** Section chrome matching list / alerts header row. */
+@mixin section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  // Outer height stays 2.5rem (border-box); top+bottom 1px borders eat content.
+  min-height: 2.5rem;
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  background-color: var(--app-section-header);
+  color: var(--app-section-header-text);
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+}
+
+/** Title typography matching `.watchlist-list-selector__title` / alerts. */
+@mixin section-header-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--app-section-header-text);
+}

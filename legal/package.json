@@ -1,0 +1,11 @@
+{
+  "name": "open-trading-legal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpenTrading legal markdown assets",
+  "files": [
+    "PRIVACY_DESKTOP.md",
+    "PRIVACY_HOSTED.md",
+    "RISK_DISCLAIMER.md"
+  ]
+}

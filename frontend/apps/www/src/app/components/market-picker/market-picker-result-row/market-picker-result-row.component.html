@@ -1,0 +1,62 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<li
+  class="market-picker-row"
+  [class.market-picker-row--in-watchlist]="inWatchlist()"
+  [class.market-picker-row--compact]="compact()"
+  [class.market-picker-row--active]="active()"
+  [attr.data-nav-key]="navKey() || null"
+  [id]="navKey() || null"
+  tabindex="-1"
+  role="option"
+  [attr.aria-selected]="active()"
+  (click)="onRowClick()"
+  (keydown)="$event.key === 'Enter' && onRowClick()"
+>
+  <app-asset-icon
+    class="market-picker-row__icon"
+    [imageUrl]="item().base_image_url"
+    [symbol]="item().base || item().symbol"
+    [letterFallback]="false"
+  />
+  <span class="market-picker-row__main">
+    <span class="market-picker-row__pair" translate="no">
+      @if (!compact()) {
+        <span class="market-picker-row__base">{{ item().base }}</span>
+        @if (item().quote) {
+          <span class="market-picker-row__slash">/</span>
+          <span class="market-picker-row__quote">{{ item().quote }}</span>
+        }
+      } @else {
+        <span class="market-picker-row__symbol">{{ item().symbol }}</span>
+      }
+    </span>
+    @if (baseName()) {
+      <span class="market-picker-row__name">{{ baseName() }}</span>
+    }
+  </span>
+  <span class="market-picker-row__venue" translate="no">
+    <app-exchange-logo
+      [exchangeId]="item().exchange_id"
+      [exchangeName]="exchangeLabel()"
+      size="xs"
+      [showLabel]="true"
+    />
+  </span>
+  <button
+    type="button"
+    class="market-picker-row__action"
+    [class.market-picker-row__action--remove]="inWatchlist()"
+    (click)="onToggle($event)"
+    [attr.aria-label]="
+      inWatchlist() ? 'Remove from watchlist' : 'Add to watchlist'
+    "
+  >
+    @if (inWatchlist()) {
+      <span aria-hidden="true">×</span>
+    } @else {
+      <span aria-hidden="true">+</span>
+    }
+  </button>
+</li>

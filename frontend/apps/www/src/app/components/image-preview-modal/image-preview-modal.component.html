@@ -1,0 +1,66 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="isOpen()"
+  [title]="displayItem().label"
+  [fullscreen]="service.variant() === 'fullscreen'"
+  (closed)="onClose()"
+>
+  <div
+    class="image-preview-modal__body"
+    [class.image-preview-modal__body--fullscreen]="
+      service.variant() === 'fullscreen'
+    "
+    appWheelCapture
+    (wheelCapture)="onWheel($event)"
+  >
+    @if (canDownload()) {
+      <button
+        type="button"
+        class="image-preview-modal__download"
+        aria-label="Download image"
+        (click)="downloadCurrent($event)"
+      >
+        Download
+      </button>
+    }
+    @if (isCarousel()) {
+      <button
+        type="button"
+        class="image-preview-modal__nav image-preview-modal__nav--prev"
+        aria-label="Previous image"
+        [disabled]="!canGoPrev()"
+        (click)="goPrev($event)"
+      >
+        ‹
+      </button>
+    }
+    <img
+      class="image-preview-modal__img"
+      [class.image-preview-modal__img--fullscreen]="
+        service.variant() === 'fullscreen'
+      "
+      [src]="displayItem().url"
+      [alt]="displayItem().label"
+      [appCssVars]="{
+        '--preview-aspect-ratio': displayItem().svgAspectRatio,
+      }"
+      referrerpolicy="no-referrer"
+    />
+    @if (isCarousel()) {
+      <button
+        type="button"
+        class="image-preview-modal__nav image-preview-modal__nav--next"
+        aria-label="Next image"
+        [disabled]="!canGoNext()"
+        (click)="goNext($event)"
+      >
+        ›
+      </button>
+      <span class="image-preview-modal__counter" aria-live="polite">{{
+        carouselPosition()
+      }}</span>
+    }
+  </div>
+</app-modal>

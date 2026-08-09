@@ -1,0 +1,75 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="about.isOpen()"
+  title="About OpenTrading"
+  titleId="about-opentrading-title"
+  (closed)="about.close()"
+>
+  <div class="about-opentrading">
+    <section class="about-opentrading__section">
+      <p class="about-opentrading__title">OpenTrading</p>
+      <p class="about-opentrading__subtitle">
+        Trading workstation for charting, signal analysis, and AI-assisted
+        workflows.
+      </p>
+    </section>
+
+    <section class="about-opentrading__section">
+      <div class="about-opentrading__row">
+        <span class="about-opentrading__key">Version</span>
+        <span class="about-opentrading__value">{{ appVersion }}</span>
+      </div>
+      <div class="about-opentrading__row">
+        <span class="about-opentrading__key">Build mode</span>
+        <span class="about-opentrading__value">{{ buildMode() }}</span>
+      </div>
+      <div class="about-opentrading__row">
+        <span class="about-opentrading__key">Context</span>
+        <span class="about-opentrading__value">{{ deploymentContext() }}</span>
+      </div>
+      <div class="about-opentrading__row">
+        <span class="about-opentrading__key">License</span>
+        <span class="about-opentrading__value">{{ license }}</span>
+      </div>
+      <div class="about-opentrading__row">
+        <span class="about-opentrading__key">Legal version</span>
+        <span class="about-opentrading__value">{{ legalVersion }}</span>
+      </div>
+    </section>
+
+    <section class="about-opentrading__section">
+      <p class="about-opentrading__section-title">Technical stack</p>
+      <p class="about-opentrading__line">Frontend: Angular + WebAssembly</p>
+      <p class="about-opentrading__line">APIs: NestJS + Rust services</p>
+      <p class="about-opentrading__line">Data layer: PostgreSQL + PostgREST</p>
+    </section>
+
+    <section class="about-opentrading__section">
+      <p class="about-opentrading__section-title">
+        Open source acknowledgments
+      </p>
+      <p class="about-opentrading__line">
+        Charts are powered by TradingView Lightweight Charts. Thank you to
+        TradingView for this library! ♡
+      </p>
+      <p class="about-opentrading__line">
+        The app also relies on open-source projects including Angular,
+        Bootstrap, highlight.js, marked, JSZip, and modern-screenshot.
+      </p>
+    </section>
+
+    @if (supportMenuVisible()) {
+      <section class="about-opentrading__section">
+        <button
+          type="button"
+          class="about-opentrading__support-link"
+          (click)="openSupportDevelopment()"
+        >
+          Support development
+        </button>
+      </section>
+    }
+  </div>
+</app-modal>

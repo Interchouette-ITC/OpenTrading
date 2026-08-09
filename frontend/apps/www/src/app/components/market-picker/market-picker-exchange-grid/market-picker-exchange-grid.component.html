@@ -1,0 +1,20 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="market-picker-grid">
+  @for (exchange of exchanges(); track exchange.exchange_id) {
+    <button
+      type="button"
+      class="market-picker-grid__card"
+      [class.market-picker-grid__card--active]="isActive(exchange.exchange_id)"
+      (click)="onSelect(exchange.exchange_id)"
+    >
+      <app-exchange-logo
+        [exchangeId]="exchange.exchange_id"
+        [exchangeName]="labelFor(exchange)"
+        size="md"
+      />
+      <span class="market-picker-grid__label">{{ labelFor(exchange) }}</span>
+    </button>
+  }
+</div>

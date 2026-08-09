@@ -1,0 +1,56 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+@use '../../../styles/section-fade' as section-fade;
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.chart-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-shell__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.chart-shell__wrapper--awaiting {
+  @include section-fade.loading-slot;
+}
+
+.chart-shell__wrapper--enter {
+  @include section-fade.content;
+}
+
+/* Outside the fade wrapper so opacity animation does not make the menu translucent. */
+.chart-shell__context-menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+}
+
+.chart-shell__error {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  color: var(--app-danger);
+  pointer-events: none;
+}

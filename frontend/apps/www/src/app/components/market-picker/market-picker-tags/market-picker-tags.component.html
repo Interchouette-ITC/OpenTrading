@@ -1,0 +1,18 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (activeExchangeTags().length > 0) {
+  <div class="market-picker-tags">
+    @for (exchange of activeExchangeTags(); track exchange.exchange_id) {
+      <button
+        type="button"
+        class="market-picker-tags__filter"
+        (click)="onClear(exchange.exchange_id)"
+        [attr.aria-label]="'Remove ' + labelFor(exchange) + ' filter'"
+      >
+        <span>{{ labelFor(exchange) }}</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+  </div>
+}

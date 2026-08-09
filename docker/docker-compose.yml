@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+include:
+  - docker-compose-sql.yml
+  - docker-compose.rest.host.yml
+
+# Prefer `make docker-run` / `make docker-run-log` — the umbrella file cannot be
+# invoked directly because include paths and build.context disagree on project-directory.
+
+services:
+  open-trading-postgrest-dev:
+    depends_on:
+      open-trading-sql:
+        condition: service_healthy

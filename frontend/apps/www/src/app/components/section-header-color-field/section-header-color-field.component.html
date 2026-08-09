@@ -1,0 +1,74 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="shcf">
+  <span class="shcf__label">{{ label() }}</span>
+  <div class="shcf__anchor">
+    <div class="shcf__color-row">
+      <input
+        [id]="inputIdPrefix()"
+        type="color"
+        class="shcf__color"
+        title="Pick the section-header color."
+        [ngModel]="value()"
+        (ngModelChange)="onColorInput($event)"
+      />
+      <input
+        [id]="inputIdPrefix() + '-hex'"
+        type="text"
+        class="shcf__hex"
+        spellcheck="false"
+        maxlength="7"
+        title="Section header as #rrggbb."
+        [ngModel]="hexDraft()"
+        (ngModelChange)="onHexInput($event)"
+      />
+      <button
+        type="button"
+        class="shcf__palette-toggle"
+        [class.shcf__palette-toggle--open]="paletteOpen()"
+        [attr.aria-expanded]="paletteOpen()"
+        [attr.aria-controls]="inputIdPrefix() + '-swatches'"
+        title="Show or hide the color palette."
+        (click)="togglePalette()"
+      >
+        <span
+          class="shcf__palette-toggle-icon svg-icon--sidebar-arrow"
+          aria-hidden="true"
+        ></span>
+      </button>
+      <button
+        type="button"
+        class="shcf__reset"
+        title="Restore the default section-header color."
+        [disabled]="!hasOverride()"
+        (click)="onReset()"
+      >
+        Reset
+      </button>
+    </div>
+    <div
+      [id]="inputIdPrefix() + '-swatches'"
+      class="shcf__palette"
+      [class.shcf__palette--open]="paletteOpen()"
+      role="listbox"
+      [attr.aria-label]="label() + ' section header colors'"
+      [attr.aria-hidden]="!paletteOpen()"
+    >
+      @for (swatch of swatches; track swatch) {
+        <button
+          type="button"
+          class="shcf__swatch"
+          role="option"
+          [class.shcf__swatch--selected]="isSwatchSelected(swatch)"
+          [attr.aria-selected]="isSwatchSelected(swatch)"
+          [attr.aria-label]="swatch"
+          [attr.title]="swatch"
+          [attr.data-swatch]="swatch"
+          [attr.tabindex]="paletteOpen() ? 0 : -1"
+          (click)="onSwatch(swatch)"
+        ></button>
+      }
+    </div>
+  </div>
+</div>

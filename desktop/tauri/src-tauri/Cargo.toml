@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "open-trading-tauri"
+version = "1.0.0"
+description = "OpenTrading Tauri desktop shell (parallel to Electron)"
+authors = ["Interchouette <contact@interchouette.net>"]
+edition = "2021"
+license = "BUSL-1.1"
+
+[lib]
+name = "open_trading_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3.4", default-features = false }
+url = "2"
+
+[target.'cfg(any(target_os = "linux", target_os = "dragonfly", target_os = "freebsd", target_os = "netbsd", target_os = "openbsd"))'.dependencies]
+gtk = "0.18"

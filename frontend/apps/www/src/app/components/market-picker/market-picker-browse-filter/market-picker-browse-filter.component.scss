@@ -1,0 +1,67 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.market-picker-browse-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.market-picker-browse-filter__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.market-picker-browse-filter__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.375rem;
+  background-color: var(--app-surface);
+}
+
+.market-picker-browse-filter__icon {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.market-picker-browse-filter__input {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--app-text);
+  font-size: 0.875rem;
+  outline: none;
+
+  &::placeholder {
+    color: var(--app-text-muted);
+  }
+}
+
+.market-picker-browse-filter__clear {
+  border: 0;
+  background: none;
+  color: var(--app-text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem;
+  min-width: 2rem;
+  min-height: 2rem;
+
+  &:hover {
+    color: var(--app-text);
+  }
+}
+
+.market-picker-browse-filter__count {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+}

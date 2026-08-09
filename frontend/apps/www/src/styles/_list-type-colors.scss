@@ -1,0 +1,27 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+/** List-type badge/swatch colors (watchlist, sidebar). Aligned with WATCHLIST_COLORS in core/constants/colors.ts and --app-* in _tokens.scss. */
+$list-type-color-0: var(--app-down);
+$list-type-color-1: var(--app-primary);
+$list-type-color-2: var(--app-up);
+$list-type-color-3: var(--app-ask);
+$list-type-color-4: var(--app-indicator-purple);
+
+@mixin list-type-colors($selector) {
+  #{$selector}--0 {
+    background-color: $list-type-color-0;
+  }
+  #{$selector}--1 {
+    background-color: $list-type-color-1;
+  }
+  #{$selector}--2 {
+    background-color: $list-type-color-2;
+  }
+  #{$selector}--3 {
+    background-color: $list-type-color-3;
+  }
+  #{$selector}--4 {
+    background-color: $list-type-color-4;
+  }
+}

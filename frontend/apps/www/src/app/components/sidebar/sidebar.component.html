@@ -1,0 +1,274 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  class="widgetbar-wrap"
+  [class.widgetbar-wrap--collapsed]="collapsed()"
+  data-name="widgetbar-wrap"
+>
+  @if (collapsed()) {
+    <div class="widgetbar-tabs">
+      <div class="widgetbar-tabs-wrap">
+        <div class="widgetbar-tabs-scroll widgetbar-tabs-no-scrollbar">
+          <div class="widgetbar-tabs-content">
+            <div
+              class="widgetbar-toolbar"
+              data-name="right-toolbar"
+              role="toolbar"
+              aria-orientation="horizontal"
+            >
+              <button
+                type="button"
+                class="widgetbar-tab-btn"
+                [class.widgetbar-tab-btn--active]="activeTab() === 'base'"
+                [attr.aria-pressed]="activeTab() === 'base'"
+                aria-label="Watchlist, details and news"
+                data-name="base"
+                title="Watchlist, details and news"
+                (click)="setTab('base')"
+              >
+                <span
+                  role="img"
+                  class="widgetbar-icon svg-icon--sidebar-watchlist"
+                  aria-hidden="true"
+                ></span>
+              </button>
+              <button
+                type="button"
+                class="widgetbar-tab-btn"
+                [class.widgetbar-tab-btn--active]="activeTab() === 'alerts'"
+                [attr.aria-pressed]="activeTab() === 'alerts'"
+                aria-label="Alerts"
+                data-name="alerts"
+                title="Alerts"
+                (click)="setTab('alerts')"
+              >
+                <span
+                  role="img"
+                  class="widgetbar-icon svg-icon--sidebar-alerts"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  @if (!collapsed()) {
+    <div class="widgetbar-pages" data-name="widgetbar-pages-with-tabs">
+      <div class="widgetbar-header-row widgetbar-header-row--merged">
+        @if (activeTab() === 'base') {
+          <div class="widgetbar-header-left">
+            <app-watchlist-list-selector />
+          </div>
+          <button
+            aria-label="Add symbol"
+            type="button"
+            class="widgetbar-header-action-btn"
+            data-name="add-symbol-button"
+            title="Add symbol"
+            (click)="openAddSymbol()"
+          >
+            <span
+              role="img"
+              class="widgetbar-icon svg-icon--add-section"
+              aria-hidden="true"
+            ></span>
+          </button>
+        } @else if (activeTab() === 'alerts') {
+          <div class="widgetbar-header-left widgetbar-header-left--alerts">
+            <app-alert-chrome-header />
+          </div>
+        }
+        <span class="widgetbar-header-row__spacer" aria-hidden="true"></span>
+        @if (activeTab() === 'base') {
+          <span class="widgetbar-header-color-icons">
+            @for (list of watchlistLists(); track list.id) {
+              <button
+                type="button"
+                class="widgetbar-header-color-icon"
+                [class.widgetbar-header-color-icon--active]="
+                  activeListId() === list.id
+                "
+                [ngClass]="
+                  'widgetbar-header-color-icon--' + getListColorIndex(list)
+                "
+                [attr.aria-label]="'Switch to ' + list.name"
+                (click)="onColorBulletClick(list.id, $event)"
+              ></button>
+            }
+          </span>
+        }
+        <div
+          class="widgetbar-header-tabs"
+          role="toolbar"
+          aria-orientation="horizontal"
+        >
+          <button
+            type="button"
+            class="widgetbar-tab-btn"
+            [class.widgetbar-tab-btn--active]="activeTab() === 'base'"
+            [attr.aria-pressed]="activeTab() === 'base'"
+            aria-label="Watchlist, details and news"
+            data-name="base"
+            title="Watchlist, details and news"
+            (click)="setTab('base')"
+          >
+            <span
+              role="img"
+              class="widgetbar-icon svg-icon--sidebar-watchlist"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            type="button"
+            class="widgetbar-tab-btn"
+            [class.widgetbar-tab-btn--active]="activeTab() === 'alerts'"
+            [attr.aria-pressed]="activeTab() === 'alerts'"
+            aria-label="Alerts"
+            data-name="alerts"
+            title="Alerts"
+            (click)="setTab('alerts')"
+          >
+            <span
+              role="img"
+              class="widgetbar-icon svg-icon--sidebar-alerts"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </div>
+      </div>
+      <div class="widgetbar-pagescontent">
+        <div
+          #widgetbarPage
+          class="widgetbar-page widgetbar-page--resizable"
+          [class.active]="activeTab() === 'base'"
+          [class.widgetbar-page--resizing]="layoutResizing()"
+          [class.widgetbar-page--with-orderbook]="showOrderBookSection()"
+          [appCssVars]="pageCssVars()"
+        >
+          <!-- Section 1: watchlist -->
+          <div
+            data-test-id-widget-type="watchlist"
+            data-test-id="widgetbar-section-list"
+            class="widgetbar-widget widgetbar-widget-watchlist"
+          >
+            <div class="widgetbar-widgetbody">
+              <div class="widgetbar-watchlist-content">
+                <app-watchlist
+                  [currentSelection]="chartSelection()"
+                  (symbolSelected)="onSymbolSelected($event)"
+                  (addListRequested)="onWatchlistAddListRequested()"
+                />
+              </div>
+            </div>
+          </div>
+          @if (showOrderBookSection()) {
+            <!-- Section 2: order book (list-leftover + handle + panel). -->
+            <div
+              class="widgetbar-section-orderbook"
+              data-test-id="widgetbar-section-orderbook"
+            >
+              <div
+                class="widgetbar-list-leftover"
+                data-test-id="widgetbar-list-leftover"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="widgetbar-widgethandle"
+                data-test-id="widgetbar-ob-handle"
+                role="separator"
+                aria-orientation="horizontal"
+                aria-label="Move order book"
+                (mousedown)="startWatchlistOrderbookResize($event)"
+                (pointerdown)="$event.stopPropagation()"
+              ></div>
+              @if (chartSelection(); as sel) {
+                <div
+                  data-test-id-widget-type="orderbook"
+                  class="widgetbar-widget widgetbar-widget-orderbook"
+                  [class.widgetbar-widget-orderbook--expanded]="
+                    orderBookExpanded()
+                  "
+                  [class.widgetbar-widget-orderbook--collapsed]="
+                    !orderBookExpanded()
+                  "
+                >
+                  <div
+                    class="widgetbar-widgetbody widgetbar-widgetbody--orderbook"
+                  >
+                    <app-order-book-panel
+                      [symbol]="sel.symbol"
+                      [exchangeId]="sel.exchangeId"
+                      [marketType]="sel.marketType"
+                      [expanded]="orderBookExpanded()"
+                      [orderBookSupported]="orderBookSupportedForSelection()"
+                      [fallbackBid]="orderBookFallbackBid()"
+                      [fallbackAsk]="orderBookFallbackAsk()"
+                      (expandedChange)="setOrderBookExpanded($event)"
+                      (sectionDragStart)="startWatchlistOrderbookResize($event)"
+                    />
+                  </div>
+                </div>
+              }
+            </div>
+          }
+          <!-- ob-leftover row -->
+          <div
+            class="widgetbar-ob-leftover"
+            data-test-id="widgetbar-ob-leftover"
+            aria-hidden="true"
+          ></div>
+          <!-- Section 3: information (handle + panel + info-leftover). -->
+          <div
+            class="widgetbar-section-detail"
+            data-test-id="widgetbar-section-detail"
+          >
+            <div
+              class="widgetbar-widgethandle"
+              data-test-id="widgetbar-info-handle"
+              role="separator"
+              aria-orientation="horizontal"
+              aria-label="Move information"
+              (mousedown)="startOrderbookDetailResize($event)"
+              (pointerdown)="$event.stopPropagation()"
+            ></div>
+            <div
+              data-test-id-widget-type="detail"
+              class="widgetbar-widget widgetbar-widget-detail"
+              [class.widgetbar-widget-detail--expanded]="detailExpanded()"
+              [class.widgetbar-widget-detail--collapsed]="!detailExpanded()"
+            >
+              <div class="widgetbar-widgetbody">
+                <div class="widgetbar-detail-content">
+                  <app-detail
+                    [selection]="chartSelection()"
+                    [expanded]="detailExpanded()"
+                    (expandedChange)="setDetailExpanded($event)"
+                    (sectionDragStart)="startOrderbookDetailResize($event)"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="widgetbar-info-leftover"
+              data-test-id="widgetbar-info-leftover"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </div>
+        <div class="widgetbar-page" [class.active]="activeTab() === 'alerts'">
+          <div
+            data-test-id-widget-type="alerts"
+            class="widgetbar-widget widgetbar-widget-alerts"
+          >
+            <div class="widgetbar-widgetbody widgetbar-widgetbody--alerts">
+              <app-alert-panel />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

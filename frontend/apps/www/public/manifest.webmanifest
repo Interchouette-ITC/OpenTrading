@@ -1,0 +1,19 @@
+{
+  "name": "OpenTrading",
+  "short_name": "OpenTrading",
+  "description": "Trading charts and AI chat",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1e222d",
+  "background_color": "#1e222d",
+  "icons": [
+    {
+      "src": "assets/svg/app-icon-ot.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "open-trading-wasm",
+  "type": "module",
+  "description": "OpenTrading WASM bindings for technical indicators",
+  "version": "1.0.0",
+  "license": "BUSL-1.1",
+  "files": [
+    "open_trading_wasm_bg.wasm",
+    "open_trading_wasm.js",
+    "open_trading_wasm.d.ts"
+  ],
+  "main": "open_trading_wasm.js",
+  "types": "open_trading_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

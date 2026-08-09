@@ -1,0 +1,50 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="alert-chrome-header">
+  <div class="alert-chrome-header__start">
+    <h2 class="alert-chrome-header__title">
+      Alerts
+      <span
+        class="alert-chrome-header__count"
+        [attr.aria-label]="
+          enabledCandleCount() + ' active of ' + totalCandleCount() + ' alerts'
+        "
+        [title]="
+          enabledCandleCount() +
+          ' active, ' +
+          (totalCandleCount() - enabledCandleCount()) +
+          ' paused'
+        "
+        >{{ alertCountLabel() }}</span
+      >
+    </h2>
+  </div>
+  <div class="alert-chrome-header__tools">
+    <span
+      class="alert-chrome-header__shortcut-hint"
+      title="Keyboard shortcut to mute or unmute all alert sounds."
+      >Press <kbd>M</kbd> to mute.</span
+    >
+    <button
+      type="button"
+      class="alert-chrome-header__mute-btn"
+      [class.alert-chrome-header__mute-btn--active]="preferences().globalMute"
+      [attr.aria-pressed]="preferences().globalMute"
+      [title]="
+        preferences().globalMute
+          ? 'Turn alert sounds back on. Press M to toggle.'
+          : 'Silence all alert sounds. Press M to toggle.'
+      "
+      (click)="toggleMute()"
+    >
+      <span
+        class="alert-chrome-header__mute-icon"
+        [class.svg-icon--speaker-off]="preferences().globalMute"
+        [class.svg-icon--speaker-on]="!preferences().globalMute"
+        aria-hidden="true"
+      ></span>
+      {{ preferences().globalMute ? 'Unmute' : 'Mute all' }}
+    </button>
+  </div>
+</div>

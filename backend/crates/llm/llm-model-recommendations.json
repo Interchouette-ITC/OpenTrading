@@ -1,0 +1,131 @@
+{
+  "version": "2026-08-18",
+  "source_dump": "llm-models-catalog.json",
+  "providers": {
+    "github": {
+      "finance": [
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4o",
+        "openai/gpt-5-mini"
+      ],
+      "chat": [
+        "openai/gpt-4.1-nano",
+        "openai/gpt-4o-mini",
+        "mistral-ai/mistral-small-2503"
+      ],
+      "vision": [
+        "openai/gpt-4.1-mini",
+        "meta/llama-4-maverick-17b-128e-instruct-fp8",
+        "microsoft/phi-4-multimodal-instruct"
+      ]
+    },
+    "groq": {
+      "finance": [
+        "openai/gpt-oss-120b",
+        "qwen/qwen3.6-27b",
+        "openai/gpt-oss-20b"
+      ],
+      "chat": [
+        "qwen/qwen3.6-27b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-120b"
+      ],
+      "vision": ["qwen/qwen3.6-27b"]
+    },
+    "openrouter": {
+      "finance": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-super-120b-a12b:free",
+        "z-ai/glm-5.2:free"
+      ],
+      "chat": [
+        "openai/gpt-oss-20b:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3.5-lightning:free"
+      ],
+      "vision": ["nvidia/nemotron-nano-12b-v2-vl:free"]
+    },
+    "gemini": {
+      "finance": [
+        "gemini-3.6-flash",
+        "gemini-3.5-flash",
+        "gemini-3.1-pro-preview"
+      ],
+      "chat": [
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "vision": ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash"]
+    },
+    "cerebras": {
+      "finance": ["gpt-oss-120b", "gemma-4-31b"],
+      "chat": ["gemma-4-31b", "gpt-oss-120b"],
+      "vision": []
+    },
+    "huggingface": {
+      "finance": [
+        "meta-llama/Llama-3.3-70B-Instruct",
+        "Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "Qwen/Qwen3.5-122B-A10B"
+      ],
+      "chat": [
+        "meta-llama/Llama-3.3-70B-Instruct",
+        "Qwen/Qwen3.5-9B",
+        "meta-llama/Llama-3.1-8B-Instruct"
+      ],
+      "vision": [
+        "Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "Qwen/Qwen2.5-VL-72B-Instruct",
+        "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8"
+      ]
+    },
+    "mistral": {
+      "finance": [
+        "mistral-small-latest",
+        "mistral-large-latest",
+        "ministral-8b-latest"
+      ],
+      "chat": [
+        "mistral-small-latest",
+        "ministral-8b-latest",
+        "ministral-3b-latest"
+      ],
+      "vision": [
+        "mistral-small-latest",
+        "ministral-8b-latest",
+        "magistral-small-latest"
+      ]
+    },
+    "ollama": {
+      "finance": ["qwen3.5:9b", "llama3.1:8b", "qwen3:8b"],
+      "chat": ["llama3.1:8b", "qwen3:8b", "gemma4:12b"],
+      "vision": ["qwen3-vl:8b-instruct", "gemma4:12b", "qwen3.5:9b"]
+    },
+    "cohere": {
+      "finance": ["command-a", "command-r-plus-08-2024", "command-r-08-2024"],
+      "chat": ["command-a", "command-r-08-2024", "command-r7b-12-2024"],
+      "vision": ["command-a-vision-07-2025"]
+    },
+    "xai": {
+      "finance": ["grok-3", "grok-2-1212", "grok-3-mini"],
+      "chat": ["grok-3-mini", "grok-3", "grok-2-1212"],
+      "vision": ["grok-2-vision-1212"]
+    },
+    "moonshot": {
+      "finance": ["kimi-k2.6"],
+      "chat": ["kimi-k2.6", "kimi-k2.7-code"],
+      "vision": []
+    },
+    "zai": {
+      "finance": ["glm-4.7-flash"],
+      "chat": ["glm-4.7-flash", "glm-4.5-flash"],
+      "vision": ["glm-4.6v-flash"]
+    },
+    "zai-pro": {
+      "finance": ["glm-4.7", "glm-5.2"],
+      "chat": ["glm-4.7", "glm-5.2", "glm-5.1"],
+      "vision": ["glm-4.6v", "glm-5v-turbo"]
+    }
+  }
+}

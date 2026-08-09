@@ -1,0 +1,249 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="true"
+  title="Add Symbol"
+  dialogSize="large"
+  (closed)="onCancel()"
+>
+  <div class="market-picker">
+    <div class="market-picker__sr-only" aria-live="polite" aria-atomic="true">
+      {{ resultCountAnnouncement() }}
+    </div>
+
+    <div
+      class="market-picker__tabs"
+      role="tablist"
+      aria-label="Market picker views"
+    >
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          class="market-picker__tab"
+          role="tab"
+          [class.market-picker__tab--active]="isTabActive(tab.id)"
+          [attr.aria-selected]="isTabActive(tab.id)"
+          (click)="onTabChange(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+
+    @if (
+      activeTab() === MarketPickerTab.Search ||
+      activeTab() === MarketPickerTab.Exchanges
+    ) {
+      <app-market-picker-search-bar
+        [value]="searchQuery()"
+        [loading]="searchLoading()"
+        [resultCount]="
+          showResults() && !searchLoading() ? displayResults().length : null
+        "
+        [autofocus]="false"
+        (valueChange)="onSearchChange($event)"
+        (clear)="onSearchClear()"
+      />
+    }
+
+    <app-market-picker-quote-pills
+      [selectedQuote]="selectedQuote()"
+      [showAllOption]="showAllQuoteOption()"
+      [quoteOptions]="quotePillOptions()"
+      (quoteChange)="onQuoteChange($event)"
+    />
+
+    <app-market-picker-tags
+      [exchanges]="exchanges()"
+      [selectedExchangeIds]="selectedExchangeIds()"
+      (clearExchange)="onClearExchangeTag($event)"
+    />
+
+    @if (activeTab() === MarketPickerTab.Search) {
+      @if (showQuickPicks()) {
+        <app-market-picker-quick-picks
+          [popular]="popular()"
+          [popularLoading]="popularLoading()"
+          [recents]="recents()"
+          [isInWatchlist]="isInWatchlist()"
+          (addPopular)="onQuickPick($event)"
+          (addRecent)="onRecentClick($event)"
+        />
+      }
+
+      <app-market-picker-exchange-chips
+        [exchanges]="exchanges()"
+        [selectedIds]="selectedExchangeIds()"
+        (toggleExchange)="onToggleExchangeChip($event)"
+      />
+
+      @if (selectedExchangeFilterLabel(); as exchangeLabel) {
+        <p class="market-picker__hint">
+          Browsing markets on <strong translate="no">{{ exchangeLabel }}</strong
+          >. Search for a symbol to see pairs.
+        </p>
+      }
+    }
+
+    @if (activeTab() === MarketPickerTab.Exchanges) {
+      @if (browseExchangeId() === null) {
+        <p class="market-picker__hint">
+          Pick an exchange below to browse its spot markets. Your last selection
+          is remembered.
+        </p>
+      } @else if (browseExchangeLabel(); as exchangeLabel) {
+        <p class="market-picker__hint">
+          Browsing <strong translate="no">{{ exchangeLabel }}</strong> spot
+          markets. Use search above to narrow the list.
+        </p>
+      }
+      <app-market-picker-exchange-grid
+        [exchanges]="exchanges()"
+        [selectedId]="browseExchangeId()"
+        (selectExchange)="onBrowseExchangeSelect($event)"
+      />
+    }
+
+    @if (activeTab() === MarketPickerTab.Spot) {
+      <p class="market-picker__hint">
+        Pick a <strong>quote</strong> (settlement asset) and optional
+        <strong>exchange</strong> chips to scope the list. Type a symbol prefix
+        in the filter (e.g. <span translate="no">BTC</span>) to search beyond
+        the first {{ browseDefaultLimit }} markets.
+      </p>
+      @if (browseScopeLabel(); as scope) {
+        <p class="market-picker__hint market-picker__hint--scope">
+          Showing: <strong translate="no">{{ scope }}</strong>
+        </p>
+      }
+      <app-market-picker-exchange-chips
+        [exchanges]="chipExchanges()"
+        [selectedIds]="selectedExchangeIds()"
+        (toggleExchange)="onToggleExchangeChip($event)"
+      />
+    }
+
+    @if (activeTab() === MarketPickerTab.Perpetuals) {
+      <p class="market-picker__hint">
+        Pick a <strong>quote</strong> and optional
+        <strong>exchange</strong> chips, then filter by symbol prefix (e.g.
+        <span translate="no">BTC</span>).
+      </p>
+      @if (browseScopeLabel(); as scope) {
+        <p class="market-picker__hint market-picker__hint--scope">
+          Showing: <strong translate="no">{{ scope }}</strong>
+        </p>
+      }
+      <app-market-picker-exchange-chips
+        [exchanges]="chipExchanges()"
+        [selectedIds]="selectedExchangeIds()"
+        (toggleExchange)="onToggleExchangeChip($event)"
+      />
+    }
+
+    @if (activeTab() === MarketPickerTab.Quotes) {
+      @if (selectedQuote(); as quote) {
+        <p class="market-picker__hint">
+          Browsing <strong translate="no">{{ quote }}</strong> spot pairs. Pick
+          exchange chips to narrow, or type a symbol prefix in the filter.
+        </p>
+      } @else {
+        <p class="market-picker__hint">
+          Select a quote currency above to browse pairs by settlement asset.
+        </p>
+      }
+      @if (browseScopeLabel(); as scope) {
+        <p class="market-picker__hint market-picker__hint--scope">
+          Showing: <strong translate="no">{{ scope }}</strong>
+        </p>
+      }
+      <app-market-picker-exchange-chips
+        [exchanges]="chipExchanges()"
+        [selectedIds]="selectedExchangeIds()"
+        (toggleExchange)="onToggleExchangeChip($event)"
+      />
+    }
+
+    @if (showBrowseFilter()) {
+      <app-market-picker-browse-filter
+        [value]="browseFilter()"
+        [resultCount]="
+          showResults() && !searchLoading() ? displayResults().length : null
+        "
+        (valueChange)="onBrowseFilterChange($event)"
+        (clear)="onBrowseFilterClear()"
+      />
+      @if (browseListCapHint(); as capHint) {
+        <p class="market-picker__hint">{{ capHint }}</p>
+      }
+    }
+
+    @if (showResultsPanel()) {
+      @if (searchLoading()) {
+        <app-market-picker-skeleton />
+      } @else if (showEmptyState()) {
+        <p class="market-picker__hint market-picker__hint--empty" role="alert">
+          {{ emptyStateMessage() }}
+        </p>
+      } @else if (hasVisibleResults()) {
+        <ul
+          #resultsList
+          class="market-picker__results"
+          role="listbox"
+          [attr.aria-label]="resultsAriaLabel()"
+          [attr.aria-activedescendant]="activeNavKey()"
+          tabindex="0"
+          (keydown)="onResultsKeydown($event)"
+        >
+          @if (useFlatDisplay()) {
+            @for (
+              item of displayResults();
+              track item.symbol + item.exchange_id
+            ) {
+              <app-market-picker-result-row
+                [item]="item"
+                [navKey]="rowNavKey(item)"
+                [active]="isRowActive(item)"
+                [inWatchlist]="isInWatchlist()(item.symbol, item.exchange_id)"
+                (add)="onAdd($event)"
+                (remove)="onRemove($event)"
+                (rowClick)="onRowClick($event)"
+              />
+            }
+          } @else {
+            @for (group of displayGroups(); track group.key) {
+              <app-market-picker-result-group
+                [group]="group"
+                [expanded]="isGroupExpanded(group.key)"
+                [activeNavKey]="activeNavKey()"
+                [isInWatchlist]="isInWatchlist()"
+                (toggleExpanded)="onToggleGroup($event)"
+                (add)="onAdd($event)"
+                (remove)="onRemove($event)"
+                (rowClick)="onRowClick($event)"
+              />
+            }
+          }
+        </ul>
+      }
+    }
+
+    @if (activeTab() === MarketPickerTab.Search) {
+      <div class="market-picker__footer">
+        <label class="market-picker__flat-toggle">
+          <input
+            type="checkbox"
+            class="market-picker__flat-checkbox"
+            [checked]="flatList()"
+            (change)="onFlatListToggle($event)"
+          />
+          <span>Flat list</span>
+        </label>
+        <span class="market-picker__footer-hint"
+          >↑↓ navigate results · Enter add or expand</span
+        >
+      </div>
+    }
+  </div>
+</app-modal>

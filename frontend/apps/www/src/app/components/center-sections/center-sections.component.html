@@ -1,0 +1,379 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="center-sections" #containerRef>
+  @for (
+    section of layoutService.sections();
+    track section.id;
+    let first = $first;
+    let last = $last
+  ) {
+    <div
+      class="center-sections__pane"
+      [attr.data-screenshot-section-id]="section.id"
+      [appCssVars]="{ '--section-ratio': section.heightRatio }"
+    >
+      <div class="center-sections__pane-top">
+        <div class="center-sections__pane-left">
+          <div class="center-sections__chart-select-wrap">
+            <select
+              class="center-sections__chart-select"
+              [ngModel]="section.chartType"
+              (ngModelChange)="onChartTypeChange(section.id, $event)"
+              [attr.aria-label]="'Chart type for section ' + section.id"
+            >
+              @for (type of chartTypesForSection(section.id); track type) {
+                <option [value]="type">{{ chartTypeLabel(type) }}</option>
+              }
+            </select>
+          </div>
+          <div class="center-sections__reorder">
+            <button
+              type="button"
+              class="center-sections__reorder-btn center-sections__reorder-btn--up"
+              [attr.aria-label]="'Move section up'"
+              [disabled]="$index === 0"
+              (click)="onMoveUp(section.id)"
+            >
+              <svg
+                class="center-sections__reorder-icon"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  d="M6 9V3M3 6l3-3 3 3"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="center-sections__reorder-btn center-sections__reorder-btn--down"
+              [attr.aria-label]="'Move section down'"
+              [disabled]="$index === layoutService.sections().length - 1"
+              (click)="onMoveDown(section.id)"
+            >
+              <svg
+                class="center-sections__reorder-icon"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  d="M6 3v6M3 6l3 3 3-3"
+                />
+              </svg>
+            </button>
+          </div>
+          @if (section.chartType === 'price') {
+            <app-price-candle-mode-toolbar
+              [mode]="priceCandleMode(section.id)"
+              (modeChange)="onPriceCandleModeChange(section.id, $event)"
+            />
+          }
+          @if (
+            section.chartType === 'adx' ||
+            section.chartType === 'atr' ||
+            section.chartType === 'bollinger' ||
+            section.chartType === 'cmf' ||
+            section.chartType === 'cumulativeVolume' ||
+            section.chartType === 'vwap' ||
+            section.chartType === 'eom' ||
+            section.chartType === 'nviPvi'
+          ) {
+            <app-section-chart-legend [chartType]="section.chartType" />
+          }
+        </div>
+        <button
+          type="button"
+          class="center-sections__close-btn"
+          [attr.aria-label]="'Remove section ' + section.id"
+          (click)="onRemoveSection(section.id)"
+        >
+          <svg
+            class="center-sections__close-icon"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
+            <path
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              d="M2 2l8 8M10 2L2 10"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="center-sections__pane-content">
+        @if (selection(); as sel) {
+          @switch (section.chartType) {
+            @case ('price') {
+              <app-price-chart
+                [sectionId]="section.id"
+                [useStoredCandleMode]="true"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [interval]="chartData().interval"
+                [lastPrice]="chartData().lastPrice"
+                [bidPrice]="chartData().bidPrice"
+                [askPrice]="chartData().askPrice"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('volume') {
+              <app-volume-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('priceMa') {
+              <app-price-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [interval]="chartData().interval"
+                [lastPrice]="chartData().lastPrice"
+                [bidPrice]="chartData().bidPrice"
+                [askPrice]="chartData().askPrice"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [candleMode]="priceMaCandleMode"
+                [showMa]="true"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('patternReco') {
+              <app-price-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [interval]="chartData().interval"
+                [lastPrice]="chartData().lastPrice"
+                [bidPrice]="chartData().bidPrice"
+                [askPrice]="chartData().askPrice"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [candleMode]="patternRecoCandleMode"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+                [enablePatternOverlays]="true"
+              />
+            }
+            @case ('macd') {
+              <app-macd-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [interval]="chartData().interval"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('rsi') {
+              <app-rsi-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('mfi') {
+              <app-mfi-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('stochRsi') {
+              <app-stoch-rsi-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('cipherB') {
+              <app-cipher-b-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('bollinger') {
+              <app-bollinger-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('atr') {
+              <app-atr-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('adx') {
+              <app-adx-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('breakout') {
+              <app-breakout-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('cmf') {
+              <app-cmf-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('cumulativeVolume') {
+              <app-cumulative-volume-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('vwap') {
+              <app-vwap-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('eom') {
+              <app-eom-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @case ('nviPvi') {
+              <app-nvi-pvi-chart
+                [sectionId]="section.id"
+                [symbol]="sel.symbol"
+                [exchangeId]="sel.exchangeId"
+                [candles]="chartData().candles"
+                [loading]="chartData().loading"
+                [error]="chartData().error"
+                [autoFitOnInit]="true"
+                [showTimeAxis]="first || last"
+              />
+            }
+            @default {
+              <span class="center-sections__placeholder">{{
+                chartTypeLabel(section.chartType)
+              }}</span>
+            }
+          }
+        } @else {
+          <span class="center-sections__placeholder">Select a symbol</span>
+        }
+      </div>
+    </div>
+    @if (!$last) {
+      <div
+        class="center-sections__handle"
+        role="separator"
+        aria-orientation="horizontal"
+        (mousedown)="
+          startResize(
+            $event,
+            section.id,
+            layoutService.sections()[$index + 1].id
+          )
+        "
+      ></div>
+    }
+  }
+  <div
+    #crosshairRef
+    class="center-sections__crosshair center-sections__crosshair--hidden"
+    aria-hidden="true"
+  ></div>
+</div>

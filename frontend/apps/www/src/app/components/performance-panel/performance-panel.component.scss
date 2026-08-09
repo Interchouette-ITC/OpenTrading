@@ -1,0 +1,125 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.performance-panel {
+  position: relative;
+  width: 100%;
+  min-height: 8.75rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding-top: 0;
+  box-sizing: border-box;
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  &__error {
+    font-size: 0.6875rem;
+    color: var(--app-text-muted);
+    background: var(--app-chart-inner-bg);
+    border-radius: 0.25rem;
+    width: 100%;
+    min-height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  &__content {
+    width: 100%;
+    container-type: inline-size;
+    container-name: performance;
+    background: var(--app-chart-inner-bg);
+    border-radius: 0.25rem;
+    padding: 0.375rem;
+  }
+
+  &__title {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--app-text-muted);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  &__card {
+    background: var(--app-performance-card-bg-down);
+    border-radius: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.5rem;
+    justify-content: center;
+
+    &--up {
+      background: var(--app-performance-card-bg-up);
+    }
+
+    &--down {
+      background: var(--app-performance-card-bg-down);
+    }
+
+    &--no-data {
+      background: var(--app-performance-card-bg-disabled);
+      opacity: 0.85;
+
+      .performance-panel__label,
+      .performance-panel__pct {
+        color: var(--app-text-muted);
+      }
+    }
+  }
+
+  &__label {
+    font-size: 0.625rem;
+    color: var(--app-text-muted);
+  }
+
+  &__pct {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--app-text);
+
+    &.detail__value--up {
+      color: var(--app-up);
+    }
+
+    &.detail__value--down {
+      color: var(--app-down);
+    }
+  }
+}
+
+@container performance (max-width: 13.75rem) {
+  .performance-panel__label {
+    font-size: 0.5625rem;
+  }
+
+  .performance-panel__pct {
+    font-size: 0.6875rem;
+  }
+}
+
+@container performance (max-width: 10rem) {
+  .performance-panel__label {
+    font-size: 0.5rem;
+  }
+
+  .performance-panel__pct {
+    font-size: 0.625rem;
+  }
+}

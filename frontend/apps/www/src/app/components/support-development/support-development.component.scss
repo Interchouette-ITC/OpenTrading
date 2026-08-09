@@ -1,0 +1,130 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.support-development {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.support-development__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.support-development__section--github {
+  padding: 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.375rem;
+  background: var(--app-surface-muted, rgba(255, 255, 255, 0.03));
+}
+
+.support-development__section-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.support-development__lead,
+.support-development__hint,
+.support-development__note,
+.support-development__line,
+.support-development__github-status,
+.support-development__loading,
+.support-development__error {
+  margin: 0;
+  color: var(--app-text-muted);
+  line-height: 1.45;
+}
+
+.support-development__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--app-text);
+  line-height: 1.5;
+}
+
+.support-development__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.support-development__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 10rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.375rem;
+  background: var(--app-surface);
+  color: var(--app-text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--app-accent, var(--app-text-muted));
+  }
+}
+
+.support-development__card--github {
+  width: 100%;
+  max-width: 20rem;
+}
+
+.support-development__card-title {
+  font-weight: 600;
+}
+
+.support-development__card-action {
+  font-size: 0.8125rem;
+  color: var(--app-text-muted);
+}
+
+.support-development__partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.support-development__partner-link {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.support-development__partner-image {
+  max-width: 100%;
+  height: auto;
+  max-height: 4rem;
+}
+
+.support-development__partner-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.375rem;
+  color: var(--app-text);
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    border-color: var(--app-accent, var(--app-text-muted));
+    text-decoration: none;
+  }
+}
+
+.support-development__email {
+  color: var(--app-link, var(--app-text));
+  word-break: break-all;
+}
+
+.support-development__error {
+  color: var(--app-danger);
+}

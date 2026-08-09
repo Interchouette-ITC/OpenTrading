@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+services:
+  open-trading-postgrest-dev:
+    container_name: open-trading-postgrest-dev
+    image: postgrest/postgrest:latest
+    ports:
+      - "2345:2345"
+    restart: always
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD_REST:-dev-secret-postgrest}@localhost:5433/open_trading
+      PGRST_DB_SCHEMA: public
+      PGRST_DB_ANON_ROLE: web_user
+      PGRST_JWT_SECRET: ${PGRST_JWT_SECRET:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+      PGRST_SERVER_PORT: 2345
+    network_mode: host

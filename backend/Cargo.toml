@@ -1,0 +1,84 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+authors = ["Interchouette <contact@interchouette.net>"]
+repository = "https://github.com/open-trading-ai/OpenTrading"
+homepage = "https://open-trading.ai"
+readme = "README.md"
+license = "BUSL-1.1"
+keywords = [
+    "trading",
+    "charting",
+    "finance",
+    "technical-analysis",
+    "ai",
+    "cryptocurrency",
+    "markets",
+    "electron",
+    "docker",
+    "postgres",
+]
+rust-version = "1.100"
+
+[workspace.metadata]
+description = "OpenTrading is a trading workstation for multi-exchange charting, technical signal analysis, and AI-assisted workflows. Available as a desktop app (Electron) and self-hosted Docker stack."
+default-run = "open-trading-api"
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/shared",
+    "crates/database",
+    "crates/indicators",
+    "crates/exchange",
+    "crates/llm",
+    "crates/api",
+    "crates/mcp",
+]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"], default-features = false }
+serde_json = { version = "1.0", default-features = false }
+tracing = { version = "0.1", default-features = false }
+tracing-subscriber = { version = "0.3", features = [
+    "env-filter",
+    "fmt",
+], default-features = false }
+thiserror = { version = "2", default-features = false }
+async-trait = "0.1.92"
+reqwest = { version = "0.13", default-features = false, features = [
+    "json",
+    "query",
+    "rustls",
+] }
+rustls = { version = "0.23", default-features = false, features = [
+    "std",
+    "aws-lc-rs",
+    "tls12",
+] }
+tokio = { version = "1", default-features = false }
+rmcp = { version = "3.1", default-features = false }
+sea-orm = { version = "2.0.2", features = [
+    "sqlx-postgres",
+    "runtime-tokio-rustls",
+    "with-chrono",
+] }
+utoipa = { version = "6", features = [
+    "actix_extras",
+    "macros",
+    "uuid",
+], default-features = false }
+base64 = "0.23"
+uuid = { version = "1", features = ["v4"] }
+
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = "z"
+
+[profile.dev]
+opt-level = 0

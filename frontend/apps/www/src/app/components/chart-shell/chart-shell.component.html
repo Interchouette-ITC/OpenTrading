@@ -1,0 +1,30 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="chart-shell" [attr.aria-busy]="loading()" aria-live="polite">
+  <div
+    class="chart-shell__wrapper"
+    [class.chart-shell__wrapper--awaiting]="awaiting()"
+    [class.chart-shell__wrapper--enter]="enter()"
+    (contextmenu)="onContextMenu($event)"
+  >
+    <ng-content></ng-content>
+  </div>
+  @if (contextMenuOpen()) {
+    <div #contextMenuRef class="chart-shell__context-menu">
+      <app-chart-scale-context-menu
+        [open]="contextMenuOpen()"
+        [position]="contextMenuPosition()"
+        [showLock]="showLock()"
+        [locked]="locked()"
+        (auto)="auto.emit()"
+        (snapshot)="snapshot.emit()"
+        (resetScale)="resetScale.emit()"
+        (lock)="lock.emit()"
+      />
+    </div>
+  }
+  @if (error()) {
+    <span class="chart-shell__error">No data</span>
+  }
+</div>

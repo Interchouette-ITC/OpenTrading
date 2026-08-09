@@ -1,0 +1,71 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.about-opentrading {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.about-opentrading__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.about-opentrading__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.about-opentrading__subtitle {
+  margin: 0;
+  color: var(--app-text-muted);
+  line-height: 1.45;
+}
+
+.about-opentrading__section-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.about-opentrading__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.about-opentrading__key {
+  color: var(--app-text-muted);
+}
+
+.about-opentrading__value {
+  color: var(--app-text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.about-opentrading__line {
+  margin: 0;
+  color: var(--app-text);
+}
+
+.about-opentrading__support-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--app-link, var(--app-text));
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--app-text);
+  }
+}

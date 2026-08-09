@@ -1,0 +1,59 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="market-picker-quotes">
+  <span class="market-picker-quotes__label">Quote</span>
+  <div class="market-picker-quotes__scroll">
+    @if (showAllOption()) {
+      <button
+        type="button"
+        class="market-picker-quotes__pill"
+        [class.market-picker-quotes__pill--active]="isActive(null)"
+        (click)="onSelect(null)"
+      >
+        All
+      </button>
+    }
+    @for (quote of visibleQuotes(); track quote) {
+      <button
+        type="button"
+        class="market-picker-quotes__pill"
+        [class.market-picker-quotes__pill--active]="isActive(quote)"
+        (click)="onSelect(quote)"
+      >
+        {{ quote }}
+      </button>
+    }
+    @if (showOthersPopover()) {
+      <div class="market-picker-quotes__others-wrap">
+        <button
+          type="button"
+          class="market-picker-quotes__pill market-picker-quotes__pill--others"
+          [class.market-picker-quotes__pill--active]="isOtherQuoteActive()"
+          (click)="onToggleOthers()"
+          aria-haspopup="true"
+          [attr.aria-expanded]="showOthers()"
+        >
+          Others
+        </button>
+        @if (showOthers()) {
+          <div class="market-picker-quotes__popover" role="menu">
+            @for (quote of otherQuotes; track quote) {
+              <button
+                type="button"
+                class="market-picker-quotes__popover-item"
+                role="menuitem"
+                [class.market-picker-quotes__popover-item--active]="
+                  isActive(quote)
+                "
+                (click)="onSelectOther(quote)"
+              >
+                {{ quote }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

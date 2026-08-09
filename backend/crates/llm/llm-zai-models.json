@@ -1,0 +1,84 @@
+{
+  "zai": [
+    {
+      "id": "glm-4.7-flash",
+      "label": "GLM-4.7 Flash",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "free"
+    },
+    {
+      "id": "glm-4.5-flash",
+      "label": "GLM-4.5 Flash",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "free"
+    },
+    {
+      "id": "glm-4.6v-flash",
+      "label": "GLM-4.6V Flash",
+      "capabilities": { "chat": true, "vision": true, "tools": true },
+      "billing": "free"
+    }
+  ],
+  "zai-pro": [
+    {
+      "id": "glm-4.7",
+      "label": "GLM-4.7",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-4.7-flashx",
+      "label": "GLM-4.7 FlashX",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-5",
+      "label": "GLM-5",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-5.1",
+      "label": "GLM-5.1",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-5.2",
+      "label": "GLM-5.2",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-5-turbo",
+      "label": "GLM-5 Turbo",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-4.6",
+      "label": "GLM-4.6",
+      "capabilities": { "chat": true, "vision": false, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-4.6v",
+      "label": "GLM-4.6V",
+      "capabilities": { "chat": true, "vision": true, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-4.6v-flashx",
+      "label": "GLM-4.6V FlashX",
+      "capabilities": { "chat": true, "vision": true, "tools": true },
+      "billing": "paid"
+    },
+    {
+      "id": "glm-5v-turbo",
+      "label": "GLM-5V Turbo",
+      "capabilities": { "chat": true, "vision": true, "tools": true },
+      "billing": "paid"
+    }
+  ]
+}

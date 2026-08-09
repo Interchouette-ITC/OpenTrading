@@ -1,0 +1,313 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<section
+  class="order-book-panel"
+  [class.order-book-panel--loading]="
+    expanded() &&
+    orderBookSupported() &&
+    !hasBookContent() &&
+    !showStreamError() &&
+    !showUnsupportedNotice()
+  "
+  [class.order-book-panel--expanded]="expanded()"
+  aria-label="Order book"
+>
+  <div
+    class="order-book-panel__head"
+    data-test-id="orderbook-section-header"
+    (mousedown)="onHeadMouseDown($event)"
+  >
+    <button
+      type="button"
+      class="order-book-panel__toggle"
+      [attr.aria-expanded]="expanded()"
+      tabindex="-1"
+    >
+      <span
+        class="order-book-panel__chevron"
+        [class.order-book-panel__chevron--collapsed]="!expanded()"
+        aria-hidden="true"
+      ></span>
+      <span class="order-book-panel__title">Order book</span>
+    </button>
+    @if (expanded() && imbalance(); as imb) {
+      <div
+        class="order-book-panel__head-metrics"
+        title="Bid vs ask size share (visible depth)"
+      >
+        <span class="order-book-panel__head-metrics-part">
+          <span
+            class="order-book-panel__head-metrics-side order-book-panel__head-metrics-side--ask"
+            >Ask</span
+          >
+          <span class="order-book-panel__head-metrics-pct"
+            >{{ roundImbalancePct(imb.askPercent) }}%</span
+          >
+        </span>
+        <span class="order-book-panel__head-metrics-sep" aria-hidden="true"
+          >·</span
+        >
+        <span class="order-book-panel__head-metrics-part">
+          <span
+            class="order-book-panel__head-metrics-side order-book-panel__head-metrics-side--bid"
+            >Bid</span
+          >
+          <span class="order-book-panel__head-metrics-pct"
+            >{{ roundImbalancePct(imb.bidPercent) }}%</span
+          >
+        </span>
+      </div>
+    }
+  </div>
+
+  @if (expanded()) {
+    <div class="order-book-panel__body">
+      @if (showUnsupportedNotice()) {
+        <p class="order-book-panel__notice">
+          Order book is not available for this exchange.
+        </p>
+      } @else if (showStreamError()) {
+        <p class="order-book-panel__notice">{{ streamError() }}</p>
+      } @else if (!hasBookContent()) {
+        <div
+          class="order-book-panel__loading-block"
+          aria-busy="true"
+          aria-label="Loading order book"
+          aria-hidden="true"
+        ></div>
+      } @else {
+        <div class="order-book-panel__scroll">
+          <div class="order-book-panel__content-inner">
+            <div
+              class="order-book-panel__info"
+              aria-label="Order book information"
+            >
+              <div class="order-book-panel__walls">
+                <div
+                  class="order-book-panel__wall-row"
+                  title="Largest ask wall (price x size)"
+                >
+                  <span class="order-book-panel__wall-label">
+                    <span
+                      class="order-book-panel__info-label-side order-book-panel__info-label--ask"
+                      ><span class="order-book-panel__info-label-word"
+                        >Offer</span
+                      >
+                      (Ask)</span
+                    >
+                    <span class="order-book-panel__info-label-suffix"
+                      >wall</span
+                    >
+                  </span>
+                  <span class="order-book-panel__wall-value"
+                    ><app-price-segments [segments]="askWallPriceSegments()" />
+                    <span class="order-book-panel__wall-sep" aria-hidden="true"
+                      >x</span
+                    >
+                    <span class="order-book-panel__info-value-secondary">{{
+                      askWall()?.quantity !== null
+                        ? formatVolume(askWall()!.quantity)
+                        : '—'
+                    }}</span></span
+                  >
+                </div>
+                <div
+                  class="order-book-panel__wall-row"
+                  title="Largest bid wall (price x size)"
+                >
+                  <span class="order-book-panel__wall-label">
+                    <span
+                      class="order-book-panel__info-label-side order-book-panel__info-label--bid"
+                      ><span class="order-book-panel__info-label-word"
+                        >Demand</span
+                      >
+                      (Bid)</span
+                    >
+                    <span class="order-book-panel__info-label-suffix"
+                      >wall</span
+                    >
+                  </span>
+                  <span class="order-book-panel__wall-value"
+                    ><app-price-segments [segments]="bidWallPriceSegments()" />
+                    <span class="order-book-panel__wall-sep" aria-hidden="true"
+                      >x</span
+                    >
+                    <span class="order-book-panel__info-value-secondary">{{
+                      bidWall()?.quantity !== null
+                        ? formatVolume(bidWall()!.quantity)
+                        : '—'
+                    }}</span></span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="order-book-panel__toolbar">
+              <button
+                type="button"
+                class="order-book-panel__toolbar-btn"
+                [class.order-book-panel__toolbar-btn--active]="cumulativeMode()"
+                (click)="toggleCumulative($event)"
+              >
+                Cumulative
+              </button>
+              <label class="order-book-panel__toolbar-label">
+                <span>Group</span>
+                <select
+                  class="order-book-panel__toolbar-select"
+                  [ngModel]="tickGroup()"
+                  (ngModelChange)="onTickGroupChange($event)"
+                  (click)="$event.stopPropagation()"
+                >
+                  @for (option of tickGroupOptions; track option.value) {
+                    <option [ngValue]="option.value">{{ option.label }}</option>
+                  }
+                </select>
+              </label>
+            </div>
+
+            <div
+              class="order-book-panel__table"
+              [class.order-book-panel__table--cumulative]="
+                showCumulativeColumn()
+              "
+              role="table"
+              aria-label="Depth levels"
+            >
+              <div class="order-book-panel__header" role="row">
+                <span
+                  class="order-book-panel__cell order-book-panel__cell--price"
+                  role="columnheader"
+                  >Price</span
+                >
+                <span
+                  class="order-book-panel__cell order-book-panel__cell--size"
+                  role="columnheader"
+                  >Size</span
+                >
+                @if (showCumulativeColumn()) {
+                  <span
+                    class="order-book-panel__cell order-book-panel__cell--cum"
+                    role="columnheader"
+                    >Total</span
+                  >
+                }
+                <span
+                  class="order-book-panel__cell order-book-panel__cell--bar"
+                  role="columnheader"
+                  aria-label="Depth"
+                >
+                </span>
+              </div>
+
+              <div
+                class="order-book-panel__asks"
+                role="rowgroup"
+                aria-label="Asks"
+              >
+                @for (level of askLevels(); track level.trackKey) {
+                  <div
+                    class="order-book-panel__row order-book-panel__row--ask"
+                    [class.order-book-panel__row--flash]="level.flash"
+                    role="row"
+                  >
+                    <span
+                      class="order-book-panel__cell order-book-panel__cell--price"
+                      role="cell"
+                    >
+                      {{ formatPrice(level.price) }}
+                    </span>
+                    <span
+                      class="order-book-panel__cell order-book-panel__cell--size"
+                      role="cell"
+                    >
+                      {{ formatVolume(level.quantity) }}
+                    </span>
+                    @if (showCumulativeColumn()) {
+                      <span
+                        class="order-book-panel__cell order-book-panel__cell--cum"
+                        role="cell"
+                      >
+                        {{
+                          level.cumulativeQty !== null
+                            ? formatVolume(level.cumulativeQty)
+                            : '—'
+                        }}
+                      </span>
+                    }
+                    <span
+                      class="order-book-panel__cell order-book-panel__cell--bar"
+                      role="cell"
+                    >
+                      <span
+                        class="order-book-panel__bar order-book-panel__bar--ask"
+                        [appCssVars]="{ '--bar-fill': level.barPercent + '%' }"
+                      ></span>
+                    </span>
+                  </div>
+                }
+              </div>
+
+              <div class="order-book-panel__spread" role="row">
+                @if (mid(); as midPrice) {
+                  <span class="order-book-panel__spread-mid"
+                    >Mid {{ formatPrice(midPrice) }}</span
+                  >
+                }
+              </div>
+
+              <div
+                class="order-book-panel__bids"
+                role="rowgroup"
+                aria-label="Bids"
+              >
+                @for (level of bidLevels(); track level.trackKey) {
+                  <div
+                    class="order-book-panel__row order-book-panel__row--bid"
+                    [class.order-book-panel__row--flash]="level.flash"
+                    role="row"
+                  >
+                    <span
+                      class="order-book-panel__cell order-book-panel__cell--price"
+                      role="cell"
+                    >
+                      {{ formatPrice(level.price) }}
+                    </span>
+                    <span
+                      class="order-book-panel__cell order-book-panel__cell--size"
+                      role="cell"
+                    >
+                      {{ formatVolume(level.quantity) }}
+                    </span>
+                    @if (showCumulativeColumn()) {
+                      <span
+                        class="order-book-panel__cell order-book-panel__cell--cum"
+                        role="cell"
+                      >
+                        {{
+                          level.cumulativeQty !== null
+                            ? formatVolume(level.cumulativeQty)
+                            : '—'
+                        }}
+                      </span>
+                    }
+                    <span
+                      class="order-book-panel__cell order-book-panel__cell--bar"
+                      role="cell"
+                    >
+                      <span
+                        class="order-book-panel__bar order-book-panel__bar--bid"
+                        [appCssVars]="{ '--bar-fill': level.barPercent + '%' }"
+                      ></span>
+                    </span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

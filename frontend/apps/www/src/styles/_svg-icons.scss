@@ -1,0 +1,195 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+/**
+ * UI icon masks. Sources live in public/svg/ (served at /svg/ at runtime).
+ * Brand favicon and topbar logo: src/assets/svg/app-icon-ot.svg (served at /assets/svg/).
+ * Use class .svg-icon--<name> on a span/div for the icon.
+ */
+@mixin icon-mask($url, $w, $h) {
+  width: $w;
+  height: $h;
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-image: url($url);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: url($url);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.svg-icon--flag {
+  @include icon-mask('../../public/svg/flag.svg', 0.875rem, 0.75rem);
+}
+
+.svg-icon--sort-arrow {
+  @include icon-mask('../../public/svg/sort-arrow.svg', 1.125rem, 1.125rem);
+}
+
+.svg-icon--remove {
+  @include icon-mask('../../public/svg/remove.svg', 1.125rem, 1.125rem);
+}
+
+.svg-icon--sidebar-watchlist {
+  @include icon-mask('../../public/svg/sidebar-watchlist.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--sidebar-alerts {
+  @include icon-mask('../../public/svg/sidebar-alerts.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--alert-add {
+  @include icon-mask('../../public/svg/alert-add.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--sidebar-object-tree {
+  @include icon-mask('../../public/svg/sidebar-object-tree.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--sidebar-arrow {
+  @include icon-mask('../../public/svg/sidebar-arrow.svg', 1rem, 0.5rem);
+}
+
+.svg-icon--add {
+  @include icon-mask('../../public/svg/add.svg', 1.125rem, 1.125rem);
+}
+
+.svg-icon--menu {
+  @include icon-mask('../../public/svg/menu.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--ai {
+  @include icon-mask('../../public/svg/ai.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--screenshot {
+  @include icon-mask('../../public/svg/screenshot.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--precompute-config {
+  @include icon-mask('../../public/svg/precompute-config.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--add-section {
+  @include icon-mask('../../public/svg/add-section.svg', 1.5rem, 1.5rem);
+}
+
+.svg-icon--search {
+  @include icon-mask('../../public/svg/search.svg', 1rem, 1rem);
+}
+
+.svg-icon--theme-sun {
+  @include icon-mask('../../public/svg/theme-sun.svg', 1.375rem, 1.375rem);
+}
+
+.svg-icon--theme-moon {
+  @include icon-mask('../../public/svg/theme-moon.svg', 1.375rem, 1.375rem);
+}
+
+.svg-icon--speaker-on {
+  @include icon-mask('../../public/svg/speaker-on.svg', 0.875rem, 0.875rem);
+}
+
+.svg-icon--speaker-off {
+  @include icon-mask('../../public/svg/speaker-off.svg', 0.875rem, 0.875rem);
+}
+
+.svg-icon--sound-ring {
+  @include icon-mask('../../public/svg/sounds/ring.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-block {
+  @include icon-mask('../../public/svg/sounds/block.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-spark {
+  @include icon-mask('../../public/svg/sounds/spark.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-dome {
+  @include icon-mask('../../public/svg/sounds/dome.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-wave {
+  @include icon-mask('../../public/svg/sounds/wave.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-arc {
+  @include icon-mask('../../public/svg/sounds/arc.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-dot {
+  @include icon-mask('../../public/svg/sounds/dot.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-loop {
+  @include icon-mask('../../public/svg/sounds/loop.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-pulse {
+  @include icon-mask('../../public/svg/sounds/pulse.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-star {
+  @include icon-mask('../../public/svg/sounds/star.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-leaf {
+  @include icon-mask('../../public/svg/sounds/leaf.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-crystal {
+  @include icon-mask('../../public/svg/sounds/crystal.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-twin {
+  @include icon-mask('../../public/svg/sounds/twin.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-dash {
+  @include icon-mask('../../public/svg/sounds/dash.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-triad {
+  @include icon-mask('../../public/svg/sounds/triad.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-stitch {
+  @include icon-mask('../../public/svg/sounds/stitch.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-fall {
+  @include icon-mask('../../public/svg/sounds/fall.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-ladder {
+  @include icon-mask('../../public/svg/sounds/ladder.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-cascade {
+  @include icon-mask('../../public/svg/sounds/cascade.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-octave {
+  @include icon-mask('../../public/svg/sounds/octave.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-breeze {
+  @include icon-mask('../../public/svg/sounds/breeze.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-orchard {
+  @include icon-mask('../../public/svg/sounds/orchard.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-dart {
+  @include icon-mask('../../public/svg/sounds/dart.svg', 1rem, 1rem);
+}
+
+.svg-icon--sound-drift {
+  @include icon-mask('../../public/svg/sounds/drift.svg', 1rem, 1rem);
+}

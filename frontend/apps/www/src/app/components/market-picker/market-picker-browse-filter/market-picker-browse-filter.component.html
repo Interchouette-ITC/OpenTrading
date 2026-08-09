@@ -1,0 +1,39 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="market-picker-browse-filter">
+  <label
+    class="market-picker-browse-filter__label"
+    for="market-picker-browse-filter"
+  >
+    Filter list
+  </label>
+  <div class="market-picker-browse-filter__row">
+    <span
+      class="market-picker-browse-filter__icon svg-icon--search"
+      aria-hidden="true"
+    ></span>
+    <input
+      id="market-picker-browse-filter"
+      type="search"
+      class="market-picker-browse-filter__input"
+      [value]="value()"
+      placeholder="Symbol prefix (e.g. BTC)"
+      autocomplete="off"
+      (input)="onInput($event)"
+    />
+    @if (value().length > 0) {
+      <button
+        type="button"
+        class="market-picker-browse-filter__clear"
+        aria-label="Clear filter"
+        (click)="onClear()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+    @if (countLabel(); as label) {
+      <span class="market-picker-browse-filter__count">{{ label }}</span>
+    }
+  </div>
+</div>

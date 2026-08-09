@@ -1,0 +1,32 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="market-picker-search">
+  <span
+    class="market-picker-search__icon svg-icon--search"
+    aria-hidden="true"
+  ></span>
+  <input
+    #inputRef
+    id="market-picker-search-input"
+    type="search"
+    class="market-picker-search__input"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    autocomplete="off"
+    (input)="onInput($event)"
+  />
+  @if (value().length > 0 && !loading()) {
+    <button
+      type="button"
+      class="market-picker-search__clear"
+      aria-label="Clear search"
+      (click)="onClear()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  }
+  @if (loading()) {
+    <span class="market-picker-search__loading" aria-hidden="true"></span>
+  }
+</div>

@@ -1,0 +1,67 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (isGrouped()) {
+  <li class="market-picker-group" role="presentation">
+    <button
+      type="button"
+      class="market-picker-group__header"
+      role="option"
+      [class.market-picker-group__header--active]="isHeaderActive()"
+      [attr.data-nav-key]="headerNavKey()"
+      [id]="headerNavKey()"
+      [attr.aria-selected]="isHeaderActive()"
+      [attr.aria-expanded]="expanded()"
+      (click)="onToggleHeader()"
+    >
+      <span
+        class="market-picker-group__chevron"
+        [class.market-picker-group__chevron--open]="expanded()"
+        aria-hidden="true"
+      ></span>
+      <app-asset-icon
+        class="market-picker-group__icon"
+        [imageUrl]="groupIcon().url"
+        [symbol]="groupIcon().symbol"
+        size="sm"
+        [letterFallback]="false"
+      />
+      <span class="market-picker-group__pair" translate="no">
+        <span class="market-picker-group__base">{{ group().base }}</span>
+        @if (group().quote) {
+          <span class="market-picker-group__slash">/</span>
+          <span class="market-picker-group__quote">{{ group().quote }}</span>
+        }
+      </span>
+      <span class="market-picker-group__count">{{ venueCountLabel() }}</span>
+    </button>
+    @if (expanded()) {
+      <ul class="market-picker-group__items" role="presentation">
+        @for (item of group().items; track item.symbol + item.exchange_id) {
+          <app-market-picker-result-row
+            [item]="item"
+            [compact]="true"
+            [navKey]="rowNavKey(item)"
+            [active]="isRowActive(item)"
+            [inWatchlist]="isInWatchlist()(item.symbol, item.exchange_id)"
+            (add)="add.emit($event)"
+            (remove)="remove.emit($event)"
+            (rowClick)="rowClick.emit($event)"
+          />
+        }
+      </ul>
+    }
+  </li>
+} @else {
+  <app-market-picker-result-row
+    [item]="group().items[0]"
+    [navKey]="rowNavKey(group().items[0])"
+    [active]="isRowActive(group().items[0])"
+    [inWatchlist]="
+      isInWatchlist()(group().items[0].symbol, group().items[0].exchange_id)
+    "
+    (add)="add.emit($event)"
+    (remove)="remove.emit($event)"
+    (rowClick)="rowClick.emit($event)"
+  />
+}

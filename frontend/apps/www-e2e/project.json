@@ -1,0 +1,35 @@
+{
+  "name": "www-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/www-e2e/src",
+  "tags": [],
+  "implicitDependencies": ["www"],
+  "// targets": "Always Chrome via scripts/cypress/run.mjs (never bare Electron cypress run).",
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node apps/www-e2e/scripts/cypress/run.mjs"
+      },
+      "outputs": [
+        "{workspaceRoot}/dist/cypress/apps/www-e2e/videos",
+        "{workspaceRoot}/dist/cypress/apps/www-e2e/screenshots"
+      ]
+    },
+    "e2e-info": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node apps/www-e2e/scripts/cypress/run.mjs --spec 'src/e2e/sidebar/information/**/*.cy.ts'"
+      },
+      "outputs": ["{workspaceRoot}/dist/cypress/apps/www-e2e/screenshots"]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/www-e2e/tsconfig.json --noEmit",
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}

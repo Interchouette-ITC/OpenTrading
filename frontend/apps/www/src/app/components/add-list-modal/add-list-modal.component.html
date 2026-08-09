@@ -1,0 +1,33 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal [isOpen]="isOpen()" title="New list" (closed)="onModalClose()">
+  <label class="app-modal__label">
+    List name
+    <input
+      #listNameInput
+      type="text"
+      class="app-modal__input"
+      [value]="listName()"
+      (input)="onInput($event)"
+      (keydown.enter)="onSubmit()"
+      placeholder="List name"
+    />
+  </label>
+  <div class="app-modal__actions">
+    <button
+      type="button"
+      class="app-modal__btn app-modal__btn--secondary"
+      (click)="onCancel()"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="app-modal__btn app-modal__btn--primary"
+      (click)="onSubmit()"
+    >
+      Add
+    </button>
+  </div>
+</app-modal>

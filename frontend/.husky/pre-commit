@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Invoked via frontend/.husky/_/pre-commit; cwd is the git root.
+set -e
+
+cd frontend
+export PATH="$(pwd)/node_modules/.bin:$PATH"
+lint-staged
+
+cd ..
+staged_rs=$(git diff --cached --name-only --diff-filter=ACM -- '*.rs' || true)
+if [ -n "$staged_rs" ]; then
+  cd backend
+  cargo fmt --check
+  cargo clippy --workspace --all-targets -- -D warnings
+fi

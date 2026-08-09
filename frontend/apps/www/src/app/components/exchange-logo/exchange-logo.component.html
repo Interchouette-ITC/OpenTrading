@@ -1,0 +1,28 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<span
+  class="exchange-logo"
+  [class.exchange-logo--xs]="size() === 'xs'"
+  [class.exchange-logo--sm]="size() === 'sm'"
+  [class.exchange-logo--md]="size() === 'md'"
+  [attr.aria-label]="ariaLabel()"
+  [attr.title]="exchangeName() || null"
+>
+  @if (showImg()) {
+    <img
+      class="exchange-logo__img"
+      [src]="logoSrc()!"
+      alt=""
+      referrerpolicy="no-referrer"
+      (error)="onImgError()"
+    />
+  } @else {
+    <span class="exchange-logo__fallback" aria-hidden="true">{{
+      fallbackLabel()
+    }}</span>
+  }
+  @if (showLabel() && exchangeName()) {
+    <span class="exchange-logo__label">{{ exchangeName() }}</span>
+  }
+</span>

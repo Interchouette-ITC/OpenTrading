@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "open-trading-mcp"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+description = "MCP server exposing open-trading finance tools to LLMs"
+
+[dependencies]
+rmcp = { workspace = true, features = [
+    "server",
+    "macros",
+    "schemars",
+    "transport-io",
+    "transport-streamable-http-server",
+] }
+axum = { version = "0.8", default-features = false, features = [
+    "http1",
+    "tokio",
+    "json",
+] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+schemars = "1.2"
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tower-http = { version = "0.7", default-features = false, features = ["cors"] }
+shared = { path = "../shared" }
+open-trading-exchange = { path = "../exchange" }
+open-trading-llm = { path = "../llm" }
+open-trading-indicators = { path = "../indicators" }
+reqwest = { workspace = true }
+uuid = { workspace = true }
+base64 = { workspace = true }

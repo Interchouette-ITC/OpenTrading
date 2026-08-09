@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+services:
+  open-trading-sql:
+    container_name: open-trading-sql
+    image: open-trading-sql:local
+    build:
+      context: docker
+      dockerfile: Dockerfile-sql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "open_trading", "-d", "open_trading"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-open_trading}
+      - POSTGRES_PASSWORD_API=${POSTGRES_PASSWORD_API:-dev-secret-rust-api}
+      - POSTGRES_PASSWORD_REST=${POSTGRES_PASSWORD_REST:-dev-secret-postgrest}

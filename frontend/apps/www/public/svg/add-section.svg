@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" fill-rule="evenodd">
+  <!-- Ring: outer circle minus inner circle (stroke 1.5 → radius 12.5 inner) -->
+  <path d="M16 2a14 14 0 1 1 0 28 14 14 0 0 1 0-28zm0 2.5a11.5 11.5 0 1 0 0 23 11.5 11.5 0 0 0 0-23z"/>
+  <!-- Plus: vertical bar -->
+  <path d="M15.25 10h1.5v12h-1.5z"/>
+  <!-- Plus: horizontal bar -->
+  <path d="M10 15.25h12v1.5H10z"/>
+</svg>

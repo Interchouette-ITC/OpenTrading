@@ -1,0 +1,1259 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+@if (isOpen() || standaloneWindow()) {
+  @if (isOpen() && !standaloneWindow()) {
+    <div
+      class="ai-chat-panel-backdrop"
+      role="button"
+      tabindex="0"
+      aria-label="Close AI chat panel"
+      (click)="onBackdropClick($event)"
+      (keydown.enter)="onClose()"
+      (keydown.space)="onClose(); $event.preventDefault()"
+    ></div>
+  }
+  <div
+    class="ai-chat-panel"
+    [class.ai-chat-panel--standalone-window]="standaloneWindow()"
+    role="dialog"
+    aria-labelledby="ai-chat-panel-title"
+    tabindex="0"
+    (click)="onPanelClick($event)"
+    (keydown)="onPanelKeydown($event)"
+  >
+    <header class="ai-chat-panel__header">
+      @if (standaloneWindow()) {
+        <div class="ai-chat-panel__header-brand">
+          <app-topbar-brand [intervalLabel]="intervalLabel()" />
+          <h2
+            id="ai-chat-panel-title"
+            class="ai-chat-panel__title ai-chat-panel__title--sr-only"
+          >
+            AI Chat
+          </h2>
+        </div>
+      } @else {
+        <div
+          class="ai-chat-panel__header-brand ai-chat-panel__header-brand--inline"
+        >
+          <h2 id="ai-chat-panel-title" class="ai-chat-panel__title">AI Chat</h2>
+        </div>
+      }
+      <div class="ai-chat-panel__header-center">
+        <div class="ai-chat-panel__header-llm-row">
+          <div class="ai-chat-panel__header-llm-settings">
+            <button
+              type="button"
+              class="ai-chat-panel__header-btn ai-chat-panel__llm-settings-btn"
+              aria-label="LLM Settings"
+              title="LLM Settings"
+              (click)="openLlmSettings()"
+            >
+              <span class="ai-chat-panel__header-btn-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"
+                  />
+                </svg>
+              </span>
+            </button>
+          </div>
+          <button
+            type="button"
+            class="ai-chat-panel__models-toggle"
+            [attr.aria-expanded]="headerModelsExpanded()"
+            aria-controls="ai-chat-panel-models"
+            aria-label="Provider and models"
+            (click)="toggleHeaderModels()"
+          >
+            <span
+              class="ai-chat-panel__models-toggle-label ai-chat-panel__models-toggle-label--full"
+              >Provider/Models</span
+            >
+            <span
+              class="ai-chat-panel__models-toggle-label ai-chat-panel__models-toggle-label--short"
+              aria-hidden="true"
+              >P/M</span
+            >
+          </button>
+          <div
+            id="ai-chat-panel-models"
+            class="ai-chat-panel__header-models-fields"
+            [class.ai-chat-panel__header-models-fields--expanded]="
+              headerModelsExpanded()
+            "
+          >
+            @for (role of llmRoleStacks(); track role.id) {
+              <div
+                class="ai-chat-panel__role-stack"
+                role="group"
+                [attr.aria-label]="role.ariaLabel"
+              >
+                <span class="ai-chat-panel__role-stack-title">{{
+                  role.title
+                }}</span>
+                <div class="ai-chat-panel__provider-row">
+                  <select
+                    class="ai-chat-panel__role-stack-select ai-chat-panel__provider-select"
+                    [id]="'ai-chat-panel-' + role.id + '-provider'"
+                    [ngModel]="role.currentProvider"
+                    (ngModelChange)="onRoleProviderChange(role.id, $event)"
+                    [attr.aria-label]="role.title + ' provider'"
+                  >
+                    @for (group of providerGroups; track group.label) {
+                      <optgroup [label]="group.label">
+                        @for (id of group.ids; track id) {
+                          <option [value]="id">
+                            {{ providerSelectLabel(id) }}
+                          </option>
+                        }
+                      </optgroup>
+                    }
+                  </select>
+                  <span
+                    class="ai-chat-panel__provider-logo-wrap"
+                    aria-hidden="true"
+                  >
+                    <img
+                      class="ai-chat-panel__provider-logo"
+                      [src]="providerLogoSrc(role.currentProvider)"
+                      alt=""
+                    />
+                  </span>
+                </div>
+                @if (role.showModelSelect) {
+                  <select
+                    class="ai-chat-panel__role-stack-select"
+                    [id]="'ai-chat-panel-' + role.id + '-model'"
+                    [ngModel]="role.selectedModelId"
+                    (ngModelChange)="onRoleModelChange(role.id, $event)"
+                    [disabled]="role.options.length === 0"
+                    [attr.aria-label]="role.title + ' model'"
+                    [attr.title]="roleModelSelectHint(role.id)"
+                  >
+                    @if (role.options.length === 0) {
+                      <option value="">{{ modelSelectEmptyLabel() }}</option>
+                    }
+                    @for (opt of role.options; track opt.id) {
+                      <option
+                        [value]="opt.id"
+                        [class]="modelOptionToneClass(role.id, opt)"
+                      >
+                        {{ opt.label }}
+                      </option>
+                    }
+                  </select>
+                } @else {
+                  <span
+                    class="ai-chat-panel__model-hint"
+                    title="No vision models listed for this provider"
+                  >
+                    N/A
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="ai-chat-panel__header-tools-row">
+          <div
+            class="ai-chat-panel__sentiment"
+            role="group"
+            aria-label="Sentiment"
+          >
+            <span class="ai-chat-panel__sentiment-label">Sentiment:</span>
+            <div class="ai-chat-panel__sentiment-switch">
+              @for (opt of sentimentOptions; track opt.value) {
+                <button
+                  type="button"
+                  class="ai-chat-panel__sentiment-btn"
+                  [class.ai-chat-panel__sentiment-btn--bearish]="
+                    opt.value === Sentiment.Bearish
+                  "
+                  [class.ai-chat-panel__sentiment-btn--bullish]="
+                    opt.value === Sentiment.Bullish
+                  "
+                  [class.ai-chat-panel__sentiment-btn--active]="
+                    userSentiment() === opt.value
+                  "
+                  [attr.aria-pressed]="userSentiment() === opt.value"
+                  [attr.aria-label]="'Sentiment: ' + opt.label"
+                  (click)="
+                    setUserSentiment(
+                      userSentiment() === opt.value ? null : opt.value
+                    )
+                  "
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+          </div>
+          <div class="ai-chat-panel__header-actions">
+            <button
+              type="button"
+              class="ai-chat-panel__header-btn ai-chat-panel__conversations-header-btn"
+              [class.ai-chat-panel__header-btn--active]="
+                !conversationsSidebarCollapsed()
+              "
+              aria-label="Conversations"
+              title="Conversations"
+              [attr.aria-expanded]="!conversationsSidebarCollapsed()"
+              (click)="toggleConversationsSidebar()"
+            >
+              <span class="ai-chat-panel__header-btn-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="ai-chat-panel__header-btn ai-chat-panel__precompute-config-btn"
+              aria-label="Configure precomputed data"
+              title="Configure precomputed data"
+              (click)="openPrecomputeConfigModal()"
+            >
+              <span class="ai-chat-panel__header-btn-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="ai-chat-panel__header-btn ai-chat-panel__screenshot-capture-btn"
+              [title]="
+                screenshotCaptureDisabled()
+                  ? 'Screenshot modal open in other window'
+                  : 'Capture screenshots'
+              "
+              [attr.aria-label]="
+                screenshotCaptureDisabled()
+                  ? 'Capture screenshots (open in other window)'
+                  : 'Capture screenshots'
+              "
+              [disabled]="screenshotCaptureDisabled()"
+              (click)="onScreenshotCaptureClick()"
+            >
+              <span class="ai-chat-panel__header-btn-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.813-2.174a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="ai-chat-panel__header-btn ai-chat-panel__images-memory-btn"
+              [class.ai-chat-panel__header-btn--active]="showScreenshotList()"
+              title="Images in memory"
+              aria-label="Images in memory"
+              [attr.aria-expanded]="showScreenshotList()"
+              (click)="toggleScreenshotList()"
+            >
+              <span class="ai-chat-panel__header-btn-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+              </span>
+              @if (storedImagesCount() > 0) {
+                <span class="ai-chat-panel__screenshots-count">{{
+                  storedImagesCount()
+                }}</span>
+              }
+            </button>
+            @if (!standaloneWindow()) {
+              <button
+                type="button"
+                class="ai-chat-panel__close"
+                aria-label="Close"
+                (click)="onClose()"
+              >
+                <span class="ai-chat-panel__close-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="ai-chat-panel__body">
+      <app-ai-chat-conversations-sidebar
+        [collapsed]="conversationsSidebarCollapsed()"
+        [loading]="conversationsLoading()"
+        [conversations]="conversations()"
+        [selectedConversationId]="selectedConversation()?.id ?? null"
+        [newConversationDisabled]="newConversationDisabled()"
+        [newConversationTitle]="newConversationTitle()"
+        (sidebarToggle)="toggleConversationsSidebar()"
+        (newConversation)="onNewConversation()"
+        (selectConversation)="selectConversation($event)"
+        (deleteConversation)="requestDeleteConversation($event)"
+      />
+      <div class="ai-chat-panel__center">
+        @if (showScreenshotList()) {
+          <section
+            class="ai-chat-panel__screenshot-list"
+            aria-label="Screenshots in memory"
+          >
+            <div class="ai-chat-panel__screenshot-list-header">
+              <div class="ai-chat-panel__screenshot-list-heading">
+                <span class="ai-chat-panel__screenshot-list-title"
+                  >Screenshots in memory</span
+                >
+                @if (storedImagesCount() > 0) {
+                  <button
+                    type="button"
+                    class="ai-chat-panel__screenshot-list-delete-all"
+                    aria-label="Delete all screenshots in memory"
+                    (click)="deleteAllStoredScreenshots($event)"
+                  >
+                    Delete all
+                  </button>
+                }
+              </div>
+              <button
+                type="button"
+                class="ai-chat-panel__screenshot-list-close"
+                aria-label="Close"
+                title="Close"
+                (click)="closeScreenshotList($event)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="ai-chat-panel__screenshot-list-content">
+              @if (storedImagesCount() === 0) {
+                <p class="ai-chat-panel__screenshot-list-empty">
+                  No screenshots. Capture in the main window to attach to your
+                  next message.
+                </p>
+              } @else if (screenshotListItems().length === 0) {
+                <p class="ai-chat-panel__screenshot-list-empty">
+                  Loading screenshots…
+                </p>
+              } @else {
+                <ul
+                  class="ai-chat-panel__screenshot-thumb-list"
+                  [class.ai-chat-panel__screenshot-thumb-list--grabbing]="
+                    screenshotListDragging()
+                  "
+                  role="list"
+                  #screenshotThumbList
+                  appHorizontalWheelScroll
+                  (mousedown)="onScreenshotListMouseDown($event)"
+                >
+                  @for (item of screenshotListItems(); track item.url) {
+                    <li class="ai-chat-panel__screenshot-thumb-item">
+                      <button
+                        type="button"
+                        class="ai-chat-panel__screenshot-thumb-trigger"
+                        (click)="onScreenshotThumbClick($event, item)"
+                        [attr.aria-label]="'Preview ' + item.label"
+                      >
+                        <div class="ai-chat-panel__screenshot-thumb-wrap">
+                          <img
+                            class="ai-chat-panel__screenshot-thumb-img"
+                            [src]="item.url"
+                            [alt]="item.label"
+                          />
+                          <button
+                            type="button"
+                            class="ai-chat-panel__screenshot-thumb-delete"
+                            [attr.aria-label]="'Remove ' + item.label"
+                            (click)="
+                              onScreenshotThumbDeleteClick($event, item.label)
+                            "
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M18 6L6 18M6 6l12 12"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                        <span class="ai-chat-panel__screenshot-thumb-label">{{
+                          item.label
+                        }}</span>
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          </section>
+        }
+        <div
+          class="ai-chat-panel__chat-wrap"
+          [class.ai-chat-panel__chat-wrap--scrollable]="
+            chatExportVisible() || chatScrollControlsVisible()
+          "
+        >
+          <section
+            class="ai-chat-panel__chat"
+            aria-label="Chat messages"
+            #chatScroll
+            (scroll)="onChatScroll()"
+          >
+            @if (selectedConversation(); as conv) {
+              <div class="ai-chat-panel__messages" #chatMessages>
+                @for (msg of conv.messages; track $index) {
+                  <div
+                    class="ai-chat-panel__msg"
+                    [class.ai-chat-panel__msg--user]="msg.role === 'user'"
+                    [class.ai-chat-panel__msg--assistant]="
+                      msg.role === 'assistant'
+                    "
+                  >
+                    @if (msg.role === 'assistant') {
+                      <span class="ai-chat-panel__msg-meta">
+                        <span
+                          class="ai-chat-panel__pipeline"
+                          aria-label="Model pipeline"
+                        >
+                          @if (msg.llmTraceStates?.length) {
+                            @for (step of msg.llmTraceStates; track $index) {
+                              @if ($index > 0) {
+                                <span
+                                  class="ai-chat-panel__pipeline-sep"
+                                  aria-hidden="true"
+                                ></span>
+                              }
+                              <span
+                                class="ai-chat-panel__pipeline-chip"
+                                [class.ai-chat-panel__pipeline-chip--active]="
+                                  step.state === 'thinking'
+                                "
+                              >
+                                <span
+                                  class="ai-chat-panel__pipeline-chip-phase"
+                                  >{{ humanizePhase(step.phase) }}</span
+                                >
+                                <span
+                                  class="ai-chat-panel__pipeline-chip-dot"
+                                  aria-hidden="true"
+                                  >·</span
+                                >
+                                @if (
+                                  stepProviderLabel(step.provider);
+                                  as providerLabel
+                                ) {
+                                  <span
+                                    class="ai-chat-panel__pipeline-chip-provider"
+                                    >{{ providerLabel }}</span
+                                  >
+                                  <span
+                                    class="ai-chat-panel__pipeline-chip-dot"
+                                    aria-hidden="true"
+                                    >·</span
+                                  >
+                                }
+                                <span
+                                  class="ai-chat-panel__pipeline-chip-model"
+                                  >{{ shortModelLabel(step.model) }}</span
+                                >
+                                @if (step.state === 'answered') {
+                                  <span
+                                    class="ai-chat-panel__pipeline-chip-state"
+                                    >Done</span
+                                  >
+                                } @else {
+                                  <span
+                                    class="ai-chat-panel__pipeline-chip-state ai-chat-panel__pipeline-chip-state--active"
+                                    >Run</span
+                                  >
+                                }
+                              </span>
+                            }
+                          } @else if (msg.llmTrace?.length) {
+                            @for (step of msg.llmTrace; track $index) {
+                              @if ($index > 0) {
+                                <span
+                                  class="ai-chat-panel__pipeline-sep"
+                                  aria-hidden="true"
+                                ></span>
+                              }
+                              <span class="ai-chat-panel__pipeline-chip">
+                                <span
+                                  class="ai-chat-panel__pipeline-chip-phase"
+                                  >{{ humanizePhase(step.phase) }}</span
+                                >
+                                <span
+                                  class="ai-chat-panel__pipeline-chip-dot"
+                                  aria-hidden="true"
+                                  >·</span
+                                >
+                                @if (
+                                  stepProviderLabel(step.provider);
+                                  as providerLabel
+                                ) {
+                                  <span
+                                    class="ai-chat-panel__pipeline-chip-provider"
+                                    >{{ providerLabel }}</span
+                                  >
+                                  <span
+                                    class="ai-chat-panel__pipeline-chip-dot"
+                                    aria-hidden="true"
+                                    >·</span
+                                  >
+                                }
+                                <span
+                                  class="ai-chat-panel__pipeline-chip-model"
+                                  >{{ shortModelLabel(step.model) }}</span
+                                >
+                              </span>
+                            }
+                          } @else {
+                            <span class="ai-chat-panel__pipeline-chip">
+                              <span
+                                class="ai-chat-panel__pipeline-chip-phase"
+                                >{{ msg.llmModel ?? 'Model' }}</span
+                              >
+                            </span>
+                          }
+                          @if (msg.pattern) {
+                            <span
+                              class="ai-chat-panel__pipeline-sep"
+                              aria-hidden="true"
+                            ></span>
+                            <button
+                              type="button"
+                              class="ai-chat-panel__pipeline-chip ai-chat-panel__pipeline-chip--action"
+                              (click)="saveMessageAsPattern(conv, msg)"
+                              aria-label="Save as recognized pattern"
+                            >
+                              <span class="ai-chat-panel__pipeline-chip-phase"
+                                >Save as pattern</span
+                              >
+                            </button>
+                          }
+                          @if (msg.plan && msg.content.trim()) {
+                            <span
+                              class="ai-chat-panel__pipeline-sep"
+                              aria-hidden="true"
+                            ></span>
+                            <button
+                              type="button"
+                              class="ai-chat-panel__pipeline-chip ai-chat-panel__pipeline-chip--action"
+                              (click)="saveMessageAsPlan(conv, msg)"
+                              aria-label="Save as trading plan"
+                            >
+                              <span class="ai-chat-panel__pipeline-chip-phase"
+                                >Save as plan</span
+                              >
+                            </button>
+                          }
+                        </span>
+                      </span>
+                    }
+                    <div class="ai-chat-panel__msg-content">
+                      @if (msg.role === 'assistant' && !msg.content.trim()) {
+                        <span class="ai-chat-panel__msg-empty"
+                          >No response from model.</span
+                        >
+                      } @else if (
+                        msg.role === 'assistant' &&
+                        msg.content.startsWith('Error:')
+                      ) {
+                        <span class="ai-chat-panel__msg-error">{{
+                          msg.content
+                        }}</span>
+                      } @else if (
+                        msg.role === 'assistant' &&
+                          messageContentSections(msg.content);
+                        as sections
+                      ) {
+                        @for (section of sections; track $index) {
+                          <section class="ai-chat-panel__section">
+                            <header class="ai-chat-panel__section-head">
+                              @if (parseSectionTitle(section.title); as title) {
+                                <span
+                                  class="ai-chat-panel__section-title-phase"
+                                  >{{ title.phase }}</span
+                                >
+                                <span
+                                  class="ai-chat-panel__section-title-dot"
+                                  aria-hidden="true"
+                                  >·</span
+                                >
+                                @if (
+                                  stepProviderLabel(title.provider);
+                                  as providerLabel
+                                ) {
+                                  <span
+                                    class="ai-chat-panel__section-title-provider"
+                                    >{{ providerLabel }}</span
+                                  >
+                                  <span
+                                    class="ai-chat-panel__section-title-dot"
+                                    aria-hidden="true"
+                                    >·</span
+                                  >
+                                }
+                                <span
+                                  class="ai-chat-panel__section-title-model"
+                                  >{{ shortModelLabel(title.model) }}</span
+                                >
+                                @if (sectionTokenLabel(msg, title); as tokens) {
+                                  <span
+                                    class="ai-chat-panel__section-title-dot"
+                                    aria-hidden="true"
+                                    >·</span
+                                  >
+                                  <span
+                                    class="ai-chat-panel__section-title-tokens"
+                                    >{{ tokens }}</span
+                                  >
+                                }
+                              } @else if (section.title.trim()) {
+                                <span
+                                  class="ai-chat-panel__section-title-phase"
+                                  >{{ section.title }}</span
+                                >
+                              }
+                            </header>
+                            @if (section.body.trim()) {
+                              <app-chat-message-body
+                                cssClass="ai-chat-panel__section-body"
+                                [content]="formatSectionBody(section.body)"
+                              />
+                            }
+                          </section>
+                        }
+                      } @else {
+                        <app-chat-message-body
+                          cssClass="ai-chat-panel__msg-content-plain"
+                          [content]="formatSectionBody(msg.content)"
+                        />
+                      }
+                    </div>
+                    @if (
+                      msg.role === 'assistant' &&
+                      (msg.patternScreenshot ||
+                        msg.patternScreenshotRich ||
+                        msg.patternScreenshotAi)
+                    ) {
+                      <div
+                        class="ai-chat-panel__message-attachments ai-chat-panel__message-attachments--pattern"
+                      >
+                        @if (msg.patternScreenshot) {
+                          <div
+                            class="ai-chat-panel__message-attachment ai-chat-panel__message-attachment--pattern flex-column align-items-stretch"
+                          >
+                            <div
+                              class="ai-chat-panel__pattern-screenshot-frame"
+                              [appCssVars]="{
+                                '--pattern-aspect-ratio':
+                                  patternScreenshotSvgAspectRatio(
+                                    msg.patternScreenshot!
+                                  ),
+                              }"
+                            >
+                              <img
+                                [src]="
+                                  patternScreenshotLiveDisplaySrc(
+                                    msg.patternScreenshot!
+                                  )
+                                "
+                                [alt]="msg.patternScreenshot.label"
+                                class="ai-chat-panel__pattern-screenshot-img"
+                                (load)="onPatternScreenshotLoaded()"
+                                (click)="
+                                  openPatternScreenshotPreview(
+                                    msg.patternScreenshot!,
+                                    patternScreenshotCarouselItems(
+                                      msg.patternScreenshot,
+                                      msg.patternScreenshotRich,
+                                      msg.patternScreenshotAi
+                                    ),
+                                    patternScreenshotDownloadContextFromMessage(
+                                      msg
+                                    )
+                                  )
+                                "
+                              />
+                            </div>
+                            <span
+                              class="ai-chat-panel__message-attachment-label"
+                              >{{ msg.patternScreenshot.label }}</span
+                            >
+                          </div>
+                        }
+                        @if (msg.patternScreenshotRich) {
+                          <div
+                            class="ai-chat-panel__message-attachment ai-chat-panel__message-attachment--pattern flex-column align-items-stretch"
+                          >
+                            <div
+                              class="ai-chat-panel__pattern-screenshot-frame"
+                              [appCssVars]="{
+                                '--pattern-aspect-ratio':
+                                  patternScreenshotSvgAspectRatio(
+                                    msg.patternScreenshotRich!
+                                  ),
+                              }"
+                            >
+                              <img
+                                [src]="
+                                  patternScreenshotRichDisplaySrc(
+                                    msg.patternScreenshotRich!
+                                  )
+                                "
+                                [alt]="msg.patternScreenshotRich.label"
+                                class="ai-chat-panel__pattern-screenshot-img"
+                                (load)="onPatternScreenshotLoaded()"
+                                (click)="
+                                  openPatternScreenshotPreview(
+                                    msg.patternScreenshotRich!,
+                                    patternScreenshotCarouselItems(
+                                      msg.patternScreenshot,
+                                      msg.patternScreenshotRich,
+                                      msg.patternScreenshotAi
+                                    ),
+                                    patternScreenshotDownloadContextFromMessage(
+                                      msg
+                                    )
+                                  )
+                                "
+                              />
+                            </div>
+                            <span
+                              class="ai-chat-panel__message-attachment-label"
+                              >{{ msg.patternScreenshotRich.label }}</span
+                            >
+                          </div>
+                        }
+                        @if (msg.patternScreenshotAi) {
+                          <div
+                            class="ai-chat-panel__message-attachment ai-chat-panel__message-attachment--pattern flex-column align-items-stretch"
+                          >
+                            <div
+                              class="ai-chat-panel__pattern-screenshot-frame"
+                            >
+                              <img
+                                [src]="
+                                  patternScreenshotLiveDisplaySrc(
+                                    msg.patternScreenshotAi!
+                                  )
+                                "
+                                [alt]="msg.patternScreenshotAi.label"
+                                class="ai-chat-panel__pattern-screenshot-img"
+                                (load)="onPatternScreenshotLoaded()"
+                                (click)="
+                                  openPatternScreenshotPreview(
+                                    msg.patternScreenshotAi!,
+                                    patternScreenshotCarouselItems(
+                                      msg.patternScreenshot,
+                                      msg.patternScreenshotRich,
+                                      msg.patternScreenshotAi
+                                    ),
+                                    patternScreenshotDownloadContextFromMessage(
+                                      msg
+                                    )
+                                  )
+                                "
+                              />
+                            </div>
+                            <span
+                              class="ai-chat-panel__message-attachment-label"
+                              >{{ msg.patternScreenshotAi.label }} (decorative)
+                            </span>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+                @if (sending()) {
+                  <div class="ai-chat-panel__msg ai-chat-panel__msg--assistant">
+                    @if (streamingPhaseFlow().length > 0) {
+                      <span
+                        class="ai-chat-panel__pipeline ai-chat-panel__pipeline--stream"
+                        aria-label="Model pipeline"
+                      >
+                        @for (step of streamingPhaseFlow(); track $index) {
+                          @if ($index > 0) {
+                            <span
+                              class="ai-chat-panel__pipeline-sep"
+                              aria-hidden="true"
+                            ></span>
+                          }
+                          <span
+                            class="ai-chat-panel__pipeline-chip"
+                            [class.ai-chat-panel__pipeline-chip--active]="
+                              step.state === 'thinking'
+                            "
+                          >
+                            <span class="ai-chat-panel__pipeline-chip-phase">{{
+                              humanizePhase(step.phase)
+                            }}</span>
+                            <span
+                              class="ai-chat-panel__pipeline-chip-dot"
+                              aria-hidden="true"
+                              >·</span
+                            >
+                            @if (
+                              stepProviderLabel(step.provider);
+                              as providerLabel
+                            ) {
+                              <span
+                                class="ai-chat-panel__pipeline-chip-provider"
+                                >{{ providerLabel }}</span
+                              >
+                              <span
+                                class="ai-chat-panel__pipeline-chip-dot"
+                                aria-hidden="true"
+                                >·</span
+                              >
+                            }
+                            <span class="ai-chat-panel__pipeline-chip-model">{{
+                              shortModelLabel(step.model)
+                            }}</span>
+                            @if (step.state === 'answered') {
+                              <span class="ai-chat-panel__pipeline-chip-state"
+                                >Done</span
+                              >
+                            } @else {
+                              <span
+                                class="ai-chat-panel__pipeline-chip-state ai-chat-panel__pipeline-chip-state--active"
+                                >Run</span
+                              >
+                            }
+                          </span>
+                        }
+                      </span>
+                    } @else {
+                      <span class="ai-chat-panel__msg-model">{{
+                        formatCurrentStreamLabel()
+                      }}</span>
+                    }
+                    <div
+                      class="ai-chat-panel__msg-content"
+                      [class.ai-chat-panel__msg-content--loading]="
+                        !streamingContent()
+                      "
+                    >
+                      @if (streamingPhaseFlow().length > 0) {
+                        @for (
+                          step of streamingPhaseFlow();
+                          track step.phase + step.model + $index
+                        ) {
+                          @if (step.phase !== 'chat_loading') {
+                            <section class="ai-chat-panel__section">
+                              <header class="ai-chat-panel__section-head">
+                                <span
+                                  class="ai-chat-panel__section-title-phase"
+                                  >{{ humanizePhase(step.phase) }}</span
+                                >
+                                <span
+                                  class="ai-chat-panel__section-title-dot"
+                                  aria-hidden="true"
+                                  >·</span
+                                >
+                                @if (
+                                  stepProviderLabel(step.provider);
+                                  as providerLabel
+                                ) {
+                                  <span
+                                    class="ai-chat-panel__section-title-provider"
+                                    >{{ providerLabel }}</span
+                                  >
+                                  <span
+                                    class="ai-chat-panel__section-title-dot"
+                                    aria-hidden="true"
+                                    >·</span
+                                  >
+                                }
+                                <span
+                                  class="ai-chat-panel__section-title-model"
+                                  >{{ shortModelLabel(step.model) }}</span
+                                >
+                                @if (phaseTokenLabel(step); as tokens) {
+                                  <span
+                                    class="ai-chat-panel__section-title-dot"
+                                    aria-hidden="true"
+                                    >·</span
+                                  >
+                                  <span
+                                    class="ai-chat-panel__section-title-tokens"
+                                    >{{ tokens }}</span
+                                  >
+                                }
+                              </header>
+                              @if (
+                                getStreamingSectionBody(
+                                  step.phase,
+                                  step.model
+                                ).trim();
+                                as sectionBody
+                              ) {
+                                <app-chat-message-body
+                                  cssClass="ai-chat-panel__section-body"
+                                  [content]="formatSectionBody(sectionBody)"
+                                  [streaming]="isPhaseActivelyStreaming(step)"
+                                />
+                              } @else if (
+                                getStreamingSectionPlaceholder(
+                                  step.phase,
+                                  step.state
+                                );
+                                as placeholder
+                              ) {
+                                <div class="ai-chat-panel__msg-thinking">
+                                  {{ placeholder }}
+                                </div>
+                              }
+                            </section>
+                          }
+                        }
+                      } @else {
+                        <div class="ai-chat-panel__msg-thinking">
+                          Starting request...
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+                @if (errorMessage(); as msg) {
+                  <div
+                    class="ai-chat-panel__msg ai-chat-panel__msg--assistant ai-chat-panel__msg--error"
+                    role="alert"
+                    aria-live="polite"
+                  >
+                    <div
+                      class="ai-chat-panel__msg-content ai-chat-panel__msg-content--error"
+                    >
+                      <span class="ai-chat-panel__msg-error">{{ msg }}</span>
+                      <button
+                        type="button"
+                        class="ai-chat-panel__error-dismiss"
+                        aria-label="Dismiss error"
+                        (click)="dismissError()"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  </div>
+                }
+                <div #chatScrollAnchor aria-hidden="true"></div>
+              </div>
+            } @else {
+              <p class="ai-chat-panel__placeholder">
+                <span class="ai-chat-panel__placeholder-row">
+                  <app-asset-icon
+                    class="ai-chat-panel__placeholder-asset"
+                    [cacheBase]="hintCacheBase()"
+                    [symbol]="currentSymbolForHint()"
+                    size="sm"
+                  />
+                  <span>
+                    Select a conversation or create one for the current pair ({{
+                      currentSymbolForHint()
+                    }}).
+                  </span>
+                </span>
+              </p>
+              @if (errorMessage(); as msg) {
+                <div class="ai-chat-panel__messages">
+                  <div
+                    class="ai-chat-panel__msg ai-chat-panel__msg--assistant ai-chat-panel__msg--error"
+                    role="alert"
+                    aria-live="polite"
+                  >
+                    <div
+                      class="ai-chat-panel__msg-content ai-chat-panel__msg-content--error"
+                    >
+                      <span class="ai-chat-panel__msg-error">{{ msg }}</span>
+                      <button
+                        type="button"
+                        class="ai-chat-panel__error-dismiss"
+                        aria-label="Dismiss error"
+                        (click)="dismissError()"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            }
+            @if (selectedConversation() && plans().length > 0) {
+              <app-ai-chat-saved-plans-section
+                [plans]="plans()"
+                [sectionExpanded]="plansSectionExpanded()"
+                [collapsedPlanIds]="collapsedPlanIds()"
+                (toggleSection)="togglePlansSection()"
+                (togglePlanExpanded)="togglePlanExpanded($event)"
+                (deletePlan)="requestDeletePlan($event)"
+              />
+            }
+            @if (selectedConversation() && recognizedPatterns().length > 0) {
+              <app-ai-chat-saved-patterns-section
+                [patterns]="recognizedPatterns()"
+                [sectionExpanded]="patternsSectionExpanded()"
+                [collapsedPatternIds]="collapsedPatternIds()"
+                (toggleSection)="togglePatternsSection()"
+                (togglePatternExpanded)="togglePatternExpanded($event)"
+                (deletePattern)="requestDeletePattern($event)"
+              />
+            }
+          </section>
+          @if (chatExportVisible() || chatScrollControlsVisible()) {
+            <div class="ai-chat-panel__chat-scroll-controls">
+              @if (chatExportVisible()) {
+                <button
+                  type="button"
+                  class="ai-chat-panel__chat-scroll-btn ai-chat-panel__chat-export-btn"
+                  aria-label="Export conversation as image"
+                  title="Export chat"
+                  [disabled]="!chatExportEnabled()"
+                  (click)="exportConversationScreenshot()"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                  </svg>
+                </button>
+              }
+              @if (chatScrollControlsVisible()) {
+                <div class="ai-chat-panel__chat-scroll-btns">
+                  <button
+                    type="button"
+                    class="ai-chat-panel__chat-scroll-btn"
+                    aria-label="Scroll to top"
+                    title="Top"
+                    [disabled]="!chatCanScrollUp()"
+                    (click)="scrollChatToTop()"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 19V5M5 12l7-7 7 7" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="ai-chat-panel__chat-scroll-btn"
+                    aria-label="Scroll to bottom"
+                    title="Bottom"
+                    [disabled]="!chatCanScrollDown()"
+                    (click)="scrollChatToBottomManual()"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14M5 12l7 7 7-7" />
+                    </svg>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <app-ai-chat-input-bar
+          [selectedConversation]="selectedConversation()"
+          [currentSymbolForHint]="currentSymbolForHint()"
+          [messageAttachments]="messageAttachments()"
+          [attachmentUrls]="messageAttachmentUrls()"
+          [inputText]="inputText()"
+          [sending]="sending()"
+          [sendPreparing]="sendPreparing()"
+          [patternRecoCapturing]="patternRecoCapturing()"
+          [storedImagesCount]="storedImagesCount()"
+          [hasCurrentScreenshotsInMessage]="hasCurrentScreenshotsInMessage()"
+          [requestPlanForNextSend]="requestPlanForNextSend()"
+          [requestPatternRecoForNextSend]="requestPatternRecoForNextSend()"
+          [requestRichPatternExportForNextSend]="
+            requestRichPatternExportForNextSend()
+          "
+          [requestPatternIllustrationForNextSend]="
+            requestPatternIllustrationForNextSend()
+          "
+          [illustrationAvailable]="illustrationAvailable()"
+          [illustrationServiceLabel]="illustrationServiceLabel()"
+          [patternRecoSectionAvailable]="patternRecoSectionAvailable()"
+          [conversationMatchesChart]="conversationMatchesChart()"
+          (inputTextChange)="inputText.set($event)"
+          (draftSave)="scheduleDraftSave()"
+          (sendMessage)="onSendMessage()"
+          (stopStream)="stopStream()"
+          (inputEnter)="onInputEnter($event)"
+          (removeAttachment)="removeMessageAttachment($event)"
+          (addCurrentScreenshots)="addCurrentScreenshots()"
+          (toggleRequestPlan)="toggleRequestPlan()"
+          (toggleRequestPatternReco)="toggleRequestPatternReco()"
+          (toggleRequestRichPatternExport)="toggleRequestRichPatternExport()"
+          (toggleRequestPatternIllustration)="
+            toggleRequestPatternIllustration()
+          "
+        />
+      </div>
+    </div>
+    <app-modal
+      [isOpen]="showDeleteConfirm()"
+      title="Delete conversation"
+      (closed)="cancelDelete()"
+    >
+      <p class="ai-chat-panel__confirm-text">
+        Delete this conversation? This cannot be undone.
+      </p>
+      <div class="app-modal__actions">
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--secondary"
+          (click)="cancelDelete()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--primary"
+          (click)="confirmDelete()"
+        >
+          Delete
+        </button>
+      </div>
+    </app-modal>
+    <app-modal
+      [isOpen]="showDeletePlanConfirm()"
+      title="Delete trading plan"
+      (closed)="cancelDeletePlan()"
+    >
+      <p class="ai-chat-panel__confirm-text">
+        Delete this trading plan? This cannot be undone.
+      </p>
+      <div class="app-modal__actions">
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--secondary"
+          (click)="cancelDeletePlan()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--primary"
+          (click)="confirmDeletePlan()"
+        >
+          Delete
+        </button>
+      </div>
+    </app-modal>
+    <app-modal
+      [isOpen]="showDeletePatternConfirm()"
+      title="Delete recognized pattern"
+      (closed)="cancelDeletePattern()"
+    >
+      <p class="ai-chat-panel__confirm-text">
+        Delete this recognized pattern? This cannot be undone.
+      </p>
+      <div class="app-modal__actions">
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--secondary"
+          (click)="cancelDeletePattern()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--primary"
+          (click)="confirmDeletePattern()"
+        >
+          Delete
+        </button>
+      </div>
+    </app-modal>
+  </div>
+}

@@ -1,0 +1,9 @@
+# Cursor AI Rules
+
+## api Linting and Build Rules
+
+- After modifying any files in `frontend/apps/api`, you MUST:
+  1. Run `npm run lint:api` in the `api` directory
+  2. Run `npm run build:api` in the `api` directory
+- Fix any linting or build errors before marking tasks as complete
+- Treat lint/build failures as blockers that must be resolved

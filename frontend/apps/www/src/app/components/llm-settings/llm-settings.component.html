@@ -1,0 +1,523 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="isOpen()"
+  title="LLM Settings"
+  titleId="llm-settings-modal-title"
+  (closed)="onCancel()"
+>
+  <div class="llm-settings">
+    <p class="llm-settings__note">
+      API keys are stored on this device only. Hosted builds may also supply
+      demo keys on the server; your keys here override those when set.
+    </p>
+
+    <section class="llm-settings__section">
+      <h3 class="llm-settings__section-title">Ollama</h3>
+      <label class="llm-settings__label" for="llm-settings-ollama-url">
+        Base URL
+      </label>
+      <input
+        id="llm-settings-ollama-url"
+        type="url"
+        class="llm-settings__input"
+        [ngModel]="ollamaUrl()"
+        (ngModelChange)="ollamaUrl.set($event)"
+        placeholder="http://127.0.0.1:11434"
+        autocomplete="off"
+      />
+      <div class="llm-settings__actions">
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          [class.llm-settings__btn--testing]="isTestingProvider('ollama')"
+          [attr.aria-disabled]="isTestingProvider('ollama')"
+          [attr.aria-busy]="isTestingProvider('ollama')"
+          (click)="testProvider('ollama')"
+        >
+          @if (isTestingProvider('ollama')) {
+            <span class="llm-settings__btn-content" aria-live="polite">
+              <span class="llm-settings__spinner" aria-hidden="true"></span>
+              Testing…
+            </span>
+          } @else {
+            Test connection
+          }
+        </button>
+        @if (!isTestingProvider('ollama') && testState()['ollama'] === 'ok') {
+          <span class="llm-settings__status llm-settings__status--ok"
+            >Connected</span
+          >
+        }
+        @if (
+          !isTestingProvider('ollama') &&
+          testState()['ollama'] === 'error' &&
+          testErrorFor('ollama')
+        ) {
+          <span class="llm-settings__status llm-settings__status--error">{{
+            testErrorFor('ollama')
+          }}</span>
+        }
+      </div>
+    </section>
+
+    @for (providerId of freeKeyProviders(); track providerId) {
+      <section class="llm-settings__section">
+        <h3 class="llm-settings__section-title">
+          {{ providerLabel(providerId) }}
+        </h3>
+        <label
+          class="llm-settings__label"
+          [attr.for]="'llm-settings-key-' + providerId"
+        >
+          API key
+        </label>
+        <div class="llm-settings__password-row">
+          <input
+            [id]="'llm-settings-key-' + providerId"
+            [type]="isKeyVisible(providerId) ? 'text' : 'password'"
+            class="llm-settings__input"
+            [ngModel]="providerKey(providerId)"
+            (ngModelChange)="setProviderKey(providerId, $event)"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="llm-settings__btn llm-settings__btn--secondary"
+            (click)="toggleKeyVisible(providerId)"
+          >
+            {{ isKeyVisible(providerId) ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        <div class="llm-settings__actions">
+          <button
+            type="button"
+            class="llm-settings__btn llm-settings__btn--secondary"
+            [class.llm-settings__btn--testing]="isTestingProvider(providerId)"
+            [attr.aria-disabled]="isTestingProvider(providerId)"
+            [attr.aria-busy]="isTestingProvider(providerId)"
+            (click)="testProvider(providerId)"
+          >
+            @if (isTestingProvider(providerId)) {
+              <span class="llm-settings__btn-content" aria-live="polite">
+                <span class="llm-settings__spinner" aria-hidden="true"></span>
+                Testing…
+              </span>
+            } @else {
+              Test connection
+            }
+          </button>
+          @if (
+            !isTestingProvider(providerId) && testState()[providerId] === 'ok'
+          ) {
+            <span class="llm-settings__status llm-settings__status--ok"
+              >Connected</span
+            >
+          }
+          @if (
+            !isTestingProvider(providerId) &&
+            testState()[providerId] === 'error' &&
+            testErrorFor(providerId)
+          ) {
+            <span class="llm-settings__status llm-settings__status--error">{{
+              testErrorFor(providerId)
+            }}</span>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="llm-settings__section">
+      <h3 class="llm-settings__section-title">Z.ai (GLM)</h3>
+      <p class="llm-settings__note">
+        One API key for Free (Flash models) and Pro (flagship GLM models). Get a
+        key at open.bigmodel.cn or docs.z.ai.
+      </p>
+      <label class="llm-settings__label" for="llm-settings-zai-key">
+        API key
+      </label>
+      <div class="llm-settings__password-row">
+        <input
+          id="llm-settings-zai-key"
+          [type]="isKeyVisible('zai') ? 'text' : 'password'"
+          class="llm-settings__input"
+          [ngModel]="zaiKey()"
+          (ngModelChange)="setZaiKey($event)"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          (click)="toggleKeyVisible('zai')"
+        >
+          {{ isKeyVisible('zai') ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <div class="llm-settings__actions">
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          [class.llm-settings__btn--testing]="isTestingProvider('zai')"
+          [attr.aria-disabled]="isTestingProvider('zai')"
+          [attr.aria-busy]="isTestingProvider('zai')"
+          (click)="testProvider('zai')"
+        >
+          @if (isTestingProvider('zai')) {
+            <span class="llm-settings__btn-content" aria-live="polite">
+              <span class="llm-settings__spinner" aria-hidden="true"></span>
+              Testing…
+            </span>
+          } @else {
+            Test connection
+          }
+        </button>
+        @if (!isTestingProvider('zai') && testState()['zai'] === 'ok') {
+          <span class="llm-settings__status llm-settings__status--ok"
+            >Connected</span
+          >
+        }
+        @if (
+          !isTestingProvider('zai') &&
+          testState()['zai'] === 'error' &&
+          testErrorFor('zai')
+        ) {
+          <span class="llm-settings__status llm-settings__status--error">{{
+            testErrorFor('zai')
+          }}</span>
+        }
+      </div>
+    </section>
+
+    <section class="llm-settings__section">
+      <h3 class="llm-settings__section-title">Mistral AI</h3>
+      <p class="llm-settings__note">
+        One API key for Experiment (free tier) and Scale (pay-as-you-go). Manage
+        billing at console.mistral.ai.
+      </p>
+      <label class="llm-settings__label" for="llm-settings-mistral-key">
+        API key
+      </label>
+      <div class="llm-settings__password-row">
+        <input
+          id="llm-settings-mistral-key"
+          [type]="isKeyVisible('mistral') ? 'text' : 'password'"
+          class="llm-settings__input"
+          [ngModel]="mistralKey()"
+          (ngModelChange)="setMistralKey($event)"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          (click)="toggleKeyVisible('mistral')"
+        >
+          {{ isKeyVisible('mistral') ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <div class="llm-settings__actions">
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          [class.llm-settings__btn--testing]="isTestingProvider('mistral')"
+          [attr.aria-disabled]="isTestingProvider('mistral')"
+          [attr.aria-busy]="isTestingProvider('mistral')"
+          (click)="testProvider('mistral')"
+        >
+          @if (isTestingProvider('mistral')) {
+            <span class="llm-settings__btn-content" aria-live="polite">
+              <span class="llm-settings__spinner" aria-hidden="true"></span>
+              Testing…
+            </span>
+          } @else {
+            Test connection
+          }
+        </button>
+        @if (!isTestingProvider('mistral') && testState()['mistral'] === 'ok') {
+          <span class="llm-settings__status llm-settings__status--ok"
+            >Connected</span
+          >
+        }
+        @if (
+          !isTestingProvider('mistral') &&
+          testState()['mistral'] === 'error' &&
+          testErrorFor('mistral')
+        ) {
+          <span class="llm-settings__status llm-settings__status--error">{{
+            testErrorFor('mistral')
+          }}</span>
+        }
+      </div>
+    </section>
+
+    <section class="llm-settings__section">
+      <h3 class="llm-settings__section-title">OpenAI</h3>
+      <label class="llm-settings__label" for="llm-settings-openai-key">
+        API key
+      </label>
+      <div class="llm-settings__password-row">
+        <input
+          id="llm-settings-openai-key"
+          [type]="isKeyVisible('openai') ? 'text' : 'password'"
+          class="llm-settings__input"
+          [ngModel]="openaiKey()"
+          (ngModelChange)="openaiKey.set($event)"
+          placeholder="sk-..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          (click)="toggleKeyVisible('openai')"
+        >
+          {{ isKeyVisible('openai') ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <div class="llm-settings__actions">
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          [class.llm-settings__btn--testing]="isTestingProvider('openai')"
+          [attr.aria-disabled]="isTestingProvider('openai')"
+          [attr.aria-busy]="isTestingProvider('openai')"
+          (click)="testProvider('openai')"
+        >
+          @if (isTestingProvider('openai')) {
+            <span class="llm-settings__btn-content" aria-live="polite">
+              <span class="llm-settings__spinner" aria-hidden="true"></span>
+              Testing…
+            </span>
+          } @else {
+            Test connection
+          }
+        </button>
+        @if (!isTestingProvider('openai') && testState()['openai'] === 'ok') {
+          <span class="llm-settings__status llm-settings__status--ok"
+            >Connected</span
+          >
+        }
+        @if (
+          !isTestingProvider('openai') &&
+          testState()['openai'] === 'error' &&
+          testErrorFor('openai')
+        ) {
+          <span class="llm-settings__status llm-settings__status--error">{{
+            testErrorFor('openai')
+          }}</span>
+        }
+      </div>
+    </section>
+
+    <section class="llm-settings__section">
+      <h3 class="llm-settings__section-title">Anthropic</h3>
+      <label class="llm-settings__label" for="llm-settings-anthropic-key">
+        API key
+      </label>
+      <div class="llm-settings__password-row">
+        <input
+          id="llm-settings-anthropic-key"
+          [type]="isKeyVisible('anthropic') ? 'text' : 'password'"
+          class="llm-settings__input"
+          [ngModel]="anthropicKey()"
+          (ngModelChange)="anthropicKey.set($event)"
+          placeholder="sk-ant-..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          (click)="toggleKeyVisible('anthropic')"
+        >
+          {{ isKeyVisible('anthropic') ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <div class="llm-settings__actions">
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          [class.llm-settings__btn--testing]="isTestingProvider('anthropic')"
+          [attr.aria-disabled]="isTestingProvider('anthropic')"
+          [attr.aria-busy]="isTestingProvider('anthropic')"
+          (click)="testProvider('anthropic')"
+        >
+          @if (isTestingProvider('anthropic')) {
+            <span class="llm-settings__btn-content" aria-live="polite">
+              <span class="llm-settings__spinner" aria-hidden="true"></span>
+              Testing…
+            </span>
+          } @else {
+            Test connection
+          }
+        </button>
+        @if (
+          !isTestingProvider('anthropic') && testState()['anthropic'] === 'ok'
+        ) {
+          <span class="llm-settings__status llm-settings__status--ok"
+            >Connected</span
+          >
+        }
+        @if (
+          !isTestingProvider('anthropic') &&
+          testState()['anthropic'] === 'error' &&
+          testErrorFor('anthropic')
+        ) {
+          <span class="llm-settings__status llm-settings__status--error">{{
+            testErrorFor('anthropic')
+          }}</span>
+        }
+      </div>
+    </section>
+
+    @for (providerId of paidKeyProviders(); track providerId) {
+      <section class="llm-settings__section">
+        <h3 class="llm-settings__section-title">
+          {{ providerLabel(providerId) }}
+        </h3>
+        <label
+          class="llm-settings__label"
+          [attr.for]="'llm-settings-key-' + providerId"
+        >
+          API key
+        </label>
+        <div class="llm-settings__password-row">
+          <input
+            [id]="'llm-settings-key-' + providerId"
+            [type]="isKeyVisible(providerId) ? 'text' : 'password'"
+            class="llm-settings__input"
+            [ngModel]="providerKey(providerId)"
+            (ngModelChange)="setProviderKey(providerId, $event)"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="llm-settings__btn llm-settings__btn--secondary"
+            (click)="toggleKeyVisible(providerId)"
+          >
+            {{ isKeyVisible(providerId) ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        <div class="llm-settings__actions">
+          <button
+            type="button"
+            class="llm-settings__btn llm-settings__btn--secondary"
+            [class.llm-settings__btn--testing]="isTestingProvider(providerId)"
+            [attr.aria-disabled]="isTestingProvider(providerId)"
+            [attr.aria-busy]="isTestingProvider(providerId)"
+            (click)="testProvider(providerId)"
+          >
+            @if (isTestingProvider(providerId)) {
+              <span class="llm-settings__btn-content" aria-live="polite">
+                <span class="llm-settings__spinner" aria-hidden="true"></span>
+                Testing…
+              </span>
+            } @else {
+              Test connection
+            }
+          </button>
+          @if (
+            !isTestingProvider(providerId) && testState()[providerId] === 'ok'
+          ) {
+            <span class="llm-settings__status llm-settings__status--ok"
+              >Connected</span
+            >
+          }
+          @if (
+            !isTestingProvider(providerId) &&
+            testState()[providerId] === 'error' &&
+            testErrorFor(providerId)
+          ) {
+            <span class="llm-settings__status llm-settings__status--error">{{
+              testErrorFor(providerId)
+            }}</span>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="llm-settings__section">
+      <h3 class="llm-settings__section-title">Custom endpoint</h3>
+      <label class="llm-settings__label" for="llm-settings-custom-base">
+        OpenAI-compatible base URL
+      </label>
+      <input
+        id="llm-settings-custom-base"
+        type="url"
+        class="llm-settings__input"
+        [ngModel]="customBaseUrl()"
+        (ngModelChange)="customBaseUrl.set($event)"
+        placeholder="https://api.example.com/v1"
+        autocomplete="off"
+      />
+      <label class="llm-settings__label" for="llm-settings-custom-key">
+        API key
+      </label>
+      <div class="llm-settings__password-row">
+        <input
+          id="llm-settings-custom-key"
+          [type]="isKeyVisible('custom') ? 'text' : 'password'"
+          class="llm-settings__input"
+          [ngModel]="customApiKey()"
+          (ngModelChange)="customApiKey.set($event)"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          (click)="toggleKeyVisible('custom')"
+        >
+          {{ isKeyVisible('custom') ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <div class="llm-settings__actions">
+        <button
+          type="button"
+          class="llm-settings__btn llm-settings__btn--secondary"
+          [class.llm-settings__btn--testing]="isTestingProvider('custom')"
+          [attr.aria-disabled]="isTestingProvider('custom')"
+          [attr.aria-busy]="isTestingProvider('custom')"
+          (click)="testProvider('custom')"
+        >
+          @if (isTestingProvider('custom')) {
+            <span class="llm-settings__btn-content" aria-live="polite">
+              <span class="llm-settings__spinner" aria-hidden="true"></span>
+              Testing…
+            </span>
+          } @else {
+            Test connection
+          }
+        </button>
+        @if (!isTestingProvider('custom') && testState()['custom'] === 'ok') {
+          <span class="llm-settings__status llm-settings__status--ok"
+            >Connected</span
+          >
+        }
+        @if (
+          !isTestingProvider('custom') &&
+          testState()['custom'] === 'error' &&
+          testErrorFor('custom')
+        ) {
+          <span class="llm-settings__status llm-settings__status--error">{{
+            testErrorFor('custom')
+          }}</span>
+        }
+      </div>
+    </section>
+
+    <div class="llm-settings__footer">
+      <button
+        type="button"
+        class="llm-settings__btn llm-settings__btn--secondary"
+        (click)="onCancel()"
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="llm-settings__btn llm-settings__btn--primary"
+        (click)="onSave()"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+</app-modal>

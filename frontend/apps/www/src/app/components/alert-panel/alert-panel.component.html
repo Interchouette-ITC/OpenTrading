@@ -1,0 +1,645 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  #alertPanelPage
+  class="alert-panel alert-panel--resizable"
+  [appCssVars]="{
+    '--alert-recent-slot-rem': recentSlotRem() + 'rem',
+    '--alert-recent-min-rem': recentMinSlotRem + 'rem',
+  }"
+  [attr.aria-busy]="storeLoading() ? 'true' : null"
+>
+  <div class="alert-panel__toolbar">
+    @if (storeError(); as storeErr) {
+      <div class="alert-panel__status alert-panel__status--error" role="alert">
+        <p>{{ storeErr }}</p>
+        <button
+          type="button"
+          class="alert-panel__retry-btn"
+          (click)="retryStoreLoad()"
+        >
+          Retry
+        </button>
+      </div>
+    }
+    @if (audioBlockBanner(); as banner) {
+      <div class="alert-panel__status alert-panel__status--audio" role="status">
+        <p>{{ banner.message }}</p>
+        @if (banner.actionLabel) {
+          <button
+            type="button"
+            class="alert-panel__audio-action-btn"
+            (click)="onAudioBannerAction(banner.kind)"
+          >
+            {{ banner.actionLabel }}
+          </button>
+        }
+      </div>
+    }
+    <header class="alert-panel__head">
+      @if (!showForm()) {
+        <p
+          class="alert-panel__scope-note"
+          title="Each alert uses the candle type you choose (regular, Heikin Ashi, or Renko). Alerts play while Open Trading is open."
+        >
+          Alerts play when your chosen candle type closes while Open Trading is
+          open.
+        </p>
+      }
+      @if (alertDebugEnabled()) {
+        @let live = alertDebugLive();
+        <section class="alert-panel__debug" aria-label="Alert evaluation debug">
+          <div class="alert-panel__debug-head">
+            <strong>Alert debug</strong>
+            <span class="alert-panel__debug-hint"
+              >localStorage open-trading.alert-debug=1 · __otAlertDump()</span
+            >
+          </div>
+          <dl class="alert-panel__debug-grid">
+            <div>
+              <dt>Feed</dt>
+              <dd>
+                {{ live.feedKey || '—' }}
+                · {{ live.feedConnected ? 'connected' : 'offline' }}
+              </dd>
+            </div>
+            <div>
+              <dt>Forming bar</dt>
+              <dd>
+                feed {{ formatOpenTimeMs(live.feedFormingOpenTime) }} · chart
+                {{ formatOpenTimeMs(live.chartFormingOpenTime) }}
+                · {{ debugMatchLabel(live.formingTimesMatch) }}
+              </dd>
+            </div>
+            <div>
+              <dt>Snapshot age</dt>
+              <dd>
+                @if (live.feedSnapshotAgeMs !== null) {
+                  {{ live.feedSnapshotAgeMs }}ms
+                } @else {
+                  —
+                }
+              </dd>
+            </div>
+            @if (live.lastTrace; as trace) {
+              <div>
+                <dt>Last eval</dt>
+                <dd>
+                  {{ trace.symbol }} {{ trace.interval }} ·
+                  {{ trace.changeKind }}
+                  @if (trace.closedBarOpenTime !== null) {
+                    · bar
+                    {{ formatOpenTimeMs(trace.closedBarOpenTime) }}
+                  }
+                  @if (trace.direction) {
+                    · {{ trace.direction }}
+                  }
+                  @if (trace.skipReason) {
+                    · skip {{ trace.skipReason }}
+                  } @else if (trace.fired) {
+                    · fired
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+      }
+      <div class="alert-panel__head-actions">
+        <button
+          type="button"
+          class="alert-panel__action-btn alert-panel__action-btn--primary"
+          [class.alert-panel__action-btn--active]="isCreateFormActive()"
+          [attr.aria-pressed]="isCreateFormActive()"
+          data-test-id="alerts-new-alert-btn"
+          [title]="
+            isCreateFormActive()
+              ? 'Close the new alert form.'
+              : 'Create an alert: pick symbol, timeframe, sounds, and optional filters.'
+          "
+          (click)="openCreateForm()"
+        >
+          <span
+            class="alert-panel__action-icon svg-icon--alert-add"
+            aria-hidden="true"
+          ></span>
+          New alert
+        </button>
+        <button
+          type="button"
+          class="alert-panel__action-btn alert-panel__action-btn--chart"
+          [class.alert-panel__action-btn--active]="isQuickAddFormActive()"
+          [attr.aria-pressed]="isQuickAddFormActive()"
+          [disabled]="!canQuickAddFromChart()"
+          [title]="
+            !canQuickAddFromChart()
+              ? 'Open a chart first to create an alert for the current symbol and timeframe.'
+              : isQuickAddFormActive()
+                ? 'Close the quick-add form.'
+                : 'Create an alert pre-filled with the active chart symbol and timeframe.'
+          "
+          (click)="openQuickAddFromChart()"
+        >
+          <span class="alert-panel__chart-btn-label">Current chart</span>
+          @if (chartSelectionView(); as sel) {
+            <span class="alert-panel__chart-ticker">
+              <app-asset-icon
+                class="alert-panel__chart-ticker-icon"
+                [cacheBase]="chartPairBase()"
+                [symbol]="sel.symbol"
+                size="sm"
+              />
+              <span class="alert-panel__chart-ticker-symbol">{{
+                sel.symbol
+              }}</span>
+              <app-exchange-logo
+                class="alert-panel__chart-ticker-exchange"
+                [exchangeId]="sel.exchangeId"
+                [exchangeName]="sel.exchange"
+                size="xs"
+              />
+            </span>
+          }
+        </button>
+        <button
+          type="button"
+          class="alert-panel__action-btn"
+          title="Browse and preview sounds from the shared alert library."
+          (click)="openSoundLibrary()"
+        >
+          <span
+            class="alert-panel__action-icon svg-icon--sound-wave"
+            aria-hidden="true"
+          ></span>
+          Sound library…
+        </button>
+      </div>
+    </header>
+  </div>
+
+  @if (showForm()) {
+    <section
+      class="alert-panel__section alert-panel__section--form"
+      aria-label="Alert form"
+      data-test-id="alerts-form"
+    >
+      <app-candle-sound-alert-form
+        [editingAlert]="formMode() === 'edit' ? editingAlert() : null"
+        [initialDraft]="
+          formMode() === 'quickAdd' || formMode() === 'create'
+            ? formDraft()
+            : null
+        "
+        (saved)="onFormSaved()"
+        (cancelled)="closeForm()"
+      />
+    </section>
+  } @else {
+    @if (showGroupBar()) {
+      <section class="alert-panel__groups" aria-label="Alert groups">
+        <div class="alert-panel__group-chips">
+          <button
+            type="button"
+            class="alert-panel__group-chip"
+            [class.alert-panel__group-chip--active]="isGroupFilterActive('all')"
+            title="Show alerts from every group."
+            (click)="setGroupFilter('all')"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="alert-panel__group-chip"
+            [class.alert-panel__group-chip--active]="
+              isGroupFilterActive('ungrouped')
+            "
+            title="Show alerts that are not assigned to any group."
+            (click)="setGroupFilter('ungrouped')"
+          >
+            Ungrouped
+          </button>
+          @for (group of groups(); track group.id) {
+            <button
+              type="button"
+              class="alert-panel__group-chip"
+              [class.alert-panel__group-chip--active]="
+                isGroupFilterActive(group.id)
+              "
+              [class.alert-panel__group-chip--0]="group.colorIndex === 0"
+              [class.alert-panel__group-chip--1]="group.colorIndex === 1"
+              [class.alert-panel__group-chip--2]="group.colorIndex === 2"
+              [class.alert-panel__group-chip--3]="group.colorIndex === 3"
+              [class.alert-panel__group-chip--4]="group.colorIndex === 4"
+              [title]="'Show only alerts in the ' + group.name + ' group.'"
+              (click)="setGroupFilter(group.id)"
+            >
+              {{ group.name }}
+            </button>
+          }
+        </div>
+        @if (activeGroup(); as group) {
+          <div class="alert-panel__group-actions">
+            <span class="alert-panel__group-actions-label">{{
+              group.name
+            }}</span>
+            <button
+              type="button"
+              class="alert-panel__action-btn"
+              title="Turn on every alert in this group."
+              (click)="bulkEnableGroup()"
+            >
+              Enable all
+            </button>
+            <button
+              type="button"
+              class="alert-panel__action-btn"
+              title="Pause every alert in this group without deleting them."
+              (click)="bulkDisableGroup()"
+            >
+              Disable all
+            </button>
+          </div>
+        }
+      </section>
+    }
+
+  <div
+    class="alert-panel__widget alert-panel__widget--list"
+    aria-label="Your alerts"
+  >
+    <div class="alert-panel__widget-body">
+      @if (filteredCandleAlerts().length === 0) {
+        <p class="alert-panel__empty">
+          @if (candleAlerts().length === 0) {
+            No alerts yet. Create one for a symbol and timeframe to hear green
+            vs red candle closes.
+          } @else {
+            No alerts in this group. Try another filter or assign alerts to this
+            group when editing.
+          }
+        </p>
+      } @else {
+        <ul class="alert-panel__list">
+          @for (alert of filteredCandleAlerts(); track alert.id) {
+            <li class="alert-panel__item">
+              <div class="alert-panel__item-main">
+                <div class="alert-panel__item-head">
+                  <span class="alert-panel__item-name">{{ alert.name }}</span>
+                  @if (groupLabelForAlert(alert); as groupName) {
+                    <span
+                      class="alert-panel__item-group"
+                      [class.alert-panel__item-group--0]="
+                        groupColorIndexForAlert(alert) === 0
+                      "
+                      [class.alert-panel__item-group--1]="
+                        groupColorIndexForAlert(alert) === 1
+                      "
+                      [class.alert-panel__item-group--2]="
+                        groupColorIndexForAlert(alert) === 2
+                      "
+                      [class.alert-panel__item-group--3]="
+                        groupColorIndexForAlert(alert) === 3
+                      "
+                      [class.alert-panel__item-group--4]="
+                        groupColorIndexForAlert(alert) === 4
+                      "
+                    >
+                      {{ groupName }}
+                    </span>
+                  }
+                </div>
+                <span class="alert-panel__item-meta">
+                  {{ alert.symbol }} · {{ alert.interval }} ·
+                  {{ candleSourceLabel(alert) }} ·
+                  {{ volumeLabelForAlert(alert) }} vol
+                  @if (!alert.enabled) {
+                    <span class="alert-panel__item-paused">· paused</span>
+                  }
+                </span>
+                @if (filterSummary(alert); as gates) {
+                  <span class="alert-panel__item-gates" [title]="gates">
+                    Only when: {{ gates }}
+                  </span>
+                }
+                @if (reversalSummary(alert); as reversals) {
+                  <span
+                    class="alert-panel__item-reversal"
+                    [title]="'Reversal patterns: ' + reversals"
+                  >
+                    Reversal: {{ reversals }}
+                  </span>
+                }
+                <div class="alert-panel__item-fired">
+                  @if (alert.lastFiredAt) {
+                    <span class="alert-panel__item-fired-time">
+                      Last: {{ formatLastFired(alert.lastFiredAt) }}
+                    </span>
+                    @if (lastFiringEntry(alert.id); as entry) {
+                      @let lastView = historyView(entry);
+                      @if (lastView.barFireMeta) {
+                        <span
+                          class="alert-panel__item-fired-bar"
+                          [title]="lastView.barFireMeta"
+                        >
+                          · {{ lastView.barFireMeta }}
+                        </span>
+                      }
+                      <span
+                        class="alert-panel__item-fired-detail"
+                        [title]="entry.summary"
+                      >
+                        @if (lastView.direction === 'up') {
+                          <span
+                            class="alert-panel__history-badge alert-panel__history-badge--up"
+                            aria-hidden="true"
+                            >▲</span
+                          >
+                        } @else if (lastView.direction === 'down') {
+                          <span
+                            class="alert-panel__history-badge alert-panel__history-badge--down"
+                            aria-hidden="true"
+                            >▼</span
+                          >
+                        } @else if (lastView.direction === 'flat') {
+                          <span
+                            class="alert-panel__history-badge alert-panel__history-badge--flat"
+                            aria-hidden="true"
+                            >─</span
+                          >
+                        }
+                        <span>{{ lastView.directionLabel }}</span>
+                        @if (lastView.interval) {
+                          <span>· {{ lastView.interval }}</span>
+                        }
+                        @if (lastView.reversalLabel) {
+                          <span>· {{ lastView.reversalLabel }}</span>
+                        }
+                        @if (lastView.hasFilters) {
+                          <span
+                            class="alert-panel__history-badge alert-panel__history-badge--filter"
+                            title="Indicator gates were active for this firing."
+                            >gates</span
+                          >
+                        }
+                      </span>
+                    }
+                  } @else {
+                    <span class="alert-panel__item-fired-time">Last: —</span>
+                  }
+                </div>
+              </div>
+              <div class="alert-panel__item-actions">
+                <button
+                  type="button"
+                  class="alert-panel__action-btn"
+                  [disabled]="!alert.playOnUp"
+                  title="Preview the up (green) close sound at this alert's volume."
+                  (click)="testDirectionSound(alert, 'up')"
+                >
+                  ▲
+                </button>
+                <button
+                  type="button"
+                  class="alert-panel__action-btn"
+                  [disabled]="!alert.playOnDown"
+                  title="Preview the down (red) close sound at this alert's volume."
+                  (click)="testDirectionSound(alert, 'down')"
+                >
+                  ▼
+                </button>
+                @if (alert.playOnFlat) {
+                  <button
+                    type="button"
+                    class="alert-panel__action-btn"
+                    title="Preview the flat (doji) close sound at this alert's volume."
+                    (click)="testDirectionSound(alert, 'flat')"
+                  >
+                    ─
+                  </button>
+                }
+                @if (hasReversalSounds(alert)) {
+                  <button
+                    type="button"
+                    class="alert-panel__action-btn alert-panel__action-btn--reversal"
+                    title="Preview the reversal pattern sound at this alert's volume."
+                    (click)="testReversalSound(alert)"
+                  >
+                    ↺
+                  </button>
+                }
+                <button
+                  type="button"
+                  class="alert-panel__action-btn"
+                  [attr.aria-pressed]="alert.enabled"
+                  [title]="
+                    alert.enabled
+                      ? 'Pause this alert; it will not play when a candle closes.'
+                      : 'Enable this alert so it plays when a candle closes.'
+                  "
+                  (click)="toggleEnabled(alert)"
+                >
+                  {{ alert.enabled ? 'On' : 'Off' }}
+                </button>
+                <button
+                  type="button"
+                  class="alert-panel__action-btn"
+                  title="Change symbol, sounds, volume, filters, or group for this alert."
+                  (click)="openEditForm(alert)"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="alert-panel__action-btn alert-panel__action-btn--danger"
+                  title="Remove this alert permanently."
+                  (click)="removeAlert(alert)"
+                >
+                  Delete
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+  @if (recentCount() > 0) {
+    <div
+      class="alert-panel__handle"
+      role="separator"
+      aria-orientation="horizontal"
+      aria-label="Resize alert list and recent firings"
+      data-test-id="alerts-list-recent-handle"
+      (mousedown)="startListRecentResize($event)"
+    ></div>
+    <div
+      class="alert-panel__widget alert-panel__widget--recent"
+      [class.alert-panel__widget--recent-expanded]="recentExpanded()"
+      [class.alert-panel__widget--recent-collapsed]="!recentExpanded()"
+      aria-label="Recent firings"
+    >
+      <div class="alert-panel__widget-body alert-panel__widget-body--recent">
+        <div
+          class="alert-panel__recent-head"
+          data-test-id="alerts-recent-section-header"
+          (mousedown)="onRecentHeadMouseDown($event)"
+        >
+          <button
+            type="button"
+            class="alert-panel__recent-toggle"
+            [attr.aria-expanded]="recentExpanded()"
+            title="Show or hide recent alert firings."
+            tabindex="-1"
+          >
+            <span
+              class="alert-panel__recent-chevron"
+              [class.alert-panel__recent-chevron--collapsed]="!recentExpanded()"
+              aria-hidden="true"
+            ></span>
+            <span class="alert-panel__recent-title">Recent</span>
+            <span class="alert-panel__recent-count">{{ recentCount() }}</span>
+          </button>
+          @if (!recentExpanded() && recentLatestEntry(); as latest) {
+            @let latestView = historyView(latest);
+            <span
+              class="alert-panel__recent-collapsed-meta"
+              [title]="latest.summary"
+            >
+              {{ latestView.relativeTime }}
+              @if (latestView.direction === 'up') {
+                <span
+                  class="alert-panel__history-badge alert-panel__history-badge--up"
+                  aria-hidden="true"
+                  >▲</span
+                >
+              } @else if (latestView.direction === 'down') {
+                <span
+                  class="alert-panel__history-badge alert-panel__history-badge--down"
+                  aria-hidden="true"
+                  >▼</span
+                >
+              } @else if (latestView.direction === 'flat') {
+                <span
+                  class="alert-panel__history-badge alert-panel__history-badge--flat"
+                  aria-hidden="true"
+                  >─</span
+                >
+              }
+            </span>
+          }
+          @if (recentExpanded()) {
+            <button
+              type="button"
+              class="alert-panel__action-btn"
+              title="Remove all entries from the recent firings list."
+              (mousedown)="$event.stopPropagation()"
+              (click)="clearHistory()"
+            >
+              Clear
+            </button>
+          }
+        </div>
+        @if (recentExpanded()) {
+          <ul class="alert-panel__history">
+            @for (entry of history(); track entry.id) {
+              @let view = historyView(entry);
+              <li class="alert-panel__history-row">
+                <div class="alert-panel__history-badges">
+                  @if (view.direction === 'up') {
+                    <span
+                      class="alert-panel__history-badge alert-panel__history-badge--up"
+                      >▲</span
+                    >
+                  } @else if (view.direction === 'down') {
+                    <span
+                      class="alert-panel__history-badge alert-panel__history-badge--down"
+                      >▼</span
+                    >
+                  } @else if (view.direction === 'flat') {
+                    <span
+                      class="alert-panel__history-badge alert-panel__history-badge--flat"
+                      >─</span
+                    >
+                  }
+                  @if (view.reversalLabel) {
+                    <span
+                      class="alert-panel__history-badge alert-panel__history-badge--reversal"
+                      >↺ {{ view.reversalLabel }}</span
+                    >
+                  }
+                  @if (view.hasFilters) {
+                    <span
+                      class="alert-panel__history-badge alert-panel__history-badge--filter"
+                      title="Indicator gates (Only when… filters) were active for this firing."
+                      >gates</span
+                    >
+                  }
+                  @if (view.audioStatusLabel) {
+                    <span
+                      class="alert-panel__history-badge alert-panel__history-badge--silent"
+                      [title]="view.audioStatusLabel"
+                      >silent</span
+                    >
+                  }
+                </div>
+                <div class="alert-panel__history-body">
+                  <span
+                    class="alert-panel__history-summary"
+                    [title]="entry.summary"
+                  >
+                    {{ entry.summary || view.directionLabel }}
+                    @if (!entry.summary && view.interval) {
+                      <span>· {{ view.interval }}</span>
+                    }
+                  </span>
+                  <span class="alert-panel__history-meta">
+                    {{ entry.symbol }} ·
+                    <span
+                      class="alert-panel__history-relative"
+                      [title]="view.absoluteTime"
+                    >
+                      {{ view.relativeTime }}
+                    </span>
+                    @if (view.barFireMeta) {
+                      <span
+                        class="alert-panel__history-bar"
+                        [title]="view.barFireMeta"
+                      >
+                        · {{ view.barFireMeta }}
+                      </span>
+                    }
+                    @if (view.audioStatusLabel) {
+                      <span
+                        class="alert-panel__history-audio"
+                        [title]="view.audioStatusLabel"
+                      >
+                        · {{ view.audioStatusLabel }}
+                      </span>
+                    }
+                    <span
+                      class="alert-panel__history-abs"
+                      [title]="view.absoluteTime"
+                    >
+                      ({{ view.absoluteTime }})
+                    </span>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="alert-panel__action-btn alert-panel__action-btn--danger"
+                  title="Remove this firing from recent history."
+                  (click)="removeHistoryEntry(entry)"
+                >
+                  Delete
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+  }
+</div>

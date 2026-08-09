@@ -1,0 +1,253 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<form class="candle-alert-form" (submit)="$event.preventDefault(); save()">
+  <div class="candle-alert-form__scroll">
+    <h3 class="candle-alert-form__title">
+      {{ editingAlert() ? 'Edit alert' : 'New alert' }}
+    </h3>
+
+    <label class="candle-alert-form__field">
+      <span>Symbol (watchlist)</span>
+      <select
+        class="candle-alert-form__select"
+        (change)="onSymbolChange($event)"
+        required
+      >
+        <option value="" disabled [selected]="!symbolSelectValue()">
+          Select symbol
+        </option>
+        @if (extraSymbolOption(); as extra) {
+          <option
+            [value]="extra.value"
+            [selected]="symbolSelectValue() === extra.value"
+          >
+            {{ extra.label }}
+          </option>
+        }
+        @for (group of symbolSelectGroups(); track group.listId) {
+          <optgroup [label]="group.name">
+            @for (item of group.items; track item.symbol + item.exchange_id) {
+              <option
+                [value]="item.symbol + '|' + item.exchange_id"
+                [selected]="
+                  symbolSelectValue() === item.symbol + '|' + item.exchange_id
+                "
+              >
+                {{ item.symbol }} · {{ item.exchange }}
+              </option>
+            }
+          </optgroup>
+        }
+      </select>
+    </label>
+
+    <label class="candle-alert-form__field">
+      <span>Timeframe</span>
+      <select
+        class="candle-alert-form__select"
+        (change)="onIntervalChange($event)"
+        required
+      >
+        @for (tf of timeframeOptions; track tf.apiInterval) {
+          <option
+            [value]="tf.apiInterval"
+            [selected]="interval() === tf.apiInterval"
+          >
+            {{ tf.label }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label class="candle-alert-form__field">
+      <span>Candle type</span>
+      <select
+        class="candle-alert-form__select"
+        (change)="onCandleSourceChange($event)"
+        title="Which candle series closes trigger this alert: regular OHLC, Heikin Ashi, or Renko bricks."
+      >
+        @for (mode of candleSourceOptions; track mode) {
+          <option [value]="mode" [selected]="candleSource() === mode">
+            {{ candleSourceLabels[mode] }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <p class="candle-alert-form__hint">
+      Sound plays right after the candle closes while Open Trading is open.
+    </p>
+
+    <label class="candle-alert-form__field">
+      <span>Name</span>
+      <input
+        class="candle-alert-form__input"
+        type="text"
+        [value]="name()"
+        (input)="onNameInput($event)"
+        maxlength="120"
+      />
+    </label>
+
+    <div class="candle-alert-form__group-block">
+      <span class="candle-alert-form__field-label">Group (optional)</span>
+      @if (!creatingGroup()) {
+        <select
+          class="candle-alert-form__select"
+          (change)="onGroupChange($event)"
+        >
+          <option value="" [selected]="!groupId()">No group</option>
+          @for (group of groups(); track group.id) {
+            <option [value]="group.id" [selected]="groupId() === group.id">
+              {{ group.name }}
+            </option>
+          }
+        </select>
+        <button
+          type="button"
+          class="candle-alert-form__link-btn"
+          (click)="startCreateGroup()"
+        >
+          + New group
+        </button>
+      } @else {
+        <input
+          class="candle-alert-form__input"
+          type="text"
+          maxlength="40"
+          placeholder="Group name"
+          [value]="newGroupName()"
+          (input)="onNewGroupInput($event)"
+        />
+        <div class="candle-alert-form__preset-chips">
+          @for (preset of groupPresets; track preset) {
+            <button
+              type="button"
+              class="candle-alert-form__preset-chip"
+              (click)="applyGroupPreset(preset)"
+            >
+              {{ preset }}
+            </button>
+          }
+        </div>
+        <button
+          type="button"
+          class="candle-alert-form__link-btn"
+          (click)="cancelCreateGroup()"
+        >
+          Use existing group
+        </button>
+      }
+    </div>
+
+    <div class="candle-alert-form__sounds">
+      <app-alert-sound-picker
+        label="Green candle close"
+        [showEnable]="true"
+        [enabled]="playOnUp()"
+        [soundId]="soundUpId()"
+        [volume]="volumeUp()"
+        (enabledChange)="playOnUp.set($event)"
+        (soundIdChange)="soundUpId.set($event)"
+        (volumeChange)="volumeUp.set($event)"
+      />
+
+      <app-alert-sound-picker
+        label="Red candle close"
+        [showEnable]="true"
+        [enabled]="playOnDown()"
+        [soundId]="soundDownId()"
+        [volume]="volumeDown()"
+        (enabledChange)="playOnDown.set($event)"
+        (soundIdChange)="soundDownId.set($event)"
+        (volumeChange)="volumeDown.set($event)"
+      />
+
+      <app-alert-sound-picker
+        label="Flat candle close (doji)"
+        [showEnable]="true"
+        [enabled]="playOnFlat()"
+        [soundId]="soundFlatId()"
+        [volume]="volumeFlat()"
+        (enabledChange)="playOnFlat.set($event)"
+        (soundIdChange)="soundFlatId.set($event)"
+        (volumeChange)="volumeFlat.set($event)"
+      />
+
+      <div class="candle-alert-form__reversal-block">
+        <app-reversal-sounds-editor
+          [enabled]="reversalEnabled()"
+          [soundReversalId]="soundReversalId()"
+          [patterns]="reversalPatterns()"
+          [overridesDirection]="reversalOverridesDirection()"
+          [scanResult]="reversalScanResult()"
+          [scanLoading]="reversalScanLoading()"
+          [volume]="volumeReversal()"
+          (enabledChange)="onReversalEnabledChange($event)"
+          (soundReversalIdChange)="soundReversalId.set($event)"
+          (patternsChange)="onReversalPatternsChange($event)"
+          (overridesDirectionChange)="onReversalOverridesChange($event)"
+          (volumeChange)="volumeReversal.set($event)"
+          (scanRequested)="scanReversalNow()"
+        />
+      </div>
+    </div>
+
+    <div class="candle-alert-form__filters-block">
+      <button
+        type="button"
+        class="candle-alert-form__filters-toggle"
+        [attr.aria-expanded]="filtersExpanded()"
+        (click)="toggleFiltersSection()"
+      >
+        Only when…
+        <span class="candle-alert-form__filters-count">{{
+          filters().length
+        }}</span>
+      </button>
+      @if (filtersExpanded()) {
+        <app-indicator-filter-editor
+          [filters]="filters()"
+          [checkResults]="filterCheckResults()"
+          [checkPassed]="filterCheckPassed()"
+          [checkLoading]="filterCheckLoading()"
+          (filtersChange)="onFiltersChange($event)"
+          (checkRequested)="checkFiltersNow()"
+        />
+      }
+    </div>
+
+    <label class="candle-alert-form__checkbox">
+      <input
+        type="checkbox"
+        [checked]="enabled()"
+        (change)="onEnabledChange($event)"
+      />
+      <span>Enabled</span>
+    </label>
+
+    @if (saveError(); as err) {
+      <p class="candle-alert-form__error" role="alert">{{ err }}</p>
+    }
+  </div>
+
+  <div class="candle-alert-form__actions">
+    <button
+      type="button"
+      class="candle-alert-form__btn candle-alert-form__btn--secondary"
+      data-test-id="alerts-form-cancel"
+      [disabled]="saving()"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+    <button
+      type="submit"
+      class="candle-alert-form__btn candle-alert-form__btn--primary"
+      [disabled]="!canSave()"
+    >
+      {{ saving() ? 'Saving…' : 'Save' }}
+    </button>
+  </div>
+</form>

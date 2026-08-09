@@ -1,0 +1,27 @@
+{
+  "inApp": {
+    "menuVisible": false
+  },
+  "partnershipEmail": "",
+  "directSupport": {
+    "buyMeACoffee": "",
+    "paypal": "",
+    "kucoinPay": ""
+  },
+  "githubSponsors": {
+    "enabled": false,
+    "url": "",
+    "statusMessage": ""
+  },
+  "partners": {
+    "threeCommas": {
+      "url": "",
+      "imageUrl": "",
+      "imageAlt": "3Commas"
+    },
+    "kucoinReferral": {
+      "url": "",
+      "label": "Sign up on KuCoin"
+    }
+  }
+}

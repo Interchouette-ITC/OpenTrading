@@ -1,0 +1,256 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="isOpen()"
+  [title]="modalTitle()"
+  titleId="precompute-config-modal-title"
+  (closed)="onCancel()"
+>
+  <div class="precompute-config__wrap">
+    <p class="precompute-config__intro">{{ panelIntro }}</p>
+    <div class="precompute-config__header-actions">
+      <button
+        type="button"
+        class="precompute-config__header-icon-btn"
+        aria-label="Check all"
+        title="Check all"
+        (click)="checkAll()"
+      >
+        <svg
+          class="precompute-config__header-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h12" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="precompute-config__header-icon-btn"
+        aria-label="Uncheck all"
+        title="Uncheck all"
+        (click)="uncheckAll()"
+      >
+        <svg
+          class="precompute-config__header-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="precompute-config__header-icon-btn"
+        aria-label="Reset to current timeframe only"
+        title="Reset to current timeframe only"
+        (click)="onReset()"
+      >
+        <svg
+          class="precompute-config__header-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+    </div>
+
+    <section class="precompute-config__section">
+      <h6 class="precompute-config__heading">Candles (OHLC)</h6>
+      <div class="precompute-config__chips">
+        @for (interval of intervalsList(); track interval) {
+          <label
+            class="precompute-config__chip"
+            [class.precompute-config__chip--current]="
+              isCurrentTimeframe(interval)
+            "
+          >
+            <input
+              type="checkbox"
+              [checked]="isCandleSelected(interval)"
+              (change)="toggleCandle(interval)"
+            />
+            {{ interval }}
+          </label>
+        }
+        <label class="precompute-config__chip">
+          <input
+            type="checkbox"
+            [checked]="isCurrentValueEnabled('candles')"
+            (change)="toggleCurrentValue('candles', $event)"
+          />
+          Current value
+        </label>
+      </div>
+    </section>
+
+    <section class="precompute-config__section">
+      <div class="precompute-config__indicators">
+        <div class="precompute-config__indicator-row">
+          <span class="precompute-config__indicator-name">MACD</span>
+          <div class="precompute-config__chips">
+            @for (interval of intervalsList(); track interval) {
+              <label
+                class="precompute-config__chip"
+                [class.precompute-config__chip--current]="
+                  isCurrentTimeframe(interval)
+                "
+              >
+                <input
+                  type="checkbox"
+                  [checked]="isIndicatorSelected('macd', interval)"
+                  (change)="toggleIndicator('macd', interval)"
+                />
+                {{ interval }}
+              </label>
+            }
+            <label class="precompute-config__chip">
+              <input
+                type="checkbox"
+                [checked]="isCurrentValueEnabled('macd')"
+                (change)="toggleCurrentValue('macd', $event)"
+              />
+              Current value
+            </label>
+          </div>
+        </div>
+        <div class="precompute-config__indicator-row">
+          <span class="precompute-config__indicator-name">RSI</span>
+          <div class="precompute-config__chips">
+            @for (interval of intervalsList(); track interval) {
+              <label
+                class="precompute-config__chip"
+                [class.precompute-config__chip--current]="
+                  isCurrentTimeframe(interval)
+                "
+              >
+                <input
+                  type="checkbox"
+                  [checked]="isIndicatorSelected('rsi', interval)"
+                  (change)="toggleIndicator('rsi', interval)"
+                />
+                {{ interval }}
+              </label>
+            }
+            <label class="precompute-config__chip">
+              <input
+                type="checkbox"
+                [checked]="isCurrentValueEnabled('rsi')"
+                (change)="toggleCurrentValue('rsi', $event)"
+              />
+              Current value
+            </label>
+          </div>
+        </div>
+        <div class="precompute-config__indicator-row">
+          <span class="precompute-config__indicator-name">MFI</span>
+          <div class="precompute-config__chips">
+            @for (interval of intervalsList(); track interval) {
+              <label
+                class="precompute-config__chip"
+                [class.precompute-config__chip--current]="
+                  isCurrentTimeframe(interval)
+                "
+              >
+                <input
+                  type="checkbox"
+                  [checked]="isIndicatorSelected('mfi', interval)"
+                  (change)="toggleIndicator('mfi', interval)"
+                />
+                {{ interval }}
+              </label>
+            }
+            <label class="precompute-config__chip">
+              <input
+                type="checkbox"
+                [checked]="isCurrentValueEnabled('mfi')"
+                (change)="toggleCurrentValue('mfi', $event)"
+              />
+              Current value
+            </label>
+          </div>
+        </div>
+        <div class="precompute-config__indicator-row">
+          <span class="precompute-config__indicator-name">Volume</span>
+          <div class="precompute-config__chips">
+            @for (interval of intervalsList(); track interval) {
+              <label
+                class="precompute-config__chip"
+                [class.precompute-config__chip--current]="
+                  isCurrentTimeframe(interval)
+                "
+              >
+                <input
+                  type="checkbox"
+                  [checked]="isIndicatorSelected('volume', interval)"
+                  (change)="toggleIndicator('volume', interval)"
+                />
+                {{ interval }}
+              </label>
+            }
+            <label class="precompute-config__chip">
+              <input
+                type="checkbox"
+                [checked]="isCurrentValueEnabled('volume')"
+                (change)="toggleCurrentValue('volume', $event)"
+              />
+              Current value
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="precompute-config__section">
+      <h6 class="precompute-config__heading">Performance &amp; trends</h6>
+      @for (block of blockRows; track block.key) {
+        <div class="precompute-config__block-row">
+          <div class="precompute-config__block-control">
+            <input
+              type="checkbox"
+              [id]="blockInputId(block.key)"
+              [checked]="isBlockChecked(block.key)"
+              (change)="onBlockCheckboxChange(block.key, $event)"
+            />
+            <label
+              class="precompute-config__block-label"
+              [for]="blockInputId(block.key)"
+              [attr.aria-expanded]="isBlockChecked(block.key)"
+              [attr.aria-controls]="'precompute-help-' + block.key"
+            >
+              {{ block.title }}
+            </label>
+          </div>
+          @if (showBlockHelp(block.key)) {
+            <p
+              [id]="'precompute-help-' + block.key"
+              class="precompute-config__block-help"
+              role="region"
+            >
+              {{ block.body }}
+            </p>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</app-modal>

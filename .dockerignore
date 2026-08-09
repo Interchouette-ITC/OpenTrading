@@ -1,0 +1,12 @@
+.git
+.github*
+**/node_modules
+**/target
+frontend/dist
+desktop/electron/release
+desktop/electron/binaries
+**/.env
+**/.env.*
+!**/.env.example
+wasm/pkg
+docs-dev

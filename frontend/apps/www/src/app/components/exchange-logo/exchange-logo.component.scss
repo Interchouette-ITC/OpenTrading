@@ -1,0 +1,68 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+:host.exchange-logo-host {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.exchange-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.exchange-logo__img,
+.exchange-logo__fallback {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  flex-shrink: 0;
+}
+
+.exchange-logo--xs .exchange-logo__img,
+.exchange-logo--xs .exchange-logo__fallback {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.exchange-logo--md .exchange-logo__img,
+.exchange-logo--md .exchange-logo__fallback {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.exchange-logo__img {
+  object-fit: contain;
+}
+
+.exchange-logo__fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  color: var(--app-text-muted);
+  background-color: var(--app-surface-elevated);
+}
+
+.exchange-logo--sm .exchange-logo__fallback {
+  font-size: 0.625rem;
+}
+
+.exchange-logo--md .exchange-logo__fallback {
+  font-size: 0.6875rem;
+}
+
+.exchange-logo__label {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

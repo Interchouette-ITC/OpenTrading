@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+name: CI
+on:
+  workflow_call:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository:
+    uses: ./.github/workflows/ci-repository.yml
+  rust:
+    uses: ./.github/workflows/ci-rust.yml
+  frontend:
+    uses: ./.github/workflows/ci-frontend.yml
+  container:
+    uses: ./.github/workflows/ci-container.yml

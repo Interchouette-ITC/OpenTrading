@@ -1,0 +1,316 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="isOpen()"
+  [title]="screenshotModalTitle()"
+  (closed)="onModalClose()"
+>
+  @if (resultView()) {
+    <div class="screenshot-modal__result">
+      <p class="screenshot-modal__result-intro">
+        <span class="screenshot-modal__result-intro-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path
+              d="M21 15l-5-5L5 21"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        Captured images are stored in memory for the next AI chat.
+      </p>
+      <ul class="screenshot-modal__thumb-list" role="list">
+        @for (item of resultImageUrls(); track item.url) {
+          <li class="screenshot-modal__thumb-item">
+            <button
+              type="button"
+              class="screenshot-modal__thumb-trigger"
+              (click)="openPreview(item, resultImageUrls())"
+              [attr.aria-label]="'Preview ' + item.label"
+            >
+              <img
+                class="screenshot-modal__thumb-img"
+                [src]="item.url"
+                [alt]="item.label"
+              />
+              <span class="screenshot-modal__thumb-label">{{
+                item.label
+              }}</span>
+            </button>
+            <button
+              type="button"
+              class="screenshot-modal__item-delete"
+              [attr.aria-label]="'Remove ' + item.label"
+              (click)="removeStoredImage(item.label)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M18 6L6 18M6 6l12 12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </li>
+        }
+      </ul>
+      <div
+        class="app-modal__actions screenshot-modal__actions screenshot-modal__actions--result"
+      >
+        @if (zipDownloadUrl(); as zipUrl) {
+          <a
+            [href]="zipUrl"
+            [download]="zipDownloadFilename()"
+            class="app-modal__btn app-modal__btn--secondary screenshot-modal__download-link"
+            rel="noopener"
+          >
+            <span class="screenshot-modal__btn-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                />
+              </svg>
+            </span>
+            Download ZIP
+          </a>
+        }
+        <div class="screenshot-modal__actions-right">
+          <button
+            type="button"
+            class="app-modal__btn app-modal__btn--secondary"
+            (click)="onCaptureAgain()"
+          >
+            Back
+          </button>
+          <button
+            type="button"
+            class="app-modal__btn app-modal__btn--primary"
+            (click)="onModalClose()"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <fieldset class="screenshot-modal__fieldset">
+      @if (captureError(); as err) {
+        <p class="screenshot-modal__error" role="alert">{{ err }}</p>
+      }
+      <ul class="screenshot-modal__check-list" role="list">
+        @for (item of displayItems(); track item.id) {
+          <li class="screenshot-modal__check-item">
+            @if (item.fromData && firstFromDataIndex() === $index) {
+              <div class="screenshot-modal__from-data-group">
+                <div class="screenshot-modal__from-data-header">
+                  <span class="screenshot-modal__from-data-label">
+                    All
+                    <span class="screenshot-modal__from-data">
+                      (from data)
+                    </span>
+                  </span>
+                </div>
+                <div class="screenshot-modal__chips">
+                  @for (interval of precomputeIntervals(); track interval) {
+                    <label
+                      class="screenshot-modal__chip"
+                      [class.screenshot-modal__chip--current]="
+                        isCurrentTimeframeInterval(interval)
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        [checked]="isAllFromDataIntervalSelected(interval)"
+                        (change)="toggleAllFromDataForInterval(interval)"
+                      />
+                      {{ intervalLabel(interval) }}
+                    </label>
+                  }
+                </div>
+              </div>
+            }
+            @if (!item.fromData) {
+              <label class="screenshot-modal__check-label">
+                <input
+                  type="checkbox"
+                  class="screenshot-modal__check-input"
+                  [checked]="isItemSelected(item.id)"
+                  (change)="toggleItem(item.id)"
+                />
+                <span class="screenshot-modal__check-text">
+                  {{ item.label }}
+                  @if (item.inView) {
+                    <span class="screenshot-modal__in-view">{{
+                      inViewSuffix
+                    }}</span>
+                  }
+                </span>
+              </label>
+            } @else {
+              <div class="screenshot-modal__from-data-group">
+                <div class="screenshot-modal__from-data-header">
+                  <span class="screenshot-modal__from-data-label">
+                    {{ item.label }}
+                    <span class="screenshot-modal__from-data">
+                      (from data)
+                    </span>
+                  </span>
+                </div>
+                <div class="screenshot-modal__chips">
+                  @for (interval of precomputeIntervals(); track interval) {
+                    <label
+                      class="screenshot-modal__chip"
+                      [class.screenshot-modal__chip--current]="
+                        isCurrentTimeframeInterval(interval)
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        [checked]="
+                          isFromDataIntervalSelected(item.id, interval)
+                        "
+                        (change)="toggleFromDataInterval(item.id, interval)"
+                      />
+                      {{ intervalLabel(interval) }}
+                    </label>
+                  }
+                </div>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </fieldset>
+    @if (captureViewImageUrls().length > 0) {
+      <section class="screenshot-modal__existing" aria-label="Images in memory">
+        <ul class="screenshot-modal__existing-list" role="list">
+          @for (item of captureViewImageUrls(); track item.url) {
+            <li class="screenshot-modal__existing-item">
+              <button
+                type="button"
+                class="screenshot-modal__existing-trigger"
+                (click)="openPreview(item, captureViewImageUrls())"
+                [attr.aria-label]="'Preview ' + item.label"
+              >
+                <img
+                  class="screenshot-modal__existing-thumb"
+                  [src]="item.url"
+                  [alt]="item.label"
+                />
+                <span class="screenshot-modal__existing-label">{{
+                  item.label
+                }}</span>
+              </button>
+              <button
+                type="button"
+                class="screenshot-modal__item-delete"
+                [attr.aria-label]="'Remove ' + item.label"
+                (click)="removeStoredImage(item.label)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 6L6 18M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    <div
+      class="app-modal__actions screenshot-modal__actions screenshot-modal__actions--capture"
+    >
+      @if (captureViewImageUrls().length > 0) {
+        <a
+          href="#"
+          class="app-modal__btn app-modal__btn--secondary screenshot-modal__download-link"
+          (click)="onClearClick($event)"
+          (keydown.enter)="onClearClick($event)"
+          (keydown.space)="onClearClick($event); $event.preventDefault()"
+        >
+          <span class="screenshot-modal__btn-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+              />
+            </svg>
+          </span>
+          Clear stored images
+        </a>
+      }
+      <div class="screenshot-modal__actions-right">
+        <button
+          type="button"
+          class="app-modal__btn app-modal__btn--primary"
+          [disabled]="!hasSelection() || captureInProgress()"
+          (click)="onCapture()"
+        >
+          @if (captureInProgress()) {
+            <span class="screenshot-modal__spinner" aria-hidden="true"></span>
+            <span>Capturing…</span>
+          } @else {
+            <span class="screenshot-modal__btn-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.813-2.174a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"
+                />
+              </svg>
+            </span>
+            Capture
+          }
+        </button>
+      </div>
+    </div>
+  }
+</app-modal>

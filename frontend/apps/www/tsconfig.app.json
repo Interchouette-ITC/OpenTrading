@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc",
+    "types": [],
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "src/app/core/testing/ensure-open-trading-wasm-for-tests.ts", "src/app/core/workers/price.worker.ts", "src/app/core/workers/alert.worker.ts"]
+}

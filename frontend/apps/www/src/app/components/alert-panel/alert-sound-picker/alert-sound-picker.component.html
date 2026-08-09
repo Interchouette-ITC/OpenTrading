@@ -1,0 +1,64 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  class="alert-sound-picker"
+  [class.alert-sound-picker--disabled]="showEnable() && !enabled()"
+>
+  @if (showEnable()) {
+    <label class="alert-sound-picker__enable">
+      <input
+        type="checkbox"
+        [checked]="enabled()"
+        (change)="onEnabledChange($event)"
+      />
+      <span class="alert-sound-picker__text">{{ label() }}</span>
+    </label>
+  } @else {
+    <span class="alert-sound-picker__text">{{ label() }}</span>
+  }
+
+  @if (rowActive()) {
+    <div class="alert-sound-picker__row">
+      <app-alert-sound-icon [iconId]="selectedIconId()" />
+      <select class="alert-sound-picker__select" (change)="onSelect($event)">
+        @for (group of optionGroups; track group.label) {
+          <optgroup [label]="group.label">
+            @for (sound of group.sounds; track sound.id) {
+              <option [value]="sound.id" [selected]="soundId() === sound.id">
+                {{ sound.label }}
+              </option>
+            }
+          </optgroup>
+        }
+      </select>
+      <button
+        type="button"
+        class="alert-sound-picker__preview"
+        (click)="preview()"
+      >
+        Play
+      </button>
+    </div>
+
+    @if (showVolume() && volume() !== undefined) {
+      <label class="alert-sound-picker__volume">
+        <span class="alert-sound-picker__volume-head">
+          <span>Volume</span>
+          <span class="alert-sound-picker__volume-value"
+            >{{ volumePercent() }}%</span
+          >
+        </span>
+        <input
+          type="range"
+          class="alert-sound-picker__volume-slider"
+          min="0"
+          max="1"
+          step="0.05"
+          [value]="volume()"
+          (input)="onVolumeInput($event)"
+        />
+      </label>
+    }
+  }
+</div>

@@ -1,0 +1,162 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+name: Rust CI
+on:
+  workflow_call:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  RUSTDOCFLAGS: "-D warnings"
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+jobs:
+  backend:
+    name: Backend (lint, test, audit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libssl-dev
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            backend/target/
+          key: ${{ runner.os }}-cargo-backend-${{ hashFiles('backend/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-backend-
+
+      - name: Install cargo-audit and cargo-deny
+        run: |
+          install_tool() {
+            local tool="$1" version="$2" installed_version
+            if command -v "$tool" >/dev/null 2>&1 &&
+              installed_version=$("$tool" --version) &&
+              [ "$installed_version" = "$tool $version" ]; then
+              echo "Using cached $installed_version"
+            else
+              echo "Installing $tool $version"
+              cargo install --locked --force "$tool" --version "$version"
+            fi
+          }
+          install_tool cargo-audit 0.22.0
+          install_tool cargo-deny 0.20.2
+
+      - name: Lint backend
+        run: make ci-backend
+
+      - name: Cargo audit and deny
+        run: make audit audit-wasm audit-tauri deny
+
+  msrv:
+    name: Backend MSRV
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libssl-dev
+      - name: Read declared MSRV
+        id: msrv
+        run: |
+          version="$(awk '/^\[workspace\.package\]/{found=1; next} found && /^rust-version = /{gsub(/"/, "", $3); print $3; exit}' backend/Cargo.toml)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "Invalid MSRV: $version" >&2; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ steps.msrv.outputs.version }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
+      - run: make msrv
+
+  coverage:
+    name: Backend coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libssl-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov@0.9.1
+      - run: make coverage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage
+          path: backend/coverage/lcov.info
+          if-no-files-found: error
+
+  wasm:
+    name: WASM (format, check, clippy, test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            wasm/target/
+            backend/target/
+          key: ${{ runner.os }}-cargo-wasm-${{ hashFiles('wasm/Cargo.lock', 'backend/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-wasm-
+
+      - name: Check WASM
+        run: make ci-wasm
+
+  tauri:
+    name: Tauri Rust (format, check, clippy, test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/tauri/src-tauri
+      - name: Prepare compile-only Tauri resource placeholders
+        run: |
+          mkdir -p desktop/tauri/src-tauri/resources/{binaries,nest-api}
+          touch desktop/tauri/src-tauri/resources/backend.env desktop/tauri/src-tauri/resources/postgres-template.tar.gz
+          mkdir -p frontend/dist/apps/www/browser
+          printf '<!doctype html><title>CI placeholder</title>\n' > frontend/dist/apps/www/browser/index.html
+      - run: make ci-tauri

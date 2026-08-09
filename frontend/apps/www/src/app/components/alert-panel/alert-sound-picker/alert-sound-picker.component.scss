@@ -1,0 +1,83 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+.alert-sound-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.alert-sound-picker--disabled {
+  opacity: 0.72;
+}
+
+.alert-sound-picker__text {
+  font-size: 0.8125rem;
+  color: var(--app-text-muted);
+}
+
+.alert-sound-picker__enable {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.alert-sound-picker__row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.alert-sound-picker__select {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  font-size: 0.8125rem;
+}
+
+.alert-sound-picker__preview {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--app-text);
+  font-size: 0.8125rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--app-surface-hover);
+  }
+}
+
+.alert-sound-picker__volume {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+}
+
+.alert-sound-picker__volume-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.alert-sound-picker__volume-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text);
+}
+
+.alert-sound-picker__volume-slider {
+  width: 100%;
+}
+

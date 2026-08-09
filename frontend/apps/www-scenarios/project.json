@@ -1,0 +1,23 @@
+{
+  "name": "www-scenarios",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/www-scenarios/src",
+  "tags": [],
+  "implicitDependencies": ["www"],
+  "targets": {
+    "scenario": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node apps/www-scenarios/scripts/run.mjs"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/www-scenarios/tsconfig.json --noEmit",
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}

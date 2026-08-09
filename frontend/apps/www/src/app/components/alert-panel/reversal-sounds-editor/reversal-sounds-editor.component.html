@@ -1,0 +1,130 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<section class="reversal-editor">
+  <p class="reversal-editor__intro">
+    Catch classic reversal shapes on the candle that just closed. When a pattern
+    matches,
+    <strong>play a special sound instead of the usual green/red tone</strong>
+    (you can change that below).
+  </p>
+
+  <label class="reversal-editor__master">
+    <input
+      type="checkbox"
+      [checked]="enabled()"
+      (change)="onEnabledChange($event)"
+    />
+    <span class="reversal-editor__master-text">
+      <span class="reversal-editor__master-title">Reversal sounds</span>
+      <span class="reversal-editor__master-hint">
+        Great for hammer, engulfing, and doji closes
+      </span>
+    </span>
+  </label>
+
+  @if (enabled()) {
+    <div class="reversal-editor__body">
+      <div class="reversal-editor__patterns" aria-label="Reversal patterns">
+        <div class="reversal-editor__patterns-head">
+          <span class="reversal-editor__patterns-label">Watch for</span>
+          <div class="reversal-editor__patterns-actions">
+            <button
+              type="button"
+              class="reversal-editor__link-btn"
+              (click)="selectAllPatterns()"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="reversal-editor__link-btn"
+              (click)="clearPatterns()"
+            >
+              None
+            </button>
+          </div>
+        </div>
+
+        <div class="reversal-editor__cards">
+          @for (pattern of catalog; track pattern.id) {
+            <button
+              type="button"
+              class="reversal-editor__card"
+              [class.reversal-editor__card--selected]="
+                isPatternSelected(pattern.id)
+              "
+              [class.reversal-editor__card--bull]="
+                pattern.accent === 'bull' && isPatternSelected(pattern.id)
+              "
+              [class.reversal-editor__card--bear]="
+                pattern.accent === 'bear' && isPatternSelected(pattern.id)
+              "
+              [title]="pattern.hint"
+              [attr.aria-pressed]="isPatternSelected(pattern.id)"
+              (click)="togglePattern(pattern.id)"
+            >
+              <span
+                class="reversal-editor__card-icon"
+                [class.reversal-editor__card-icon--engulfing]="
+                  pattern.id === 'engulfing'
+                "
+                [class.reversal-editor__card-icon--hammer]="
+                  pattern.id === 'hammer'
+                "
+                [class.reversal-editor__card-icon--doji]="pattern.id === 'doji'"
+                aria-hidden="true"
+              ></span>
+              <span class="reversal-editor__card-label">{{
+                pattern.label
+              }}</span>
+              <span class="reversal-editor__card-hint">{{ pattern.hint }}</span>
+            </button>
+          }
+        </div>
+
+        @if (patternCount() === 0) {
+          <p class="reversal-editor__warn">
+            Pick at least one pattern, or turn reversal sounds off.
+          </p>
+        }
+      </div>
+
+      <app-alert-sound-picker
+        label="Reversal sound"
+        [soundId]="soundReversalId()"
+        [volume]="volume()"
+        (soundIdChange)="soundReversalIdChange.emit($event)"
+        (volumeChange)="volumeChange.emit($event)"
+      />
+
+      <label class="reversal-editor__checkbox">
+        <input
+          type="checkbox"
+          [checked]="overridesDirection()"
+          (change)="onOverridesChange($event)"
+        />
+        <span>Use reversal sound instead of green/red on a match</span>
+      </label>
+
+      <div class="reversal-editor__scan">
+        <button
+          type="button"
+          class="reversal-editor__scan-btn"
+          [disabled]="scanLoading() || patternCount() === 0"
+          (click)="requestScan()"
+        >
+          {{ scanLoading() ? 'Scanning…' : 'Scan last closed bar' }}
+        </button>
+        @if (scanResult() !== null && patternCount() > 0) {
+          <p
+            class="reversal-editor__scan-result"
+            [class.reversal-editor__scan-result--hit]="scanFound()"
+          >
+            {{ scanLabel() }}
+          </p>
+        }
+      </div>
+    </div>
+  }
+</section>

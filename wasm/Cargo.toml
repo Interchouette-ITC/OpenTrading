@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+[package]
+name = "open-trading-wasm"
+version = "1.0.0"
+edition = "2021"
+authors = ["Interchouette <contact@interchouette.net>"]
+description = "OpenTrading WASM bindings for technical indicators"
+license = "BUSL-1.1"
+
+[dependencies]
+wasm-bindgen = "0.2"
+# wasm-bindgen-futures = "0.4"
+# js-sys = "0.3"
+open-trading-indicators = { path = "../backend/crates/indicators" }
+
+[lib]
+crate-type = ["cdylib"]

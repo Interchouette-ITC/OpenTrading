@@ -1,0 +1,237 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div class="watchlist">
+  <div class="watchlist__list">
+    <div class="watchlist__body">
+      <div class="watchlist__header-wrap">
+        <div class="watchlist__header">
+          <span class="watchlist__header-flag" aria-hidden="true"></span>
+          <span class="watchlist__header-col watchlist__header-col--symbol">
+            <button
+              type="button"
+              tabindex="0"
+              class="watchlist__header-label"
+              (click)="onSortClick('symbol')"
+            >
+              <span
+                role="img"
+                class="watchlist__sort-arrow svg-icon--sort-arrow"
+                [class.watchlist__sort-arrow--asc]="
+                  getSortDirection('symbol') === 'asc'
+                "
+                [class.watchlist__sort-arrow--desc]="
+                  getSortDirection('symbol') === 'desc'
+                "
+                [class.watchlist__sort-arrow--active]="isSortColumn('symbol')"
+                aria-hidden="true"
+              ></span>
+              Symbol
+            </button>
+          </span>
+          <span class="watchlist__header-col watchlist__header-col--last">
+            <button
+              type="button"
+              tabindex="0"
+              class="watchlist__header-label"
+              (click)="onSortClick('last_price')"
+            >
+              <span
+                role="img"
+                class="watchlist__sort-arrow svg-icon--sort-arrow"
+                [class.watchlist__sort-arrow--asc]="
+                  getSortDirection('last_price') === 'asc'
+                "
+                [class.watchlist__sort-arrow--desc]="
+                  getSortDirection('last_price') === 'desc'
+                "
+                [class.watchlist__sort-arrow--active]="
+                  isSortColumn('last_price')
+                "
+                aria-hidden="true"
+              ></span>
+              Last
+            </button>
+          </span>
+          <span class="watchlist__header-col watchlist__header-col--chg-r">
+            <button
+              type="button"
+              tabindex="0"
+              class="watchlist__header-label"
+              (click)="onSortClick('change_rolling')"
+            >
+              <span
+                role="img"
+                class="watchlist__sort-arrow svg-icon--sort-arrow"
+                [class.watchlist__sort-arrow--asc]="
+                  getSortDirection('change_rolling') === 'asc'
+                "
+                [class.watchlist__sort-arrow--desc]="
+                  getSortDirection('change_rolling') === 'desc'
+                "
+                [class.watchlist__sort-arrow--active]="
+                  isSortColumn('change_rolling')
+                "
+                aria-hidden="true"
+              ></span>
+              ChgR
+            </button>
+          </span>
+          <span class="watchlist__header-col watchlist__header-col--chg-r-pct">
+            <button
+              type="button"
+              tabindex="0"
+              class="watchlist__header-label"
+              (click)="onSortClick('change_rolling_percent')"
+            >
+              <span
+                role="img"
+                class="watchlist__sort-arrow svg-icon--sort-arrow"
+                [class.watchlist__sort-arrow--asc]="
+                  getSortDirection('change_rolling_percent') === 'asc'
+                "
+                [class.watchlist__sort-arrow--desc]="
+                  getSortDirection('change_rolling_percent') === 'desc'
+                "
+                [class.watchlist__sort-arrow--active]="
+                  isSortColumn('change_rolling_percent')
+                "
+                aria-hidden="true"
+              ></span>
+              ChgR%
+            </button>
+          </span>
+          <span class="watchlist__header-col watchlist__header-col--chg">
+            <button
+              type="button"
+              tabindex="0"
+              class="watchlist__header-label"
+              (click)="onSortClick('change')"
+            >
+              <span
+                role="img"
+                class="watchlist__sort-arrow svg-icon--sort-arrow"
+                [class.watchlist__sort-arrow--asc]="
+                  getSortDirection('change') === 'asc'
+                "
+                [class.watchlist__sort-arrow--desc]="
+                  getSortDirection('change') === 'desc'
+                "
+                [class.watchlist__sort-arrow--active]="isSortColumn('change')"
+                aria-hidden="true"
+              ></span>
+              ChgM
+            </button>
+          </span>
+          <span class="watchlist__header-col watchlist__header-col--chg-pct">
+            <button
+              type="button"
+              tabindex="0"
+              class="watchlist__header-label"
+              (click)="onSortClick('change_percent')"
+            >
+              <span
+                role="img"
+                class="watchlist__sort-arrow svg-icon--sort-arrow"
+                [class.watchlist__sort-arrow--asc]="
+                  getSortDirection('change_percent') === 'asc'
+                "
+                [class.watchlist__sort-arrow--desc]="
+                  getSortDirection('change_percent') === 'desc'
+                "
+                [class.watchlist__sort-arrow--active]="
+                  isSortColumn('change_percent')
+                "
+                aria-hidden="true"
+              ></span>
+              ChgM%
+            </button>
+          </span>
+          <span class="watchlist__header-spacer" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="watchlist__content">
+        <div class="watchlist__scroll">
+          <div class="watchlist__tree" tabindex="0">
+            <div class="watchlist__list-container">
+              @if (error()) {
+                <div class="watchlist-error">
+                  <p>{{ error() }}</p>
+                  <button type="button" (click)="loadWatchlist()">Retry</button>
+                </div>
+              }
+              @if (isLoading() && isEmpty()) {
+                <div
+                  class="watchlist-loading"
+                  aria-busy="true"
+                  aria-label="Loading watchlist"
+                >
+                  <div class="watchlist-loading__shimmer"></div>
+                </div>
+              }
+              @if (!isEmpty() && !error()) {
+                <div class="watchlist-list-inner">
+                  @for (
+                    item of sortedItems();
+                    track item.symbol + item.exchange_id + item.market_type
+                  ) {
+                    <div class="watchlist__row-wrap">
+                      <app-watchlist-item
+                        [item]="item"
+                        [isSelected]="
+                          isItemSelected(
+                            item.symbol,
+                            item.exchange_id,
+                            item.market_type
+                          )
+                        "
+                        [listColorIndex]="currentListColorIndex()"
+                        (remove)="
+                          onRemoveSymbol(
+                            $event.symbol,
+                            $event.exchange_id,
+                            $event.market_type
+                          )
+                        "
+                        (itemSelect)="
+                          onItemSelected(
+                            $event.symbol,
+                            $event.exchange_id,
+                            $event.market_type
+                          )
+                        "
+                      />
+                    </div>
+                  }
+                </div>
+              }
+              @if (isEmpty() && !isLoading() && !error()) {
+                <div class="watchlist-empty">
+                  <p>No symbols in watchlist</p>
+                  <button type="button" (click)="onAddSymbol()">
+                    Add symbol
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (showAddDialog()) {
+  <app-add-symbol-dialog
+    [watchlistItems]="items()"
+    (dialogClose)="onDialogClose()"
+    (add)="onSymbolAdded($event)"
+    (remove)="
+      onRemoveSymbol(
+        $event.symbol,
+        $event.exchange_id,
+        normalizeMarketType($event.market_type)
+      )
+    "
+  />
+}

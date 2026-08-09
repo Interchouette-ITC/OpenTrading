@@ -1,0 +1,230 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+@use '../../../../styles/list-type-colors' as list-type;
+
+/* List selector: trigger button, dropdown menu, delete confirmation overlay */
+.watchlist-list-selector {
+  position: relative;
+}
+
+.watchlist-list-selector__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 0.25rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--app-section-header-text);
+  cursor: pointer;
+  border-radius: 0.25rem;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.watchlist-list-selector__trigger-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.watchlist-list-selector__trigger-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.watchlist-list-selector__swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  @include list-type.list-type-colors('&.watchlist-list-selector__swatch');
+}
+
+.watchlist-list-selector__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--app-section-header-text);
+}
+
+.watchlist-list-selector__arrow {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.watchlist-list-selector__arrow .svg-icon--sidebar-arrow {
+  width: 0.5rem;
+  height: 0.3125rem;
+  transition: transform 0.2s ease;
+
+  &.rotated {
+    transform: rotate(180deg);
+  }
+}
+
+.watchlist-list-selector__icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.watchlist-list-selector__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.25rem;
+  min-width: 12rem;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.watchlist-list-selector__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  color: var(--app-text);
+  font-size: 0.8125rem;
+  transition: background-color 0.1s ease;
+
+  &:hover {
+    background-color: var(--app-surface-elevated);
+  }
+
+  &.active {
+    background-color: var(--app-surface-elevated);
+    color: var(--app-primary);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &--add {
+    color: var(--app-text-muted);
+    font-style: italic;
+  }
+}
+
+.watchlist-list-selector__item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watchlist-list-selector__item-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  border-radius: 0.125rem;
+  opacity: 0;
+  transition:
+    opacity 0.1s ease,
+    color 0.1s ease,
+    background-color 0.1s ease;
+
+  .watchlist-list-selector__item:hover & {
+    opacity: 1;
+  }
+
+  &:hover {
+    color: var(--app-error);
+    background-color: var(--app-surface-elevated);
+  }
+}
+
+.watchlist-list-selector__separator {
+  height: 1px;
+  background-color: var(--app-border);
+  margin: 0.25rem 0;
+}
+
+.watchlist-list-selector__confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.watchlist-list-selector__confirm {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 0.25rem;
+  padding: 1rem;
+  min-width: 20rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+
+  p {
+    margin: 0 0 1rem 0;
+    font-size: 0.8125rem;
+    color: var(--app-text);
+  }
+}
+
+.watchlist-list-selector__confirm-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.watchlist-list-selector__confirm-btn {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.1s ease,
+    color 0.1s ease;
+
+  &--cancel {
+    background-color: var(--app-surface-elevated);
+    color: var(--app-text);
+
+    &:hover {
+      background-color: var(--app-surface-hover);
+    }
+  }
+
+  &--delete {
+    background-color: var(--app-error);
+    color: var(--app-text);
+
+    &:hover {
+      background-color: var(--app-error-hover);
+    }
+  }
+
+  &--add {
+    background-color: var(--app-primary);
+    color: var(--app-text);
+
+    &:hover {
+      background-color: var(--app-primary-hover);
+    }
+  }
+}

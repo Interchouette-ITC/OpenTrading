@@ -1,0 +1,31 @@
+// Copyright (c) 2026 Interchouette-ITC
+// SPDX-License-Identifier: BUSL-1.1
+
+// Shared section appear/disappear motion. Keyframes live in styles.scss (once).
+
+$ot-section-fade-duration: 0.35s;
+$ot-section-fade-easing: ease-out;
+
+/** Fade content in when a section finishes loading. */
+@mixin content {
+  animation: ot-section-fade-in $ot-section-fade-duration $ot-section-fade-easing
+    forwards;
+}
+
+/** Empty loading slot — no white cloak; space only. */
+@mixin loading-slot {
+  opacity: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+@mixin keyframes {
+  @keyframes ot-section-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

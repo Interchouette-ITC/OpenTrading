@@ -1,0 +1,90 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<app-modal
+  [isOpen]="isOpen()"
+  [title]="title()"
+  titleId="legal-disclaimer-title"
+  [dismissible]="dismissible()"
+  (closed)="onClose()"
+>
+  @if (declined()) {
+    <section class="legal-disclaimer__blocked">
+      <h3 class="legal-disclaimer__blocked-title">Acceptance required</h3>
+      <p class="legal-disclaimer__blocked-text">
+        You cannot use this app without accepting the disclaimer and privacy
+        notice.
+      </p>
+    </section>
+  } @else {
+    @if (loading()) {
+      <p class="legal-disclaimer__status">Loading legal documents...</p>
+    } @else if (loadError(); as err) {
+      <p class="legal-disclaimer__error">{{ err }}</p>
+    } @else {
+      <div
+        #legalContentScroll
+        class="legal-disclaimer__content-scroll"
+        (scroll)="onContentScrolled()"
+      >
+        <section class="legal-disclaimer__section">
+          <h3 class="legal-disclaimer__section-title">Risk disclaimer</h3>
+          <pre class="legal-disclaimer__text">{{ riskText() }}</pre>
+        </section>
+
+        <section class="legal-disclaimer__section">
+          <h3 class="legal-disclaimer__section-title">Privacy notice</h3>
+          <pre class="legal-disclaimer__text">{{ privacyText() }}</pre>
+        </section>
+      </div>
+
+      @if (gateRequired() && !readOnlyOpen()) {
+        <label class="legal-disclaimer__check">
+          <input
+            type="checkbox"
+            [checked]="understood()"
+            [disabled]="requiresScrollToAccept() && !hasScrolledToEnd()"
+            (change)="understood.set($any($event.target).checked)"
+          />
+          <span
+            >I have read and understand this disclaimer and privacy
+            notice.</span
+          >
+        </label>
+        @if (requiresScrollToAccept()) {
+          <p class="legal-disclaimer__hint">
+            Scroll to the bottom to enable acceptance.
+          </p>
+        }
+      }
+
+      <div class="legal-disclaimer__actions">
+        @if (isReadOnly() || readOnlyOpen()) {
+          <button
+            type="button"
+            class="legal-disclaimer__btn legal-disclaimer__btn--secondary"
+            (click)="onClose()"
+          >
+            Close
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="legal-disclaimer__btn legal-disclaimer__btn--secondary"
+            (click)="onDecline()"
+          >
+            Decline
+          </button>
+          <button
+            type="button"
+            class="legal-disclaimer__btn legal-disclaimer__btn--primary"
+            [disabled]="!canAccept()"
+            (click)="onAccept()"
+          >
+            I understand and accept
+          </button>
+        }
+      </div>
+    }
+  }
+</app-modal>

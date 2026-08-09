@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Interchouette-ITC
+# SPDX-License-Identifier: BUSL-1.1
+
+name: Frontend CI
+on:
+  workflow_call:
+permissions:
+  contents: read
+env:
+  SCARF_ANALYTICS: "false"
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+jobs:
+  frontend:
+    name: Frontend (lint, test, audit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint frontend
+        run: make lint-frontend
+
+      - name: Unit tests
+        run: make test-frontend
+
+      - name: Build applications
+        working-directory: frontend
+        run: npm run build:www && npm run build:api
+
+      - name: npm audit
+        working-directory: frontend
+        run: npm audit --audit-level=high

@@ -1,0 +1,62 @@
+<!-- Copyright (c) 2026 Interchouette-ITC -->
+<!-- SPDX-License-Identifier: BUSL-1.1 -->
+
+<div
+  #container
+  class="trend-chart"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  aria-label="Price chart"
+>
+  @if (loading()) {
+    <div class="trend-chart__loading" aria-hidden="true"></div>
+  } @else if (error()) {
+    <div class="trend-chart__error">No chart data</div>
+  } @else if (pathD(); as d) {
+    <div class="trend-chart__content-inner">
+      @if (minValue() !== null && maxValue() !== null) {
+        <div class="trend-chart__y-labels" aria-hidden="true">
+          <span class="trend-chart__y-label">{{
+            formatPriceAxis(maxValue()!)
+          }}</span>
+          <span class="trend-chart__y-label">{{
+            formatPriceAxis(minValue()!)
+          }}</span>
+        </div>
+      }
+      @if (firstTime() !== null && lastTime() !== null) {
+        <div class="trend-chart__x-labels" aria-hidden="true">
+          <span class="trend-chart__x-label">{{
+            formatChartDate(firstTime()!)
+          }}</span>
+          <span class="trend-chart__x-label">{{
+            formatChartDate(lastTime()!)
+          }}</span>
+        </div>
+      }
+      <svg
+        class="trend-chart__svg"
+        [attr.viewBox]="viewBox()"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        @for (i of gridLineIndices; track i) {
+          <line
+            class="trend-chart__grid-line"
+            [attr.x1]="2"
+            [attr.y1]="gridLineY(i)"
+            [attr.x2]="width() - chartRightPadding"
+            [attr.y2]="gridLineY(i)"
+          />
+        }
+        <line
+          class="trend-chart__axis"
+          [attr.x1]="2"
+          [attr.y1]="height() - 2"
+          [attr.x2]="width() - chartRightPadding"
+          [attr.y2]="height() - 2"
+        />
+        <path class="trend-chart__path" [attr.d]="d" fill="none" />
+      </svg>
+    </div>
+  }
+</div>
