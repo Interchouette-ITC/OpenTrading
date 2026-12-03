@@ -27,7 +27,10 @@ help:
 	  '' \
 	  'Packaging and releases' \
 	  '  desktop-electron / desktop-tauri  Build installers for this host' \
-	  '  docker-build / docker-push        Build / push the configured image' \
+	  '  docker-help                       List tip-image Make targets' \
+	  '  docker-build / docker-push        Build / push REGISTRY/TAG' \
+	  '  docker-build-dev                  Build tip (:pre-release) for all registries' \
+	  '  docker-push-dev-ghcr-ot / -hub / -ghcr-personal / -ghcr-itc' \
 	  '  version-show / version-set VERSION=x.y.z' \
 	  '' \
 	  'Guides: docs/README.md, docs/DEVELOPMENT.md, docs/MAKE.md, docs/DATABASE.md'

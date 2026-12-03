@@ -54,6 +54,38 @@ docker-stop:
 docker-build:
 	docker build --network=host --build-arg APP_VERSION=$(APP_VERSION) -t $(APP_IMAGE):$(TAG) -f ./docker/Dockerfile .
 
+docker-help:
+	@echo "Docker tip targets (tag $(TIP_TAG)):"
+	@echo "  make docker-build-dev              build tip for Hub + GHCR namespaces"
+	@echo "  make docker-push-dev-hub           push tip to Docker Hub ($(HUB_IMAGE))"
+	@echo "  make docker-push-dev-ghcr-ot       push tip to $(GHCR_OT_IMAGE) (hosted demo)"
+	@echo "  make docker-push-dev-ghcr-personal push tip to $(GHCR_PERSONAL_IMAGE)"
+	@echo "  make docker-push-dev-ghcr-itc      push tip to ITC + worker GHCR"
+	@echo "  make docker-build / docker-push    build / push REGISTRY/TAG (default $(APP_IMAGE):$(TAG))"
+
+# Tip image: one build, tag every publish namespace (same set as publish-release-images.sh).
+docker-build-dev:
+	docker build --network=host --build-arg APP_VERSION=$(APP_VERSION) \
+		-t $(HUB_IMAGE):$(TIP_TAG) -f ./docker/Dockerfile .
+	docker tag $(HUB_IMAGE):$(TIP_TAG) $(GHCR_PERSONAL_IMAGE):$(TIP_TAG)
+	docker tag $(HUB_IMAGE):$(TIP_TAG) $(GHCR_OT_IMAGE):$(TIP_TAG)
+	docker tag $(HUB_IMAGE):$(TIP_TAG) $(GHCR_ITC_IMAGE):$(TIP_TAG)
+	docker tag $(HUB_IMAGE):$(TIP_TAG) $(GHCR_WORKER_IMAGE):$(TIP_TAG)
+	docker tag $(HUB_IMAGE):$(TIP_TAG) $(APP_IMAGE):$(TIP_TAG)
+
+docker-push-dev-hub:
+	docker push $(HUB_IMAGE):$(TIP_TAG)
+
+docker-push-dev-ghcr-ot:
+	docker push $(GHCR_OT_IMAGE):$(TIP_TAG)
+
+docker-push-dev-ghcr-personal:
+	docker push $(GHCR_PERSONAL_IMAGE):$(TIP_TAG)
+
+docker-push-dev-ghcr-itc:
+	docker push $(GHCR_ITC_IMAGE):$(TIP_TAG)
+	docker push $(GHCR_WORKER_IMAGE):$(TIP_TAG)
+
 docker-check-image:
 	docker run --rm --network none --read-only --entrypoint sh $(APP_IMAGE):$(TAG) -c \
 		'test -x /usr/local/bin/open-trading-api && test -x /usr/local/bin/open-trading-mcp && test -x /usr/local/bin/postgrest && test -f /app/nest/main.js && test -f /usr/share/nginx/html/index.html'
@@ -61,7 +93,8 @@ docker-check-image:
 docker-smoke-image:
 	bash make/docker/smoke-container.sh $(APP_IMAGE):$(TAG)
 
-.PHONY: docker-check-image docker-smoke-image
+.PHONY: docker-help docker-check-image docker-smoke-image docker-build-dev \
+	docker-push-dev-hub docker-push-dev-ghcr-ot docker-push-dev-ghcr-personal docker-push-dev-ghcr-itc
 
 docker-push:
 	docker push $(APP_IMAGE):$(TAG)
