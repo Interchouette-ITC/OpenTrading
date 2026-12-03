@@ -1,11 +1,12 @@
 {
   "inApp": {
-    "menuVisible": false
+    "menuVisible": true
   },
   "partnershipEmail": "",
   "directSupport": {
-    "buyMeACoffee": "",
-    "paypal": "",
+    "buyMeACoffee": "https://buymeacoffee.com/interchouette",
+    "paypal": "https://paypal.me/interchouette",
+    "revolut": "https://revolut.me/interchouette",
     "kucoinPay": ""
   },
   "githubSponsors": {
